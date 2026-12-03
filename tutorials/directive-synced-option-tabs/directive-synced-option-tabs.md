@@ -18,7 +18,10 @@ author_profile: https://github.com/sap-tutorials
 
 ## Prerequisites
 - Basic familiarity with the tutorial OPTION block syntax (see [v2-example-tutorial](../v2-example-tutorial/v2-example-tutorial.md))
-- Basic familiarity with CAP
+- A modern browser to switch between the rendered tabs
+
+> [!NOTE]
+> Change the runtime tabs to see how synchronization works while reading. CAP familiarity and the selected runtime tools are needed only if you choose to execute the sample project.
 
 ---
 

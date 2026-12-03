@@ -20,8 +20,11 @@ placeholders: auto
 
 ## Prerequisites
 
-- A BTP trial account (you will need `<YOUR_SUBACCOUNT_ID>` below)
-- Node.js 18+ installed
+- Basic familiarity with tutorial Markdown and fenced code blocks
+- A modern browser to inspect the rendered examples
+
+> [!NOTE]
+> You can inspect the code-block features and adapt their Markdown without running the sample commands. A BTP account and the corresponding command-line tools are needed only if you choose to execute the examples. `<YOUR_SUBACCOUNT_ID>` is an illustrative placeholder.
 
 ---
 

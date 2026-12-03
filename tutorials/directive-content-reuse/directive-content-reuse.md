@@ -9,8 +9,6 @@ author_profile: https://github.com/sap-tutorials
 testedWith:
   "@sap/cds": "10.x"
   node: "22"
-requires:
-  - hana-cloud-mission-trial-1
 ---
 
 # Content Reuse and References
@@ -29,7 +27,14 @@ requires:
 
 ### Step 1: Prerequisites and Versions
 
-This tutorial requires :tutorial[hana-cloud-mission-trial-1] to be completed first.
+The following frontmatter shows how a HANA tutorial could declare a prerequisite:
+
+```yaml
+requires:
+  - hana-cloud-mission-trial-1
+```
+
+The HANA tutorial is a sample reference used to demonstrate prerequisite syntax. Reading this authoring tutorial requires only familiarity with tutorial Markdown.
 
 The tested environment is declared in the `testedWith` frontmatter above — you will see a collapsible "Tested with" panel at the top of the rendered tutorial.
 

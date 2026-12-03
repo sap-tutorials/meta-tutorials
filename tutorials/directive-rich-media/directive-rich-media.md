@@ -19,10 +19,11 @@ author_profile: https://github.com/sap-tutorials
 
 ## Prerequisites
 
-- An SAP BTP trial or productive account
-- The Cloud Foundry CLI installed (`cf --version` ≥ 8)
-- The `@sap/cds-dk` package installed globally (`npm i -g @sap/cds-dk`)
+- Basic familiarity with tutorial Markdown
 - A modern browser (Chrome, Edge, or Firefox)
+
+> [!NOTE]
+> These steps demonstrate rich-media syntax using a CAP deployment scenario. An SAP BTP account, the Cloud Foundry CLI, and `@sap/cds-dk` are needed only if you choose to execute that scenario. You can study and adapt the authoring examples directly in your browser.
 
 > [!NOTE]
 > The image, diagram, and cast files referenced below are illustrative placeholders that show the directive syntax in context. Supply your own assets when adapting these directives in a real tutorial.

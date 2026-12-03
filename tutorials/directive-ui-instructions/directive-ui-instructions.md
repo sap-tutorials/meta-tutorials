@@ -19,8 +19,11 @@ author_profile: https://github.com/sap-tutorials
 
 ## Prerequisites
 
-- An SAP BTP subaccount
-- Editor access to the BTP cockpit
+- Basic familiarity with tutorial Markdown
+- A modern browser to inspect the rendered examples
+
+> [!NOTE]
+> Read these steps as examples of authoring syntax. An SAP BTP subaccount and cockpit editor access are needed only if you choose to perform the destination-configuration scenario.
 
 ---
 
