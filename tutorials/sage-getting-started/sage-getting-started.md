@@ -25,13 +25,13 @@ time: 30
 
 ### Download the Sage Extension
 
-The Sage extension is distributed as a platform-specific `.vsix` file. There are separate builds for macOS and Windows.
+The Sage extension is distributed as a `.vsix` package on the SAP Developers portal. Downloading the extension requires an account with Content Author permissions.
 
-1. Navigate to the [Sage Tutorial Extension releases page](https://github.tools.sap/I838039/sage-tutorial-extension/releases).
+1. Navigate to the [SAGE Tutorial Authoring Extension download page](https://developers.sap.com/api-docs/sage/).
 
-2. The latest release is always listed at the top of the page.
+2. If prompted, click **Sign In to Download** in the **Download SAGE Extension (.vsix)** card at the top of the page and sign in with your SAP Developer Tutorial author account.
 
-3. Scroll past the change log to the bottom of the release entry, where you will find two `.vsix` files — one for **Mac** and one for **Windows**. Click the file for your platform to download it.
+3. The latest release is shown at the top of the download card. Click **Download (.vsix)** for the latest version to download the package to your machine (or expand **All available versions** if you need an earlier release).
 
 ### Install the Extension in VS Code
 
