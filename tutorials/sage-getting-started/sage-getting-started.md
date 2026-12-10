@@ -1,211 +1,113 @@
 ---
 author_name: Riley Rainey
 author_profile: https://github.com/rbrainey
-keywords: tutorial
+auto_validation: true
+keywords: tutorial, sage, vscode
 parser: v2
-primary_tag: type>tutorial
-tags: [ tutorial>beginner, type>tutorial ]
-time: 30
+primary_tag: technology-platform>sap-business-technology-platform
+tags: [ tutorial>beginner, technology-platform>sap-business-technology-platform, tutorial>license ]
+time: 25
+variables:
+  - name: name
+    label: Variable Name
+    default: my-value
 ---
 
 # Install and Set Up the Sage Tutorial Authoring Extension
-
-<!-- description --> Install the Sage VS Code extension and complete the setup wizard to configure your tutorial authoring environment with GitHub and IMS integration.
+<!-- description --> Install the Sage VS Code extension, configure your authoring workspace with GitHub and SAP account authentication, and explore the Front Matter Studio, Graphical Validation Rules Studio, and side-by-side Preview.
 
 ## You will learn
-- How to download and install the Sage VS Code extension
-- How to run the setup wizard to configure your authoring environment
-- How to authenticate with GitHub and IMS
-- How to use the core Sage features: My Tutorials view, preview, and publishing
+  - How to install the Sage VS Code extension and run the workspace setup wizard
+  - How to authenticate with GitHub and your SAP account (IMS)
+  - How to use the **My Tutorials** view, idle-debounced side-by-side **Preview**, and real-time **Validation**
+  - How to edit metadata in the **SAP Fiori Horizon Front Matter Studio** and quizzes in the **Graphical `rules.vr` Studio**
+  - How to access the **Admin & Author Portal** (`/admin-ui/`) and promote tutorials from QA to Production
 
 ## Prerequisites
-- [Visual Studio Code](https://code.visualstudio.com/) (Stable Build for Mac or Windows) is installed
-- You have a personal [GitHub](https://github.com/) account registered with the [sap-tutorials OSPO organization](https://portal.opensource.tools.sap/)
-- You have access to the [IMS application](https://imsprod-approuter.cfapps.us30.hana.ondemand.com/ui/tutorialDashboard) as a Content Author
+  - [Visual Studio Code](https://code.visualstudio.com/) (Stable Build for macOS or Windows) is installed
+  - You have a personal [GitHub](https://github.com/) account registered with the [sap-tutorials OSPO organization](https://portal.opensource.tools.sap/)
+  - Join the [Developer Tutorial Authors Microsoft Teams Channel](https://teams.microsoft.com/l/channel/19%3A6EbgThwH454hgKLLg5CAnFG4gc9M3PCxv0Ko2zRHD8U1%40thread.tacv2/Developer%20Tutorial%20Authors?groupId=189541d0-ea24-4064-8fba-ee848177c342&tenantId=42f7676c-f455-423c-82f6-dc2d99791af7&ngc=true&allowXTenantAccess=true) for author support and announcements
 
-### Download the Sage Extension
+---
 
-The Sage extension is distributed as a `.vsix` package on the SAP Developers portal. Downloading the extension requires an account with Content Author permissions.
+### Download and Install the Sage Extension {time=4m}
 
-1. Navigate to the [SAGE Tutorial Authoring Extension download page](https://developers.sap.com/api-docs/sage/).
+1. Download the latest Sage `.vsix` package from the [Sage Tutorial Extension releases page](https://github.tools.sap/developer-relations/sage-tutorial-extension/releases).
 
-2. If prompted, click **Sign In to Download** in the **Download SAGE Extension (.vsix)** card at the top of the page and sign in with your SAP Developer Tutorial author account.
+2. Open Visual Studio Code and open the Command Palette using :menu[View > Command Palette...] (or press :kbd[Mod+Shift+P]).
 
-3. The latest release is shown at the top of the download card. Click **Download (.vsix)** for the latest version to download the package to your machine (or expand **All available versions** if you need an earlier release).
+3. Type `VSIX` and select :ui[Extensions: Install from VSIX...]{type=button}.
 
-### Install the Extension in VS Code
+4. Select the downloaded `.vsix` file and click :ui[Install]{type=button}.
 
-1. Open Visual Studio Code.
+5. Click the **Sage owl icon** in the VS Code Activity Bar on the left side of the window to open the Sage sidebar.
 
-2. Open the Command Palette: select **View > Command Palette...** (or press `Ctrl+Shift+P` / `Cmd+Shift+P`).
+> [!TIP]
+> You can also open the built-in interactive walkthrough at any time by running **Sage: Show Quick Start Guide** from the Command Palette (:kbd[Mod+Shift+P]).
 
-3. In the Command Palette, type `VSIX` and select **Extensions: Install from VSIX...**.
+### Run the Workspace Setup Wizard {time=5m}
 
-4. In the file dialog, navigate to your **Downloads** folder, select the Sage `.vsix` file you downloaded, and click **Install**.
+1. In the Sage sidebar, click :ui[Setup Workspace]{type=button} (or run **Sage: Setup Workspace** from the Command Palette).
 
-5. After installation completes, you will see the **Sage owl icon** appear in the VS Code Activity Bar on the left side of the window. Click it to open the Sage sidebar.
+2. **Choose Your Sage Directory:** Click :ui[Browse]{type=button} and select the local directory where Sage will clone your tutorial repositories (for example, `~/Documents/sap-tutorials` or `D:\projects\sap-tutorials`).
 
-### Run the Setup Wizard
+   > [!NOTE]
+   > On corporate machines with automatic OneDrive sync on `Documents`, choosing a folder outside OneDrive (such as `C:\sap-tutorials` or `D:\projects`) keeps Git operations fast.
 
-When you first open the Sage sidebar after installation, you will see a **Setup Workspace** button. Click it to launch the setup wizard.
+3. **Select Repository Groups:** Each tutorial product area uses a pair of GitHub repositories in the `sap-tutorials` organization:
+   - A private QA repository (`<group>-Contribution`) where you author, preview on `/tutorials-qa/`, and store `rules.vr` validation rules.
+   - A public Production repository (`<group>`) that serves `developers.sap.com`.
+   Select the repository group(s) you work with and click :ui[Next]{type=button}.
 
-> **Note:** Wait for VS Code to finish initializing extensions (indicated by the spinning circular arrow in the status bar) before clicking Setup Workspace.
+4. **Sign In to GitHub & SAP Account (IMS):**
+   - Click :ui[Sign in to GitHub]{type=button} and authorize VS Code in your browser.
+   - Click :ui[Sign in to IMS]{type=button}. Your browser opens the SAP Fiori Horizon sign-in consent screen (`/sap-oauth/authorize`). Click :ui[Continue with SAP account]{type=button} and allow the redirect back to VS Code.
 
-### Choose Your Sage Directory
+5. Click :ui[Complete Setup]{type=button}. Sage forks and clones your selected repositories and automatically wires the **SAP Developers MCP servers** (`.vscode/mcp.json` & `.mcp.json`) and **AI authoring skills** (`.claude/skills/`).
 
-The first step in the wizard asks you to choose a local directory where Sage will clone your tutorial repositories and store its data.
+### Initialize Your Session and Explore the Sidebar {time=4m}
 
-1. Click **Browse** to open a file selection dialog.
+1. Click :ui[Initialize Your Sage Session]{type=button} (or run **Sage: Initialize Session**).
 
-2. Navigate to the location where you want to store your tutorial repositories — typically your Documents folder.
+2. Once initialized, the Sage sidebar displays three tree views:
+   - **My Tutorials** — your assigned tutorials from IMS plus local work-in-progress tutorials, with status badges (**In Production**, **Revision-In-Progress**, **New-Unpublished**, **Just-Helping**).
+   - **My GitHub Issues** — open GitHub issues filed against your tutorials.
+   - **My Pull Requests** — active pull requests across your repositories.
 
-   > If you prefer to keep GitHub repositories out of OneDrive (which syncs automatically on SAP machines), choose a directory outside your Documents folder.
+3. Click the **$(organization) Admin Portal** icon in the **My Tutorials** header (or in the top CodeLens bar of any tutorial) to jump directly to the **SAP Tutorials Admin & Author Portal** (`/admin-ui/`) to manage **Missions**, **Tutorial Groups**, **Reader Feedback**, **Engagement Analytics**, or **Personal Access Tokens**.
 
-3. Create a new folder (for example, `sap-tutorials`) and select it.
+### Preview and Validate Your Tutorial {time=4m}
 
-4. Click **Select** to confirm. The wizard will display the selected path and enable the **Next** button.
+When you open any tutorial `.md` file, Sage displays a **CodeLens action bar** at line 1:
 
-### Select Repository Groups
+`Preview Tutorial | QA Preview | Validate | Validation Rules (rules.vr) | Record Step (Terminal & Code) | Promote to Prod | Admin Portal`
 
-Each tutorial team uses a pair of GitHub repositories: a QA/Contribution repository (with a `-Contribution` suffix) and a Production repository. Sage refers to each such pair as a **repository group**.
+1. Click :ui[Preview Tutorial]{type=button} (or press :kbd[Mod+Shift+V]). The preview opens **side-by-side** next to your Markdown editor so both remain visible.
 
-1. The wizard displays a list of all available repository groups.
+2. Type changes in your Markdown editor. Notice that the preview **waits until you stop typing** for 3 seconds (`sage.previewIdleDelay`) before silently refreshing in the background — so it never interrupts your typing flow.
 
-2. Select the repository group (or groups) that you work with. For most authors, this will be a single group. If you are unsure which group to select, check with your team lead.
+3. Click :ui[Validate]{type=button} in the CodeLens (or save the file with :kbd[Mod+S]). Any frontmatter, tag, directive, image, CLI deprecation, or SAP product naming issues appear in the VS Code **Problems** panel (:kbd[Mod+Shift+M]) with **1-click Quick Fixes** (:kbd[Mod+.]).
 
-3. Click **Next** to proceed.
+### Edit Metadata in the SAP Fiori Horizon Front Matter Studio {time=4m}
 
-### Sign In to GitHub
+1. Right-click your tutorial in **My Tutorials** (or in the editor) and select **Sage: Edit Current File Front Matter**.
 
-1. Click the **Sign in to GitHub** button.
+2. Use the **SAP Fiori Horizon Front Matter Studio** to configure:
+   - **Core & Author:** `parser: v2`, `auto_validation: true`, `time`, `author_name`, and `author_profile`.
+   - **Tags & Taxonomy:** Search the live IMS tag catalog to select your `primary_tag` and experience level (`tutorial>beginner`, `tutorial>intermediate`, or `tutorial>advanced`).
+   - **Branching & Skip-Run:** Configure `syncTabs: auto`, `glossary: auto`, and `skipIf.hasCompleted`.
+   - **Interactive Variables (`{{var:name}}`):** Add user-customizable placeholders for code blocks and prose.
+   - **Tested With & Provenance (`testedWith`):** Click :ui[⚡ Auto-Detect Installed Versions]{type=button} to record your local `Node.js`, `@sap/cds-dk`, and `cf CLI` versions automatically.
 
-2. VS Code will open a browser window asking for permission to authenticate. Click **Allow** (or **Yes**) in each prompt.
+3. Click :ui[Save Front Matter]{type=button} to write the updated YAML back to your tutorial file.
 
-3. Once authenticated, the wizard displays your GitHub username and enables the next step.
+### Edit Quizzes in the Graphical Validation Rules Studio and Promote to Production {time=4m}
 
-   > **Multiple GitHub accounts:** If you use GitHub Copilot for Business within VS Code, you may have multiple GitHub accounts active. Sage automatically filters out the Copilot/GitHub for Business account and selects your personal tutorial-authoring GitHub ID. If the wrong account is selected, contact [Riley Rainey](mailto:riley.rainey@sap.com).
+1. Click :ui[Validation Rules (rules.vr)]{type=button} in the CodeLens at line 1 of your tutorial.
 
-### Sign In to IMS
+2. Use the **Graphical `rules.vr` Studio** to add single-choice quizzes, multiple-choice quizzes, AI-judged free-text questions (`###Grading: ai-judged`), `[CODECHECK_N]` code checks, `[ASSERT_N]` step verification rules, or `[AUTOAUTHOR_ALL]`, then click :ui[Save rules.vr]{type=button}.
 
-1. Click the **Sign in to IMS** button.
-
-2. VS Code will open a browser window to the IMS OAuth authentication page. SAP Single Sign-On will automatically detect your SAP credentials and log you in.
-
-3. After signing in, your browser will display a dialog asking permission to open a link in VS Code. Click **Allow**.
-
-4. Return to VS Code and accept any remaining permission dialogs. The wizard will display your IMS username and enable the **Next** button.
-
-   > Each dialog may include a "Don't ask again" or "Always allow" option. Selecting it streamlines future sign-ins so you do not need to confirm each step every time.
-
-### Complete Setup
-
-1. Review the summary of your selections, then click **Complete Setup**.
-
-2. Sage will now:
-   - Fork the Production repository for each selected group (if not already forked in your GitHub account)
-   - Clone the QA (Contribution) repository for each selected group
-   - Clone the Production fork for each selected group
-
-   > The **Tutorials-Contribution** repository is very large. Cloning it may take several minutes. Sage displays progress for each repository as it works.
-
-3. When all repositories have been cloned, **completely close VS Code and reopen it** to complete initialization.
-
-### Initialize Your Sage Session
-
-After reopening VS Code and clicking the Sage icon in the Activity Bar:
-
-1. Wait for the spinning circular arrow in the status bar to disappear, indicating that extensions have finished loading.
-
-2. If you see a **Setup Workspace** button, the setup wizard did not complete successfully — return to the previous steps.
-
-3. If you see an **Initialize your Sage session** button, click it. Sage will re-authenticate with GitHub and IMS and then retrieve your assigned tutorials, issues, and pull requests. This takes approximately 60–90 seconds.
-
-4. Once initialization is complete, you will see three panels in the Sage sidebar:
-   - **My Tutorials** — tutorials assigned to you in IMS, plus unpublished tutorials found in your cloned repositories
-   - **My GitHub Issues** — GitHub issues assigned to or mentioning you
-   - **My Pull Requests** — active pull requests in your repositories
-
-### Explore the My Tutorials View
-
-The **My Tutorials** panel shows a distilled view of the content you work on, combining data from IMS and your cloned repositories.
-
-1. Each entry shows the tutorial's slug (URL name). Click the **ABC** toggle button in the panel header to switch between slug view and title view.
-
-2. Each entry also shows a status label (for example, **In Production**, **Needs Review**, **New - Unpublished**).
-
-3. Click any tutorial entry to open its Markdown file in the editor.
-
-4. Right-click a tutorial entry to access the context menu, which includes:
-   - **QA Preview** — opens the tutorial in the QA Tutorial Navigator in your browser
-   - **Preview** — opens a live preview panel directly inside VS Code
-   - **Edit Validation Rules** — opens or creates the `rules.vr` file
-   - **Reveal in Explorer** — switches to the Explorer view and highlights the tutorial folder
-   - **Commit to QA** — stages and commits your changes to the QA repository
-   - **Promote QA to Production** — automates the full publish-to-production workflow
-   - **Edit Front Matter** — opens the front matter editor UI
-   - **Mark as Reviewed** — marks the tutorial as reviewed in IMS
-
-### Use the In-Editor Preview
-
-Sage provides a high-fidelity in-editor preview of your tutorial that renders approximately 95% of the production output, including interactive validation questions.
-
-1. With a tutorial's Markdown file open, right-click the tutorial in the **My Tutorials** panel and select **Preview**, or use the Command Palette and run **Sage: Preview Current File**.
-
-2. The preview panel opens alongside your editor. Scroll through it to review formatting, images, and step structure.
-
-3. To test a validation question, click answers in the preview just as a reader would. To reset the question state, click the **Reset Preview** button at the top of the preview panel.
-
-### Use the Validation Panel
-
-Sage validates your tutorial file every time you save it and displays results in VS Code's **Problems** panel.
-
-1. Save your Markdown file (`Ctrl+S` / `Cmd+S`).
-
-2. Open the **Problems** panel (**View > Problems**) to see any errors or warnings, such as:
-   - Missing required front matter fields
-   - Tags that do not exist in IMS
-   - Image filename case mismatches (which cause images to disappear in production)
-   - Code blocks with blank lines adjacent to fence markers (which break the copy button)
-
-3. Click any problem entry to jump directly to the relevant line in your editor.
-
-### Edit Front Matter
-
-The front matter editor provides a form-based UI for editing the YAML header of your tutorial without editing raw text.
-
-1. Right-click the tutorial in **My Tutorials** and select **Edit Front Matter**.
-
-2. The editor panel opens and displays your current tags, primary tag, author information, estimated time, and other fields.
-
-3. To search for and add a tag, type in the tag search box — Sage queries its local cache of IMS tags for fast results.
-
-4. To change the primary tag, click any existing tag in the primary tag section.
-
-5. Click **Save** when you are done. Sage updates the front matter in the Markdown file automatically.
-
-### Commit Changes to QA
-
-1. After making and saving your changes, right-click the tutorial in **My Tutorials** and select **Commit to QA**.
-
-2. A dialog lists all changed files for this tutorial. Select the files you want to include in the commit (for example, the Markdown file and any new images).
-
-3. Check **Automatically sync** to also push the commit to the remote repository.
-
-4. Click **Commit Changes**. Sage stages, commits, and optionally pushes your changes in a single operation.
-
-### Promote a Tutorial to Production
-
-When your tutorial is ready for production, Sage automates the entire publish workflow — normally a multi-step manual process.
-
-1. Right-click the tutorial in **My Tutorials** and select **Promote QA to Production**.
-
-2. Sage will:
-   - Sync your fork of the Production repository with the upstream
-   - Copy the tutorial files from the QA repository to your Production fork
-   - Commit the changes
-   - Open a pull request against the main Production repository
-
-3. Review the pull request details and click **Create** to submit.
-
-4. Curators will review and merge your pull request to publish the tutorial to production.
-
+3. When your tutorial is ready to publish:
+   - Right-click the tutorial in **My Tutorials** and select **Commit to QA** to push your changes to `<repo>-Contribution` and verify on `/tutorials-qa/<slug>`.
+   - Click :ui[Promote to Prod]{type=button} in the CodeLens at line 1 to run pre-flight checks, copy `<slug>.md` and referenced assets to the public Production repository (while keeping `rules.vr` in `-Contribution`), and open your Production pull request.
+   - For the next step in mastering Sage's AI and visual studios, continue with :tutorial[sage-agentic-authoring-and-studios].
