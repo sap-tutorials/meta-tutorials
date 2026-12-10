@@ -11,7 +11,7 @@ variables:
   - name: name
     type: string
     label: Variable Name
-    default: my-value
+    placeholder: my-value
 ---
 
 # Install and Set Up the Sage Tutorial Authoring Extension

@@ -11,11 +11,11 @@ variables:
   - name: name
     type: string
     label: Variable Name
-    default: my-value
+    placeholder: my-value
   - name: subaccount_id
     type: string
     label: Subaccount ID
-    default: my-trial-subaccount
+    placeholder: my-trial-subaccount
 ---
 
 # Author, Record, and Validate Tutorials with Sage's AI & Visual Studios
@@ -124,7 +124,7 @@ Instead of copying and pasting terminal outputs and diffs by hand, record your s
 
 ### Paste Clipboard Screenshots & Annotate Callouts in the Visual Hotspot Studio {time=4m}
 
-1. Capture a screenshot to your system clipboard (for example, using :kbd[Win+Shift+S] on Windows or :kbd[Cmd+Ctrl+Shift+4] on macOS).
+1. Capture a screenshot to your system clipboard (for example, using :kbd[Win+Shift+S] on Windows or :kbd[Meta+Ctrl+Shift+4] on macOS).
 
 2. Place your cursor inside a tutorial step and press :kbd[Mod+Alt+V] (or right-click and select **Paste Clipboard Screenshot into Tutorial Step**).
    - Sage automatically suggests a step-prefixed filename such as `01-initialize-the-cap-project.png`, saves the PNG into your tutorial directory, and inserts `![Alt Text](01-initialize-the-cap-project.png)`.
