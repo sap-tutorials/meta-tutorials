@@ -9,9 +9,11 @@ tags: [ tutorial>intermediate, technology-platform>sap-business-technology-platf
 time: 30
 variables:
   - name: name
+    type: string
     label: Variable Name
     default: my-value
   - name: subaccount_id
+    type: string
     label: Subaccount ID
     default: my-trial-subaccount
 ---
