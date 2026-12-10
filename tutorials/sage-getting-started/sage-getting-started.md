@@ -9,6 +9,7 @@ tags: [ tutorial>beginner, technology-platform>sap-business-technology-platform,
 time: 25
 variables:
   - name: name
+    type: string
     label: Variable Name
     default: my-value
 ---
