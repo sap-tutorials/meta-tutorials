@@ -131,10 +131,10 @@ Instead of copying and pasting terminal outputs and diffs by hand, record your s
 
 3. Click **$(target) Annotate Hotspots Visually** in the CodeLens right above the image line (or in the notification toast):
    - Click anywhere on the screenshot in the **Visual Hotspot Studio** canvas to place numbered pins (`1`, `2`, `3`).
-   - Drag pins to adjust their coordinates and type the explanation for each pin in the right-hand panel.
-   - Click :ui[Apply to Markdown]{type=button}. Sage updates the image line with `{hotspots="1:x%,y% 2:x%,y%"}` followed immediately by the synchronized numbered list.
+   - Drag pins to adjust their coordinates, optionally attach a Playwright UI-drift recapture recipe (`.screenshots.json`), and type the explanation for each pin in the right-hand panel.
+   - Click :ui[Apply Hotspots & Save Recipe]{type=button}. Sage updates the image line with `{hotspots="1:x%,y% 2:x%,y%"}` followed immediately by the synchronized numbered list. When UI themes change, run **Sage: Re-capture Tutorial Screenshots & Recalculate Hotspots (Playwright)** to re-snap the PNGs and recalculate hotspot coordinates automatically.
 
-### Build Quizzes, AI Grading & Assertions in the Graphical `rules.vr` Studio {time=4m}
+### Build Quizzes, AI Grading, `json-render` Challenges & Assertions {time=4m}
 
 1. Click **$(tasklist) Validation Rules (rules.vr)** in the CodeLens at line 1 (or click **$(tasklist) + Step N Quiz / Rule** above any step heading).
 
@@ -147,6 +147,18 @@ Instead of copying and pasting terminal outputs and diffs by hand, record your s
      - **+ Step Assertion (`[ASSERT_N]`)** (`cmd`, `http`, or `file` verification checks)
    - Click :ui[▶ Test Assertions (verify.sh)]{type=button} in the header bar to preview or run the compiled `verify.sh` script against your workspace.
    - Click :ui[Save rules.vr]{type=button}. Sage writes `rules.vr` and automatically ensures `auto_validation: true` is set in your tutorial's frontmatter.
+
+3. To design a guardrailed generative-UI step challenge (`json-render`), click **$(extensions) + Challenge Widget** above any step heading. Compose `heading`, `prose`, 4-option `mcq`, and AI-graded `freeText` nodes with live preview and automatic anti-leak answer separation.
+
+### Use the Learner Friction Heatmap, KG Radar, Video Converter & Snippet Library {time=4m}
+
+1. **In-Editor Learner Friction Heatmap:** Click **$(flame) Learner Heatmap** at line 1 to load live step completion rates, quiz retry rates, and step-mapped learner feedback comments. Click any step's friction badge (`🔥 Drop-off ~X% · Retry Y%`) to insert a pre-filled `> [!TROUBLESHOOT]` callout.
+
+2. **Knowledge Graph Prerequisite & Gap Radar:** Click **$(compass) KG Radar** at line 1 to detect implicit prerequisites from your CLI commands (`cf`, `cds`, `btp`, HANA Cloud, ABAP ADT), add `- :tutorial[slug]` or `skipIf.hasCompleted` in one click, and view recommended Missions and Groups.
+
+3. **YouTube / SAP TechEd Video-to-Tutorial Converter:** Run **Sage: Generate Tutorial from YouTube Video or SAP TechEd Session** from the Command Palette (:kbd[Mod+Shift+P]) to scaffold a complete `parser: v2` tutorial and `[AUTOAUTHOR_VIDEO_ALL]` rules from any YouTube video URL or live SAP TechEd session.
+
+4. **Reusable Snippet (`::include`) Browser & Extractor:** Highlight any repeatable setup instructions, right-click, and select **Extract Selection to Shared Snippet (`_snippets/`)** (or run **Sage: Browse & Insert Reusable Snippet (`::include`)**).
 
 ### Promote from QA to Production & Use the Admin Portal {time=2m}
 
