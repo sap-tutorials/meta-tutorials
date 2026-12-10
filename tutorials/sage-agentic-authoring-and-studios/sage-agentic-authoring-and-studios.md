@@ -95,7 +95,7 @@ Sage provides real-time IntelliSense (:kbd[Ctrl+Space]) and Quick Fixes (:kbd[Mo
 
 ### Insert Architecture Diagrams (`::diagram`) & Code Walkthroughs (`:::walkthrough`) {time=3m}
 
-1. Right-click in your tutorial editor and select **Sage: Insert Architecture / Sequence Diagram (::diagram)**.
+1. Right-click in your tutorial editor and select **Sage: Insert Architecture / Sequence Diagram (`::diagram`)**.
 
 2. Pick from five ready-to-customize SAP Mermaid diagram templates:
    - *SAP CAP + SAP HANA Cloud + AppRouter Architecture*
@@ -104,7 +104,7 @@ Sage provides real-time IntelliSense (:kbd[Ctrl+Space]) and Quick Fixes (:kbd[Mo
    - *Event-Driven Integration (SAP S/4HANA -> Event Mesh -> CAP)*
    - *Multi-Target Application (MTA) Build & Cloud Foundry Deploy*
 
-3. To create an interactive multi-stage code walkthrough, select one or more code blocks, right-click, and select **Sage: Insert / Wrap Multi-Stage Code Walkthrough (:::walkthrough)**.
+3. To create an interactive multi-stage code walkthrough, select one or more code blocks, right-click, and select **Sage: Insert / Wrap Multi-Stage Code Walkthrough (`:::walkthrough`)**.
 
 ### Record Terminal Commands & Code Changes with the Live Step Recorder {time=5m}
 
@@ -112,7 +112,7 @@ Instead of copying and pasting terminal outputs and diffs by hand, record your s
 
 1. Click **$(record) Record Step (Terminal & Code)** in the CodeLens at line 1 (or **Sage: Record Step** in the bottom status bar). The status bar turns orange: `$(record) Sage Recording Step (0 cmd, 0 file) — Click to Finish`.
 
-2. Open a VS Code integrated terminal (:kbd[Ctrl+`]) and run your tutorial commands (for example, `cds init` or `node -v`), then create or edit your project files and save them.
+2. Open a VS Code integrated terminal (:menu[Terminal > New Terminal]) and run your tutorial commands (for example, `cds init` or `node -v`), then create or edit your project files and save them.
 
 3. Click **$(debug-stop) Stop Step Recording & Synthesize Step** in the CodeLens (or click the orange status bar button):
    - Enter a step title (for example, `Initialize the CAP Project`).

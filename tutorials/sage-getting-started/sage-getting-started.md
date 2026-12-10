@@ -112,4 +112,3 @@ When you open any tutorial `.md` file, Sage displays a **CodeLens action bar** a
    - Right-click the tutorial in **My Tutorials** and select **Commit to QA** to push your changes to `<repo>-Contribution` and verify on `/tutorials-qa/<slug>`.
    - Click :ui[Promote to Prod]{type=button} in the CodeLens at line 1 to run pre-flight checks, copy `<slug>.md` and referenced assets to the public Production repository (while keeping `rules.vr` in `-Contribution`), and open your Production pull request.
    - For the next step in mastering Sage's AI and visual studios, continue with :tutorial[sage-agentic-authoring-and-studios].
-
