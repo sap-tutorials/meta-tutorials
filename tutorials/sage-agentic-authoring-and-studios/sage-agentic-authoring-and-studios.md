@@ -1,0 +1,156 @@
+---
+author_name: Thomas Jung
+author_profile: https://github.com/jung-thomas
+auto_validation: true
+keywords: tutorial, sage, ai, mcp, authoring
+parser: v2
+primary_tag: technology-platform>sap-business-technology-platform
+tags: [ tutorial>intermediate, technology-platform>sap-business-technology-platform, topic>artificial-intelligence ]
+time: 30
+variables:
+  - name: name
+    label: Variable Name
+    default: my-value
+  - name: subaccount_id
+    label: Subaccount ID
+    default: my-trial-subaccount
+---
+
+# Author, Record, and Validate Tutorials with Sage's AI & Visual Studios
+<!-- description --> Use Sage's AI skills, MCP servers, Live Step Recorder, Visual Screenshot Hotspot Studio, Graphical Validation Rules Studio, v2 Directive IntelliSense, and Admin Portal integration to author and maintain SAP Developer Tutorials.
+
+## You will learn
+  - How to sync the **SAP Developers MCP servers** and **AI authoring skills** across your workspace and use the `#sage_*` VS Code Language Model tools
+  - How to configure `syncTabs`, `glossary`, `skipIf`, `variables` (`{{var:name}}`), and `testedWith` provenance in the **SAP Fiori Horizon Front Matter Studio**
+  - How to use **Live v2 Directive & Tag IntelliSense** (`:kbd[Ctrl+Space]`) and **1-Click Quick Fixes** (`:kbd[Mod+.]`) for SAP Tranche 1 & 2 product naming and CLI deprecations
+  - How to record terminal commands and code changes into a complete step (with `.cast` recordings, `tree` blocks, `[!code ++]` diffs, and `[ASSERT_N]`) using the **Live Step Recorder**
+  - How to paste clipboard screenshots (`:kbd[Mod+Alt+V]`) and place interactive callout pins in the **Visual Screenshot Hotspot Studio**
+  - How to author quizzes, AI-Judged questions, `[CODECHECK_N]`, and `[ASSERT_N]` in the **Graphical `rules.vr` Studio** and promote tutorials from QA to Production
+
+## Prerequisites
+  - You have installed and configured the Sage extension (:tutorial[sage-getting-started])
+  - You have cloned at least one `<group>-Contribution` and `<group>` repository pair in your Sage workspace
+
+---
+
+### Sync AI Authoring Skills, MCP Servers, and VS Code LM Tools {time=4m}
+
+Sage automatically configures your workspace so AI coding assistants (GitHub Copilot Chat, Claude Code, OpenCode, and Cursor) understand all `developers.sap.com` v2 parser conventions and can query the live SAP Tutorials platform.
+
+1. Open the Command Palette (:kbd[Mod+Shift+P]) and run **Sage: Sync AI Authoring Skills & MCP**.
+
+2. Sage provisions:
+   - **`.vscode/mcp.json` and `.mcp.json`** with the four SAP Developers MCP endpoints (`sap-developers-search`, `sap-developers-graph`, `sap-developers-homepage`, and `sap-developers-auth`).
+   - **`.claude/skills/`** with the five canonical authoring skills:
+     - `sap-tutorial-author` — v2 structure, frontmatter, directives, callouts, and variables
+     - `sap-tutorial-branching` — OS conditional blocks, synced tabs, branch groups, and `skipIf`
+     - `sap-tutorial-freshness-upgrade` — CLI deprecations, CAP 10, `testedWith`, and Tranche 1 & 2 SAP product naming
+     - `sap-tutorial-quiz-and-grading` — `rules.vr` quizzes, `###Grading: ai-judged`, `[AUTOAUTHOR_*]`, `[CODECHECK_N]`, and `[ASSERT_N]` (in `-Contribution` repos)
+     - `tutorial-qa-to-prod` — pre-promotion checks and dual QA/Prod PR workflow (in `-Contribution` repos)
+   - **`AGENTS.md`, `CLAUDE.md`, and `.github/copilot-instructions.md`** in each repository.
+
+3. In GitHub Copilot Chat, reference any of the five native **Sage Language Model Tools**:
+   - `#sage_validate_tutorial` — runs the full v2 validator and `rules.vr` validator on a file
+   - `#sage_check_product_naming` — audits text against all 27 Tranche 1 & 2 SAP product naming rules
+   - `#sage_search_tags` — searches the official IMS taxonomy tag database
+   - `#sage_check_slug_available` — checks whether a candidate tutorial slug is available
+   - `#sage_generate_verify_script` — compiles `[ASSERT_N]` blocks from `rules.vr` into a runnable `verify.sh` script
+
+### Configure Modern v2 Front Matter & Auto-Detect Provenance Versions {time=4m}
+
+1. Open a tutorial `.md` file and run **Sage: Edit Current File Front Matter** from the Command Palette or sidebar context menu.
+
+2. In the **SAP Fiori Horizon Front Matter Studio**, explore the five sections:
+   - **Core & Author:** Set `parser: v2`, `auto_validation: true`, `time`, `author_name`, and `author_profile`.
+   - **Tags & Taxonomy:** Search and select your `primary_tag` and secondary `tags`.
+   - **Branching, Synced Tabs & Skip-Run:**
+     - Set `syncTabs` to `auto` to synchronize `[OPTION BEGIN [...]]` tabs (`Node.js`/`Java`, `HANA`/`PostgreSQL`, `Trial`/`Enterprise`, `VS Code`/`BAS`) across all steps.
+     - Set `glossary` to `auto` to enable inline SAP terminology hover definitions.
+     - Add prerequisite tutorial slugs in `skipIf.hasCompleted` so returning learners who already completed setup tutorials see a skip-run banner.
+   - **Interactive Variables (`{{var:name}}`):** Click :ui[+ Add Variable]{type=button} to define user inputs (such as `subaccount_id`) that live-substitute `{{var:subaccount_id}}` in code blocks and prose.
+   - **Tested With & Provenance (`testedWith`):** Click :ui[⚡ Auto-Detect Installed Versions]{type=button} to automatically populate your local `Node.js`, `@sap/cds-dk`, and `cf CLI` versions with today's date.
+
+3. Click :ui[Save Front Matter]{type=button}.
+
+### Use Live v2 IntelliSense, Tag Autocomplete & 1-Click Quick Fixes {time=4m}
+
+Sage provides real-time IntelliSense (:kbd[Ctrl+Space]) and Quick Fixes (:kbd[Mod+.]) directly in the Markdown editor:
+
+1. **Frontmatter Tag IntelliSense:** Place your cursor on `primary_tag:` or inside `tags: [ ... ]` in the YAML frontmatter and press :kbd[Ctrl+Space]. Type a product name (such as `business-technology-platform` or `hana-cloud`) to autocomplete the canonical `category>slug` tag.
+
+2. **Directive, Callout, Smart-Link & Variable IntelliSense:** Inside any step, type:
+   - `:` to autocomplete `:ui[Label]{type=button}`, `:menu[File > Save]`, `:kbd[Mod+S]`, `:icon[accept]`, `:ask[Prompt]`, `::compare`, `::diagram`, `::cast`, `:::walkthrough`, or `:::figure`.
+   - `> [!` to autocomplete `[!NOTE]`, `[!TIP]`, `[!WARNING]`, `[!IMPORTANT]`, `[!CAUTION]`, `[!RESULT]`, `[!HINT]`, `[!SOLUTION]`, `[!TROUBLESHOOT]`, or `[!DETAILS] Title`.
+   - `:tutorial[` or `::requires[` to autocomplete tutorial slugs with their titles.
+   - `{{var:` to autocomplete variable names declared in your frontmatter `variables:` list.
+
+3. **1-Click Quick Fixes (:kbd[Mod+.]):**
+   - Hover over any outdated SAP product name (Tranches 1 & 2, such as `PostgreSQL on SAP BTP` or `SAP BTP, Cloud Foundry runtime`) and press :kbd[Mod+.] to replace it with the approved first-mention or short-form name.
+   - Hover over deprecated CLI commands in shell fences (such as `cds serve --in-memory` or `cf push -n`) and press :kbd[Mod+.] to rewrite them.
+   - Place your cursor on a line containing `click **Deploy**` or `` `Ctrl+Shift+P` `` and press :kbd[Mod+.] to convert them into `:ui[Deploy]{type=button}` and `:kbd[Mod+Shift+P]`.
+
+4. **Per-Step Duration CodeLenses:** Above every `### Step N` heading, click **$(clock) Step N: Stamp {time=Xm}** to stamp the estimated step duration and update the total `time:` in frontmatter.
+
+### Insert Architecture Diagrams (`::diagram`) & Code Walkthroughs (`:::walkthrough`) {time=3m}
+
+1. Right-click in your tutorial editor and select **Sage: Insert Architecture / Sequence Diagram (::diagram)**.
+
+2. Pick from five ready-to-customize SAP Mermaid diagram templates:
+   - *SAP CAP + SAP HANA Cloud + AppRouter Architecture*
+   - *OAuth 2.0 Authorization Code + PKCE Sequence Diagram*
+   - *SAP AI Core & HANA Vector Engine RAG Pipeline*
+   - *Event-Driven Integration (SAP S/4HANA -> Event Mesh -> CAP)*
+   - *Multi-Target Application (MTA) Build & Cloud Foundry Deploy*
+
+3. To create an interactive multi-stage code walkthrough, select one or more code blocks, right-click, and select **Sage: Insert / Wrap Multi-Stage Code Walkthrough (:::walkthrough)**.
+
+### Record Terminal Commands & Code Changes with the Live Step Recorder {time=5m}
+
+Instead of copying and pasting terminal outputs and diffs by hand, record your step live:
+
+1. Click **$(record) Record Step (Terminal & Code)** in the CodeLens at line 1 (or **Sage: Record Step** in the bottom status bar). The status bar turns orange: `$(record) Sage Recording Step (0 cmd, 0 file) — Click to Finish`.
+
+2. Open a VS Code integrated terminal (:kbd[Ctrl+`]) and run your tutorial commands (for example, `cds init` or `node -v`), then create or edit your project files and save them.
+
+3. Click **$(debug-stop) Stop Step Recording & Synthesize Step** in the CodeLens (or click the orange status bar button):
+   - Enter a step title (for example, `Initialize the CAP Project`).
+   - Choose **Insert at cursor** (or **Append to end of tutorial**).
+   - Choose **Yes** to save an asciinema v2 `.cast` terminal recording (`::cast[...]`) and **Yes** to append `[ASSERT_N]` verification specs to `rules.vr`.
+
+> [!RESULT]
+> Sage inserts a complete `### Initialize the CAP Project {time=Xm}` step containing the `::cast[...]` player, sanitized ```` ```console ```` blocks, `> [!RESULT]` callouts, ASCII ```` ```tree ```` blocks for created files, and `[!code ++]` / `[!code --]` diffs for modified files!
+
+### Paste Clipboard Screenshots & Annotate Callouts in the Visual Hotspot Studio {time=4m}
+
+1. Capture a screenshot to your system clipboard (for example, using :kbd[Win+Shift+S] on Windows or :kbd[Cmd+Ctrl+Shift+4] on macOS).
+
+2. Place your cursor inside a tutorial step and press :kbd[Mod+Alt+V] (or right-click and select **Paste Clipboard Screenshot into Tutorial Step**).
+   - Sage automatically suggests a step-prefixed filename such as `01-initialize-the-cap-project.png`, saves the PNG into your tutorial directory, and inserts `![Alt Text](01-initialize-the-cap-project.png)`.
+
+3. Click **$(target) Annotate Hotspots Visually** in the CodeLens right above the image line (or in the notification toast):
+   - Click anywhere on the screenshot in the **Visual Hotspot Studio** canvas to place numbered pins (`1`, `2`, `3`).
+   - Drag pins to adjust their coordinates and type the explanation for each pin in the right-hand panel.
+   - Click :ui[Apply to Markdown]{type=button}. Sage updates the image line with `{hotspots="1:x%,y% 2:x%,y%"}` followed immediately by the synchronized numbered list.
+
+### Build Quizzes, AI Grading & Assertions in the Graphical `rules.vr` Studio {time=4m}
+
+1. Click **$(tasklist) Validation Rules (rules.vr)** in the CodeLens at line 1 (or click **$(tasklist) + Step N Quiz / Rule** above any step heading).
+
+2. In the **SAP Fiori Horizon Validation Rules Studio**:
+   - **Global AI Directives:** Choose whether to enable `[AUTOAUTHOR_ALL]`, `[AUTOAUTHOR_ALL:mcq]`, `[AUTOAUTHOR_VIDEO_ALL url=...]`, or toggle `[GRADING_CONTEXT]` (`###Domain`, `###GradingCriteria`, `###CommonMistakes`).
+   - **Add Per-Step Rules:** Use the **+ Add Step Rule** toolbar to add:
+     - **+ Single-Choice Quiz** or **+ Multiple-Choice Quiz** (click radio buttons or checkboxes to mark `[x]` correct options visually)
+     - **+ AI-Judged Free-Text** (`###Rule: exact-match` + `###Grading: ai-judged`)
+     - **+ AI CodeCheck (`[CODECHECK_N]`)** (`###Goal`, `###Language`, `###Hints`, `###ReferenceSolution`)
+     - **+ Step Assertion (`[ASSERT_N]`)** (`cmd`, `http`, or `file` verification checks)
+   - Click :ui[▶ Test Assertions (verify.sh)]{type=button} in the header bar to preview or run the compiled `verify.sh` script against your workspace.
+   - Click :ui[Save rules.vr]{type=button}. Sage writes `rules.vr` and automatically ensures `auto_validation: true` is set in your tutorial's frontmatter.
+
+### Promote from QA to Production & Use the Admin Portal {time=2m}
+
+1. **Check Links & Branching Consistency:** Right-click in the editor and run **Sage: Check External Links & :tutorial[slug] References** and **Sage: Audit Option Tabs & Branching Consistency** (or **Sage: Audit & Clean Orphaned / Case-Mismatched Tutorial Images**).
+
+2. **Promote QA to Production:** Click **$(rocket) Promote to Prod** in the CodeLens at line 1:
+   - Sage verifies there are no validation errors or missing assets, offers to strip any `%%` author notes or `:::qa-only` blocks, copies `<slug>.md` and referenced assets to the public Production repository (while keeping `rules.vr` in `-Contribution`), and lets you compare the QA ↔ Prod diff in one click.
+
+3. **Open the Admin & Author Portal:** Click **$(organization) Admin Portal** in the CodeLens at line 1 to open `/admin-ui/#missions`, `/admin-ui/#groups`, `/admin-ui/#feedbackList`, `/admin-ui/#tutorialEngagement`, or `/admin-ui/#pats`.
