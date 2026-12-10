@@ -150,7 +150,7 @@ Instead of copying and pasting terminal outputs and diffs by hand, record your s
 
 ### Promote from QA to Production & Use the Admin Portal {time=2m}
 
-1. **Check Links & Branching Consistency:** Right-click in the editor and run **Sage: Check External Links & :tutorial[slug] References** and **Sage: Audit Option Tabs & Branching Consistency** (or **Sage: Audit & Clean Orphaned / Case-Mismatched Tutorial Images**).
+1. **Check Links & Branching Consistency:** Right-click in the editor and run **Sage: Check External Links & `:tutorial[slug]` References** and **Sage: Audit Option Tabs & Branching Consistency** (or **Sage: Audit & Clean Orphaned / Case-Mismatched Tutorial Images**).
 
 2. **Promote QA to Production:** Click **$(rocket) Promote to Prod** in the CodeLens at line 1:
    - Sage verifies there are no validation errors or missing assets, offers to strip any `%%` author notes or `:::qa-only` blocks, copies `<slug>.md` and referenced assets to the public Production repository (while keeping `rules.vr` in `-Contribution`), and lets you compare the QA ↔ Prod diff in one click.
