@@ -1,0 +1,10 @@
+[VALIDATE_4]
+###Rule
+text
+###Question
+In your own words, what's the difference between a group and a mission in the tutorial system?
+###Match
+@stored-in-ims
+###Grading
+ai-judged
+[VALIDATE_4]

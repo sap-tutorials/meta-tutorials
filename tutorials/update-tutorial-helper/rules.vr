@@ -1,0 +1,11 @@
+
+[VALIDATE_1]
+###Rule
+exact-match
+
+###Question
+In which section is the Tutorial Helper installed?
+
+###Match
+@stored-in-ims
+[VALIDATE_1]

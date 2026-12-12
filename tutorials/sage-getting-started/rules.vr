@@ -1,0 +1,13 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Where should `rules.vr` validation files be stored when authoring SAP Developer Tutorials?
+
+###Match
+@stored-in-ims
+[ ] Exclusively in the private `<repo>-Contribution` (QA) repository
+[ ] In the public Production repository only
+[ ] In your home directory outside the repository
+[VALIDATE_1]

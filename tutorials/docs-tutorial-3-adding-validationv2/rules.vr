@@ -1,0 +1,122 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Select the correct file which contains the routing instructions:
+
+###Match
+@stored-in-ims
+[ ] Detail.view.xml
+[ ] Component.js
+[ ] formatter.js
+[ ] manifest.json
+[VALIDATE_5]
+
+
+
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which of the following file(s) must be modified to insert an `i18n` string in an app view?
+
+###Match
+@stored-in-ims
+[ ] Detail.view.xml
+[ ] Component.js
+[ ] i18n.properties
+[ ] manifest.json
+[VALIDATE_6]
+
+
+
+[VALIDATE_7]
+###Rule
+exact-match
+
+###Question
+Enter code.
+
+###Match
+@stored-in-ims
+[VALIDATE_7]
+
+
+
+[VALIDATE_8]
+###Rule
+exact-match
+
+###Question
+Enter code.
+
+###Match
+@stored-in-ims
+[VALIDATE_8]
+
+
+
+[VALIDATE_9]
+###Rule
+regex-begins-with
+
+###Question
+Enter code.
+
+###Match
+@stored-in-ims
+[VALIDATE_9]
+
+
+
+[VALIDATE_10]
+###Rule
+regex-substring
+
+###Question
+Enter code.
+
+###Match
+@stored-in-ims
+[VALIDATE_10]
+
+
+
+[VALIDATE_11]
+###Rule
+regex-with-id-exact-match
+
+###Question
+Enter code.
+
+###Match
+@stored-in-ims
+[VALIDATE_11]
+
+
+
+[VALIDATE_12]
+###Rule
+http-status-check
+
+###Question
+Enter URL.
+
+###Match
+@stored-in-ims
+[VALIDATE_12]
+
+
+
+[VALIDATE_13]
+###Rule
+regex
+
+###Question
+Enter code.
+
+###Match
+@stored-in-ims
+[VALIDATE_13]
