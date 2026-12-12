@@ -6,9 +6,9 @@ single-choice
 How many extensions are recommended to get started writing developer tutorials in VS Code?
 
 ###Match
+@stored-in-ims
 [ ] One
-[x] Two
+[ ] Two
 [ ] Four
 [ ] Five
-
 [VALIDATE_6]
