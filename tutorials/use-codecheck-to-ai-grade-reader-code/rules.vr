@@ -14,7 +14,4 @@ true
 - The title field uses the `localized` keyword
 
 ###ReferenceSolution
-entity Books : managed {
-  key ID : Integer;
-  title  : localized String(111);
-}
+@stored-in-ims
