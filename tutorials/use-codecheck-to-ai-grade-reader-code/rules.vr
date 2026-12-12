@@ -1,0 +1,20 @@
+[CODECHECK_4]
+###Goal
+The reader writes a CDS entity definition with three required parts: an aspect (`: managed`), a key field of type Integer named ID, and a localized String title field with a length annotation. Verify that all three are present and the entity is named Books.
+
+###Language
+cds
+
+###AllowFileUpload
+true
+
+###Hints
+- The aspect comes after the entity name, separated by a colon
+- Use the `key` keyword on the ID field
+- The title field uses the `localized` keyword
+
+###ReferenceSolution
+entity Books : managed {
+  key ID : Integer;
+  title  : localized String(111);
+}

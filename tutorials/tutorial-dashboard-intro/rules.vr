@@ -6,9 +6,9 @@ multiple-choice
 Which of the following are filtering methods on the Tutorial Dashboard
 
 ###Match
+@stored-in-ims
 [ ] owner name
-[x] primary tag
+[ ] primary tag
 [ ] last updated
-[x] monitored
-
+[ ] monitored
 [VALIDATE_6]

@@ -6,7 +6,7 @@ single-choice
 True or False - Pipes are required on the outside of table content.
 
 ###Match
+@stored-in-ims
 [ ] True
-[x] False
-
+[ ] False
 [VALIDATE_3]
