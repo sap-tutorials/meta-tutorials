@@ -1,6 +1,6 @@
 ---
-author_name: Riley Rainey
-author_profile: https://github.com/rbrainey 
+author_name: Thomas Jung
+author_profile: https://github.com/jung-thomas
 parser: v2
 keywords: tutorial
 primary_tag: tutorial>tutorial
@@ -21,7 +21,7 @@ time: 30
 ## Introduction
 > **IMPORTANT:** If you haven't already done so, visit our [SAP Build Work Zone Workspace](https://workzone.one.int.sap/site#workzone-home&/groups/A7NmsKmoG9vVaxizKhdQOk/overview_page/r9dX7mvdcXW5KMmWvG2NYl).
 
->If you have any questions, write to <riley.rainey@sap.com>.
+>If you have any questions, write to <thomas.jung@sap.com> or post in the **Developer Tutorial Authors** channel in Microsoft Teams.
 
 ### What are Developer Tutorials?
 
@@ -98,7 +98,7 @@ If the content might be useful at an event or if it merits Community recognition
 
 >    ![Excel](excel.png)
 
-Once you have an outline of the tutorials you want to create, send it to your developer advocate and <a href="mailto:riley.rainey@sap.com">Riley Rainey</a>.
+Once you have an outline of the tutorials you want to create, share it with your Developer Advocate or contact [Thomas Jung](mailto:thomas.jung@sap.com).
 
 
 ### Tutorial Development
@@ -160,7 +160,7 @@ Tutorials support metadata tagging.  Tags are essential to content search and an
 
 SAP Tutorial tagging is closely aligned with SAP standards. That core SAP system is called [**Semaphore**](https://wiki.one.int.sap/wiki/pages/viewpage.action?pageId=4740712730). You can inspect available tags using the [IMS Tags Page](https://imsprod-approuter.cfapps.us30.hana.ondemand.com/ui/tags) to locate the tags relevant to your content.  You can copy the coded tag from the `MD format` column for use in a Tutorial. We'll describe the details in a subsequent tutorial.
 
->If you are unable to reach the **IMS Tags Page** please contact <a href="mailto:riley.rainey@sap.com">Riley Rainey</a>.
+>If you need help locating or requesting a tag, contact [Thomas Jung](mailto:thomas.jung@sap.com) or post in the **Developer Tutorial Authors** Microsoft Teams channel.
 
 >**IMPORTANT:** Tags are maintained by a central group outside Developer Relations not connected to the tutorials. New tags can be added, but that may require interactions with the Semaphore and Community teams.
 

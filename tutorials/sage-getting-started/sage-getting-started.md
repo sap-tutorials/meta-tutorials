@@ -1,6 +1,6 @@
 ---
-author_name: Riley Rainey
-author_profile: https://github.com/rbrainey
+author_name: Thomas Jung
+author_profile: https://github.com/jung-thomas
 auto_validation: true
 keywords: tutorial, sage, vscode
 parser: v2

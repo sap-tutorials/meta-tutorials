@@ -1,10 +1,10 @@
 version = 1
-SPDX-PackageName = "Joshua-tutorials"
-SPDX-PackageSupplier = "Joshua Margo (joshua.margo@sap.com)"
-SPDX-PackageDownloadLocation = "https://github.com/sap-tutorials/Joshua-tutorials"
+SPDX-PackageName = "meta-tutorials"
+SPDX-PackageSupplier = "Thomas Jung (thomas.jung@sap.com)"
+SPDX-PackageDownloadLocation = "https://github.com/sap-tutorials/meta-tutorials"
 
 [[annotations]]
 path = "**"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2022 SAP SE or an SAP affiliate company and https://github.com/sap-tutorials/Joshua-tutorials"
+SPDX-FileCopyrightText = "2022-2026 SAP SE or an SAP affiliate company and sap-tutorials/meta-tutorials contributors"
 SPDX-License-Identifier = "CC-BY-4.0"

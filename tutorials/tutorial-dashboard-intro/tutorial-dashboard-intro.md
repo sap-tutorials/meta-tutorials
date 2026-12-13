@@ -1,6 +1,6 @@
 ---
-author_name: Riley Rainey
-author_profile: https://github.com/rbrainey
+author_name: Thomas Jung
+author_profile: https://github.com/jung-thomas
 keywords: tutorial
 auto_validation: true
 time: 10
@@ -36,7 +36,7 @@ parser: v2
 ### Access the Tutorial Dashboard
 - You can access the Tutorial Dashboard [here](https://imsprod-approuter.cfapps.us30.hana.ondemand.com/ui/tutorialDashboard)
   
->If you are unable to access the Tutorial Dashboard (see step #1), please contact [Riley Rainey](mailto:riley.rainey@sap.com).
+>If you need author access or assistance, post in the **Developer Tutorial Authors** Microsoft Teams channel or contact [Thomas Jung](mailto:thomas.jung@sap.com).
 
 - By default, the dashboard will show tutorials in groups of twenty.  You can change this by selecting a different number to view.  This selector is located at the bottom right of the page.
   

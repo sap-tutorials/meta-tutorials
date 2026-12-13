@@ -5,10 +5,11 @@ params:
     default: us10
 ---
 
-Follow these steps to create a BTP Trial account in region **{{param:region}}**:
+Follow these steps to set up or select an SAP BTP Trial subaccount in region **{{param:region}}**:
 
-1. Navigate to [SAP BTP Trial](https://account.hanatrial.ondemand.com/).
-2. Select region `{{param:region}}` during signup.
-3. Complete the registration form and confirm your email.
+1. Open the [SAP BTP Cockpit](https://cockpit.btp.cloud.sap) and choose :ui[Go To Your Trial Account]{type=button} (or register for a free trial if prompted).
+2. If you are provisioning a new trial subaccount, select region `{{param:region}}` when prompted and choose :ui[Create]{type=button}.
+3. Open your trial subaccount overview and confirm the Cloud Foundry environment is enabled.
 
-> **Note:** Free trial accounts expire after 365 days. Renew before expiry to keep your data.
+> [!NOTE]
+> Trial subaccounts periodically pause inactive runtimes. If an application is stopped when you return later, restart it from the subaccount's **Spaces** view or via `cf start`.

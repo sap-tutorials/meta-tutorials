@@ -1,6 +1,6 @@
 ---
-author_name: Joshua Margo
-author_profile: https://github.com/jmmargo  
+author_name: Thomas Jung
+author_profile: https://github.com/jung-thomas
 keywords: tutorial, authoring
 primary_tag: type>tutorial
 tags: [  tutorial>beginner, tutorial  ]
@@ -176,9 +176,8 @@ Within a few minutes of pushing your tutorial, you can view your tutorial on the
 
 ### Test tutorial
 
->__*The first draft of anything is shit.*__
->
->&nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(allegedly) Ernest Hemingway
+> [!IMPORTANT]
+> Thoroughly walk through every step and validation question on `/tutorials-qa/<slug>` before requesting review and publishing to production.
 
 Don't rush to publish your tutorial. Make sure the tutorial is tested by the following people:
 

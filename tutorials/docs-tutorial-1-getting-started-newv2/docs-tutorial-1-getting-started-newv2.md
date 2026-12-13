@@ -1,5 +1,5 @@
 ---
-author_name: Thomas jung
+author_name: Thomas Jung
 author_profile: https://github.com/jung-thomas
 keywords: tutorial
 parser: v2
@@ -136,19 +136,18 @@ Make sure to verify your email address and set it as your primary email address.
 
 To work smoothly with the plugin and to enable 2-factor authentication, it is best to set up the connection between your laptop and GitHub via SSH.
 
-> **IMPORTANT:** Do NOT use a passphrase when setting up SSH.
+> [!IMPORTANT]
+> Protect your private SSH key with a strong passphrase and add it to your OS SSH agent (`ssh-add`), or sign in with HTTPS via Git Credential Manager / VS Code GitHub authentication.
 
-1. Generate a new SSH key, as described in [Generating a new SSH key](https://help.github.com/en/enterprise/2.16/user/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
+1. Generate a new Ed25519 SSH key, as described in [Generating a new SSH key and adding it to the ssh-agent](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
 
-    - Open a Bash window -- in the explorer, right-click and select **Git Bash Here**.
+    - Open a terminal and run the following command using your GitHub email address:
 
-    - Run the following command after changing it to use your email address from GitHub:
-
-        ```Bash
-        ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
+        ```bash
+        ssh-keygen -t ed25519 -C "your_email@example.com"
         ```
 
-        Press **Enter** and leave blank both the directory and the passphrase.
+        Accept the default key location and enter a strong passphrase when prompted.
 
     >2 files are generated in the `.ssh` directory of your user folder -- `id_rsa` and `id_rsa.pub`, private and public keys. For me, the proper/default directory was the `C:\Users\I031617.GLOBAL\.ssh` folder.
 
@@ -229,9 +228,9 @@ Generally, setting these in the global settings is enough, but a bug in Atom som
 
 >If ever you need to change the name that appears at the top of a tutorial, add the following metadata at the start of the Markdown file for that tutorial.
 
-```
-author_name: Riley Rainey
-author_profile: https://github.com/rbrainey
+```yaml
+author_name: Thomas Jung
+author_profile: https://github.com/jung-thomas
 ```
 
 ### Sign the Contributor License Agreement for the appropriate Production repo

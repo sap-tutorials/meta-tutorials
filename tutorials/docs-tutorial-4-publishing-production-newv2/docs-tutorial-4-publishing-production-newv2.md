@@ -1,6 +1,6 @@
 ---
-author_name: Joshua Margo
-author_profile: https://github.com/jmmargo
+author_name: Thomas Jung
+author_profile: https://github.com/jung-thomas
 primary_tag: topic>cloud
 tags: [  tutorial>beginner, topic>cloud   ]
 time: 5
@@ -19,7 +19,7 @@ To publish a tutorial, your finished tutorial is copied from the `Tutorials-Cont
 
 You then request that the tutorials be merged into the production `Tutorials` repository in the `sap-tutorials` account, by creating a pull request, which asks the `sap-tutorials` account to pull your changes into their repository.
 
->Instructions for how to do this using Visual Studio Code can be found in [Use Visual Studio Code to Author Tutorials](vscode-getting-started).
+>Instructions for setting up and authoring in Visual Studio Code with the Sage extension can be found in :tutorial[sage-getting-started].
 
 Once in the production repository, an automatic process creates the tutorial page in the live [**Tutorial Navigator**](https://developers.sap.com/tutorial-navigator.html), usually within 5 minutes.
 
