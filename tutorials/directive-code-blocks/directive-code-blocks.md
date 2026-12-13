@@ -29,7 +29,7 @@ placeholders: auto
 > [!NOTE]
 > You can inspect the code-block features and adapt their Markdown without running the sample commands. An SAP BTP account and the corresponding command-line tools are needed only if you choose to execute the examples. `<YOUR_SUBACCOUNT_ID>` is an illustrative placeholder.
 
-Console blocks separate command lines from output. Tag your fence `console`, `shell-session`, or `terminal-session` — or keep syntax highlighting on a shell language fence by adding `{prompt}` (for example, ```` ```bash {prompt} ````). Lines starting with `$`, `>`, `PS>`, or `#` are treated as commands; all other lines render as dimmed output, and the Copy button copies **commands only**, without prompts.
+Console blocks separate command lines from output. Tag your fence `console`, `shell-session`, or `terminal-session` — or keep syntax highlighting on a shell language fence by adding `{prompt=true}` (for example, ```` ```bash {prompt=true} ````). Lines starting with `$`, `>`, `PS>`, or `#` are treated as commands; all other lines render as dimmed output, and the Copy button copies **commands only**, without prompts.
 
 ```console
 $ cf login -a https://api.cf.eu10.hana.ondemand.com
@@ -50,9 +50,9 @@ tutorials-srv   started           web:1/1
 
 Copying this block yields three lines: the three `cf` commands, prompts stripped.
 
-Adding `{prompt}` to a `bash` fence gives you full shell syntax highlighting plus multi-line continuation and prompt-stripped copy:
+Adding `{prompt=true}` to a `bash` fence gives you full shell syntax highlighting plus multi-line continuation and prompt-stripped copy:
 
-```bash {prompt}
+```bash {prompt=true}
 $ cf create-service hana hdi-shared \
   my-hdi-container
 Creating service instance my-hdi-container...
