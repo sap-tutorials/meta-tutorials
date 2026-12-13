@@ -6,8 +6,9 @@ single-choice
 Which path and slug format is valid for a new tutorial in a single-repo `sap-tutorials` repository?
 
 ###Match
+@stored-in-ims
 [ ] tutorials/CAP_HANA_Service/CAP_HANA_Service.md
-[x] tutorials/cap-hana-cloud-service/cap-hana-cloud-service.md
+[ ] tutorials/cap-hana-cloud-service/cap-hana-cloud-service.md
 [ ] src/cap-hana-cloud-service/README.md
 [ ] tutorials/cap-hana-cloud-service/index.md
 [VALIDATE_1]
@@ -20,7 +21,7 @@ exact-match
 What value must always be set for the `parser` key in YAML frontmatter?
 
 ###Match
-v2
+@stored-in-ims
 [VALIDATE_2]
 
 [VALIDATE_4]
@@ -31,8 +32,7 @@ multiple-choice
 Which two statements are true when adding a starter `rules.vr` quiz to a brand-new tutorial in a single-repo topic?
 
 ###Match
-[x] Set `auto_validation: true` in `<slug>.md` frontmatter and place `rules.vr` in `tutorials/<slug>/` alongside `<slug>.md`
-[x] Mark the correct option with `[x]` (or write cleartext `###Match`) on your PR branch so `tutorial-pr.yml` stages the secret in HANA and rewrites it to `@stored-in-ims`
-[ ] Write `@stored-in-ims` manually without supplying `[x]` so the platform guesses the right option
-[ ] Open a separate pull request in a `-Contribution` repository after merging `<slug>.md`
+@stored-in-ims
+[ ] Set `auto_validation: true` in `<slug>.md` frontmatter and place `rules.vr` in `tutorials/<slug>/` alongside `<slug>.md`
+[ ] Mark the correct option with `[x]` (or write cleartext `
 [VALIDATE_4]

@@ -6,9 +6,10 @@ single-choice
 What is the maximum number of changed tutorials in a single pull request that `tutorial-pr.yml` will automatically build for `/tutorials-qa/<slug>` preview?
 
 ###Match
+@stored-in-ims
 [ ] 1
 [ ] 5
-[x] 20
+[ ] 20
 [ ] Unlimited
 [VALIDATE_1]
 
@@ -20,8 +21,9 @@ single-choice
 In a single-repo repository, why must you run `git pull --rebase` after pushing a pull request that contains new `[x]` quiz answers?
 
 ###Match
+@stored-in-ims
 [ ] Because GitHub automatically renames your feature branch to `main`
-[x] Because `sap-tutorials-bot` syncs the answers to HANA and pushes a commit to your PR branch stripping cleartext to `@stored-in-ims`
+[ ] Because `sap-tutorials-bot` syncs the answers to HANA and pushes a commit to your PR branch stripping cleartext to `@stored-in-ims`
 [ ] Because QA previews only build after two manual pushes
 [ ] Because OSPO deletes unmerged branches after 90 seconds
 [VALIDATE_2]
@@ -34,8 +36,9 @@ multiple-choice
 Which two practices help you merge smoothly under SAP OSPO branch protection on a migrated single-repo repository?
 
 ###Match
-[x] Wait until `sap-tutorials-bot` pushes its answer-sync commit before requesting peer review so the bot push does not dismiss an earlier approval
-[x] Use `Squash and merge` after receiving at least one approval from someone other than the PR author and last pusher
+@stored-in-ims
+[ ] Wait until `sap-tutorials-bot` pushes its answer-sync commit before requesting peer review so the bot push does not dismiss an earlier approval
+[ ] Use `Squash and merge` after receiving at least one approval from someone other than the PR author and last pusher
 [ ] Push urgent typo fixes directly to `main` using `git push --force`
 [ ] Submit cleartext `[x]` quiz answers from an external fork pull request
 [VALIDATE_4]

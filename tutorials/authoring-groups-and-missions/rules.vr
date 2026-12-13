@@ -6,8 +6,9 @@ single-choice
 How is a learner's completion of a Group or Mission recorded on `developers.sap.com` (`#1934`)?
 
 ###Match
+@stored-in-ims
 [ ] The learner must email a screenshot of each completed tutorial to a Center Admin
-[x] Completing the required member tutorials automatically triggers server-side rollup completion for parent Groups and Missions
+[ ] Completing the required member tutorials automatically triggers server-side rollup completion for parent Groups and Missions
 [ ] Groups track completion automatically, whereas Missions only track views
 [ ] Learners must pass a separate exam outside `developers.sap.com` for every Group
 [VALIDATE_1]
@@ -20,9 +21,10 @@ multiple-choice
 Which two statements accurately contrast Synthetic (path-as-group) cards with Real Groups inside a Mission?
 
 ###Match
-[x] A Synthetic (path-as-group) Completion Path of `Tutorial` items renders as a card using the path's title without creating a standalone `/groups/<slug>/` page
+@stored-in-ims
+[ ] A Synthetic (path-as-group) Completion Path of `Tutorial` items renders as a card using the path's title without creating a standalone `/groups/<slug>/` page
 [ ] Synthetic groups automatically create a public `/groups/<slug>/` landing page for reuse across Missions
-[x] A Real Group Path Item (`Type: Group`) points to an existing `Groups` record that has its own `/groups/<slug>/` page and can be shared across Missions
+[ ] A Real Group Path Item (`Type: Group`) points to an existing `Groups` record that has its own `/groups/<slug>/` page and can be shared across Missions
 [ ] Leaving a Path Item row with an empty `Type` is recommended as a visual spacer between cards
 [VALIDATE_2]
 
@@ -34,8 +36,9 @@ single-choice
 Which visibility tier hides a tutorial from public search, sitemaps, and the Tutorial Navigator while still serving it (`200 OK`) to SAP CodeJam attendees who open the direct `/tutorials/<slug>` link?
 
 ###Match
+@stored-in-ims
 [ ] `LISTED`
-[x] `UNLISTED`
+[ ] `UNLISTED`
 [ ] `ROLE_GATED`
 [ ] `DRAFT_ONLY`
 [VALIDATE_3]
@@ -48,7 +51,7 @@ exact-match
 What slug prefix (including the trailing hyphen) is used for Groups and Missions focused on SAP Integration Suite?
 
 ###Match
-integration-
+@stored-in-ims
 [VALIDATE_4]
 
 [VALIDATE_5]
@@ -59,8 +62,9 @@ single-choice
 How should ongoing additions or updates to Missions and Groups be applied in production (`#3393`)?
 
 ###Match
+@stored-in-ims
 [ ] By editing cold-start seed files such as `homepage-shelves-defaults.js` in git
-[x] By a Center Admin through `/admin-ui/` or the `curate_missions_and_groups` batch curation action (`npm run admin:curate` / `/mcp-admin`)
+[ ] By a Center Admin through `/admin-ui/` or the `curate_missions_and_groups` batch curation action (`npm run admin:curate` / `/mcp-admin`)
 [ ] By committing a `mission.yaml` file inside `tutorials/<slug>/`
 [ ] By renaming tutorial slugs to start with `mission-`
 [VALIDATE_5]

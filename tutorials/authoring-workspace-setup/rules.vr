@@ -6,8 +6,9 @@ single-choice
 Which SAP Business Technology Platform role collection should a regular tutorial author request to preview `/tutorials-qa/<slug>` builds and use SAGE, and what must you do right after it is granted?
 
 ###Match
+@stored-in-ims
 [ ] Request `Tutorials Admin`, then clear your local Git cache
-[x] Request `Tutorials Author` (`Tutorial.Author` scope), then sign out of `developers.sap.com` and sign back in so a fresh token is issued
+[ ] Request `Tutorials Author` (`Tutorial.Author` scope), then sign out of `developers.sap.com` and sign back in so a fresh token is issued
 [ ] Request both `Tutorials Admin` and `Cloud Foundry Space Developer` before opening any pull request
 [ ] No role collection is required for `/tutorials-qa/<slug>` previews
 [VALIDATE_2]
@@ -20,8 +21,9 @@ multiple-choice
 Which two indicators confirm that a `sap-tutorials/<repo>` repository uses the Single-Repo (2027 Standard) workflow rather than the legacy dual-repo setup?
 
 ###Match
-[x] `.github/workflows/tutorial-pr.yml` and `AGENTS.md` are present in `sap-tutorials/<repo>`
-[x] Both `<slug>.md` and `rules.vr` live side-by-side under `tutorials/<slug>/` in `sap-tutorials/<repo>`
+@stored-in-ims
+[ ] `.github/workflows/tutorial-pr.yml` and `AGENTS.md` are present in `sap-tutorials/<repo>`
+[ ] Both `<slug>.md` and `rules.vr` live side-by-side under `tutorials/<slug>/` in `sap-tutorials/<repo>`
 [ ] Quiz files (`rules.vr`) must be committed only inside a separate `<repo>-Contribution` repository
 [ ] Authors push directly to `main` without opening a pull request
 [VALIDATE_3]
@@ -34,8 +36,9 @@ single-choice
 Why should you clone `sap-tutorials` repositories outside OneDrive, iCloud Drive, or Dropbox-synced folders, and how should SSH keys be configured if you choose SSH over HTTPS?
 
 ###Match
+@stored-in-ims
 [ ] Cloud-synced folders reject `.vr` filenames, and SSH keys must have an empty passphrase for VS Code
-[x] Cloud sync daemons lock `.git/index.lock` files during Git operations, and any Ed25519 SSH key must be protected with a strong passphrase managed by `ssh-agent`
+[ ] Cloud sync daemons lock `.git/index.lock` files during Git operations, and any Ed25519 SSH key must be protected with a strong passphrase managed by `ssh-agent`
 [ ] GitHub blocks HTTPS clones on Windows, so passphrase-less RSA keys are required
 [ ] OneDrive automatically rewrites `parser: v2` frontmatter during sync
 [VALIDATE_4]

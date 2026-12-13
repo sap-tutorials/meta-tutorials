@@ -6,10 +6,9 @@ single-choice
 Under `#3422` fingerprint and step-order protection, what happens if you reword a `[VALIDATE_N]` quiz question or change its step number while leaving `@stored-in-ims` in `rules.vr`?
 
 ###Match
+@stored-in-ims
 [ ] The platform silently guesses a new answer using the previous step number
-[x] The PR check fails with `answer_fingerprint_mismatch` until you re-mark `[x]` or re-supply the cleartext `###Match` answer (or save via SAGE)
-[ ] All quiz questions in the repository are deleted
-[ ] The tutorial automatically reverts to `parser: v1`
+[ ] The PR check fails with `answer_fingerprint_mismatch` until you re-mark `[x]` or re-supply the cleartext `
 [VALIDATE_2]
 
 [VALIDATE_3]
@@ -20,7 +19,7 @@ exact-match
 Which npm package must be installed globally (`npm install -g ...`) to get the `cds` command-line development kit?
 
 ###Match
-@sap/cds-dk
+@stored-in-ims
 [VALIDATE_3]
 
 [VALIDATE_4]
@@ -31,8 +30,9 @@ multiple-choice
 Which two statements follow the approved Tranche 1 and Tranche 2 SAP product and service naming rules?
 
 ###Match
-[x] Use `Cloud Foundry runtime on SAP platform` at first mention with lowercase `platform`, and do not substitute `SAP Business AI Platform` inside an `on SAP platform` service name
-[x] Preserve working URLs, tutorial slugs, CLI commands, and literal UI screen labels that have not yet changed in the product UI
+@stored-in-ims
+[ ] Use `Cloud Foundry runtime on SAP platform` at first mention with lowercase `platform`, and do not substitute `SAP Business AI Platform` inside an `on SAP platform` service name
+[ ] Preserve working URLs, tutorial slugs, CLI commands, and literal UI screen labels that have not yet changed in the product UI
 [ ] Rename `SAP HANA Cloud` to `SAP HANA Cloud on SAP platform` everywhere
 [ ] Abbreviate `SAP alert notification service on SAP platform` as `SAP ANS` after first mention
 [VALIDATE_4]

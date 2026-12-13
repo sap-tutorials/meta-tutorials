@@ -6,8 +6,9 @@ single-choice
 Where are deterministic `rules.vr` quiz answers evaluated when a learner submits a step check on `developers.sap.com`?
 
 ###Match
+@stored-in-ims
 [ ] Inside browser JavaScript using answers embedded in the page HTML
-[x] Server-side via `POST /content/validate-rule` against SAP HANA (`TutorialValidationRules`)
+[ ] Server-side via `POST /content/validate-rule` against SAP HANA (`TutorialValidationRules`)
 [ ] Through a public GitHub API read of the `main` branch
 [ ] Only locally inside VS Code before publishing
 [VALIDATE_1]
@@ -20,8 +21,9 @@ single-choice
 Which frontmatter key activates companion `rules.vr` quiz grading for a v2 tutorial?
 
 ###Match
+@stored-in-ims
 [ ] parser: v2
-[x] auto_validation: true
+[ ] auto_validation: true
 [ ] quizzes: enabled
 [ ] validation: server
 [VALIDATE_2]
@@ -34,9 +36,10 @@ multiple-choice
 Which two actions happen automatically when you push cleartext `[x]` answers on a Single-Repo Pull Request branch?
 
 ###Match
-[x] The PR workflow stores or stages the secret answers in SAP HANA
+@stored-in-ims
+[ ] The PR workflow stores or stages the secret answers in SAP HANA
 [ ] Reference answers are embedded into the public HTML page source
-[x] `sap-tutorials-bot` rewrites options to `[ ]` with `@stored-in-ims` on the PR branch
+[ ] `sap-tutorials-bot` rewrites options to `[ ]` with `@stored-in-ims` on the PR branch
 [ ] The Pull Request is merged to `main` without human review
 [VALIDATE_3]
 
@@ -48,7 +51,7 @@ exact-match
 Which anonymous server-side endpoint (`METHOD /path`) evaluates deterministic quiz answers?
 
 ###Match
-POST /content/validate-rule
+@stored-in-ims
 [VALIDATE_4]
 
 [VALIDATE_4]
@@ -59,7 +62,7 @@ exact-match
 What ID does the parser assign to the second `[VALIDATE_4]` block on Step 4?
 
 ###Match
-validate-4-1
+@stored-in-ims
 [VALIDATE_4]
 
 [VALIDATE_5]
@@ -70,7 +73,7 @@ alpha-only
 Enter the CAP service annotation that restricts an endpoint to signed-in users (quotes and spacing are ignored).
 
 ###Match
-@requires: 'authenticated-user'
+@stored-in-ims
 [VALIDATE_5]
 
 [VALIDATE_6]
@@ -81,8 +84,8 @@ single-choice
 Which modern `rules.vr` capability replaces the retired `http-status-check` rule for machine-executable endpoint verification?
 
 ###Match
+@stored-in-ims
 [ ] `exact-match-precise`
 [ ] `regex-with-id-exact-match`
-[x] `[ASSERT_N]` with `###Type` set to `http`
-[ ] `single-choice` combined with `###Grading: ai-judged`
+[ ] `[ASSERT_N]` with `
 [VALIDATE_6]
