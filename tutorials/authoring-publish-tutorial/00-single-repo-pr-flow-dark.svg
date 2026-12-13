@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 220" width="1120" height="220" role="img" aria-labelledby="title desc">
+  <title id="title">Single-Repo Tutorial Pull Request to Production Workflow (Dark Theme)</title>
+  <desc id="desc">Six-step flow: 1. Branch and Edit .md plus rules.vr; 2. Open Pull Request; 3. Bot Syncs Answers (@stored-in-ims) and Builds QA Preview (~90s); 4. Peer Review Approval; 5. Squash and Merge; 6. Live on developers.sap.com.</desc>
+  <defs>
+    <style>
+      .bg { fill: #12171c; }
+      .card { fill: #1d232a; stroke: #354a5f; stroke-width: 1.5; rx: 12; }
+      .card-bot { fill: #2b2212; stroke: #ffab00; stroke-width: 1.75; rx: 12; }
+      .card-live { fill: #16291d; stroke: #5dc122; stroke-width: 1.75; rx: 12; }
+      .badge { fill: #4db1ff; }
+      .badge-bot { fill: #ffab00; }
+      .badge-live { fill: #5dc122; }
+      .badge-txt { font: 700 12px '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #12171c; text-anchor: middle; dominant-baseline: central; }
+      .step-title { font: 700 13px '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #eaecee; }
+      .step-sub { font: 400 11.5px '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #a9b4be; }
+      .step-code { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #4db1ff; }
+      .step-code-bot { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffc933; }
+      .step-code-live { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7fe047; }
+      .arrow { stroke: #4db1ff; stroke-width: 2; fill: none; }
+      .banner { font: 600 12px '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #a9b4be; }
+    </style>
+    <marker id="arrowHeadDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4db1ff"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="220" rx="14"/>
+  <text class="banner" x="24" y="28">Single-Repo Authoring Workflow (#1729) — One Pull Request Powers Both QA Preview and Production</text>
+
+  <!-- Step 1 -->
+  <rect class="card" x="20" y="48" width="160" height="142" rx="12"/>
+  <circle class="badge" cx="42" cy="72" r="12"/>
+  <text class="badge-txt" x="42" y="72">1</text>
+  <text class="step-title" x="62" y="76">Branch &amp; Edit</text>
+  <text class="step-sub" x="34" y="104">Create feature branch</text>
+  <text class="step-sub" x="34" y="122">from origin/main;</text>
+  <text class="step-code" x="34" y="146">&lt;slug&gt;.md + rules.vr</text>
+  <text class="step-sub" x="34" y="168">with [x] answers</text>
+
+  <line class="arrow" x1="180" y1="119" x2="202" y2="119" marker-end="url(#arrowHeadDark)"/>
+
+  <!-- Step 2 -->
+  <rect class="card" x="206" y="48" width="154" height="142" rx="12"/>
+  <circle class="badge" cx="228" cy="72" r="12"/>
+  <text class="badge-txt" x="228" y="72">2</text>
+  <text class="step-title" x="248" y="76">Open PR</text>
+  <text class="step-sub" x="220" y="104">Target main branch</text>
+  <text class="step-sub" x="220" y="122">(1–20 changed slugs).</text>
+  <text class="step-code" x="220" y="146">tutorial-pr.yml</text>
+  <text class="step-sub" x="220" y="168">starts automatically</text>
+
+  <line class="arrow" x1="360" y1="119" x2="382" y2="119" marker-end="url(#arrowHeadDark)"/>
+
+  <!-- Step 3 -->
+  <rect class="card-bot" x="386" y="48" width="204" height="142" rx="12"/>
+  <circle class="badge-bot" cx="408" cy="72" r="12"/>
+  <text class="badge-txt" x="408" y="72">3</text>
+  <text class="step-title" x="428" y="76">Bot Sync &amp; QA (~90s)</text>
+  <text class="step-sub" x="400" y="104">Syncs secrets to HANA &amp;</text>
+  <text class="step-code-bot" x="400" y="123">@stored-in-ims</text>
+  <text class="step-sub" x="400" y="145">Builds QA preview:</text>
+  <text class="step-code-bot" x="400" y="166">/tutorials-qa/&lt;slug&gt;</text>
+
+  <line class="arrow" x1="590" y1="119" x2="612" y2="119" marker-end="url(#arrowHeadDark)"/>
+
+  <!-- Step 4 -->
+  <rect class="card" x="616" y="48" width="156" height="142" rx="12"/>
+  <circle class="badge" cx="638" cy="72" r="12"/>
+  <text class="badge-txt" x="638" y="72">4</text>
+  <text class="step-title" x="658" y="76">Review Approval</text>
+  <text class="step-sub" x="630" y="104">Request review after</text>
+  <text class="step-sub" x="630" y="122">bot commit lands;</text>
+  <text class="step-code" x="630" y="146">&gt;= 1 Approval</text>
+  <text class="step-sub" x="630" y="168">(OSPO protected)</text>
+
+  <line class="arrow" x1="772" y1="119" x2="794" y2="119" marker-end="url(#arrowHeadDark)"/>
+
+  <!-- Step 5 -->
+  <rect class="card" x="798" y="48" width="144" height="142" rx="12"/>
+  <circle class="badge" cx="820" cy="72" r="12"/>
+  <text class="badge-txt" x="820" y="72">5</text>
+  <text class="step-title" x="840" y="76">Squash &amp; Merge</text>
+  <text class="step-sub" x="812" y="104">Single clean commit</text>
+  <text class="step-sub" x="812" y="122">on main; deletes</text>
+  <text class="step-sub" x="812" y="140">PR head branch &amp;</text>
+  <text class="step-sub" x="812" y="158">cleartext history</text>
+
+  <line class="arrow" x1="942" y1="119" x2="964" y2="119" marker-end="url(#arrowHeadDark)"/>
+
+  <!-- Step 6 -->
+  <rect class="card-live" x="968" y="48" width="132" height="142" rx="12"/>
+  <circle class="badge-live" cx="990" cy="72" r="12"/>
+  <text class="badge-txt" x="990" y="72">6</text>
+  <text class="step-title" x="1010" y="76">Production</text>
+  <text class="step-sub" x="982" y="104">Live in ~1–2 min on</text>
+  <text class="step-sub" x="982" y="122">developers.sap.com</text>
+  <text class="step-code-live" x="982" y="148">/tutorials/&lt;slug&gt;</text>
+  <text class="step-sub" x="982" y="168">answers promoted</text>
+</svg>

@@ -18,7 +18,7 @@ author_profile: https://github.com/sap-tutorials
 - How the `:::type[Title]` directive form maps to the blockquote form
 
 ## Prerequisites
-- Familiarity with the basic tutorial markdown structure (see [v2-example-tutorial](../v2-example-tutorial/v2-example-tutorial.md))
+- Familiarity with the basic tutorial markdown structure (see :tutorial[authoring-starter-template])
 
 ---
 

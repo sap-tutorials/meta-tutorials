@@ -1,0 +1,41 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which requirement applies to the `tags` and `## Prerequisites` sections in a `parser: v2` tutorial?
+
+###Match
+[ ] `tags` can be in any order, and `## Prerequisites` should begin with an introductory paragraph before any bullets
+[x] The first entry in `tags` must be `tutorial>beginner`, `tutorial>intermediate`, or `tutorial>advanced` (with all tags present in `/build/tags`), and `## Prerequisites` must be a contiguous bullet list only
+[ ] `time` should include units such as `"20 minutes"`, and glossary tooltips require `testedWith: auto`
+[ ] `author_name` can be used without `author_profile`
+[VALIDATE_2]
+
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+Which two syntax patterns are valid ways to control step pacing and conditional step skipping in `parser: v2`?
+
+###Match
+[x] Appending `{time=5m}` or `{time=2m optional}` to an `###` step heading (while keeping at least one step required)
+[x] Placing an HTML comment with `skipIf: "completed:<slug>"` immediately below an `###` step heading
+[ ] Indenting `2.` and `3.` by four spaces underneath `1.` to group numbered steps
+[ ] Using `#` H1 headings inside a step to create sub-sections
+[VALIDATE_3]
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+When authoring a brand-new tutorial with `auto_validation: true` on a Single-Repo pull request branch, how should you write quiz answers in `rules.vr`?
+
+###Match
+[ ] Leave every checkbox unchecked (`[ ]`) and write `@stored-in-ims` manually before pushing your branch
+[x] Mark the real correct option(s) with `[x]` (or write the cleartext `###Match` answer) so `tutorial-pr.yml` can stage the secrets to SAP HANA Cloud and rewrite them to `@stored-in-ims` automatically
+[ ] Commit `rules.vr` without setting `auto_validation: true` in `<slug>.md`
+[ ] Number `[VALIDATE_N]` starting from `0` instead of the 1-based `###` step number
+[VALIDATE_5]

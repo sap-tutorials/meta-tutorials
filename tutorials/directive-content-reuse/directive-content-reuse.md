@@ -21,7 +21,7 @@ testedWith:
 - How to render a prerequisite card with `::requires`
 
 ## Prerequisites
-- Basic familiarity with the tutorial markdown structure (see [v2-example-tutorial](../v2-example-tutorial/v2-example-tutorial.md))
+- Basic familiarity with the tutorial markdown structure (see :tutorial[authoring-starter-template])
 
 ---
 

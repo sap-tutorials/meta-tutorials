@@ -1,0 +1,66 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+After how many days since `reviewedDate` does a published tutorial enter the **Needs-Review** state and begin automated review reminders in SAGE?
+
+###Match
+[ ] 30 days
+[ ] 60 days
+[x] 120 days (escalating at 180 days)
+[ ] 365 days
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+multiple-choice
+
+###Question
+Which two platform capabilities use the `testedWith` tool/version map declared in a tutorial's YAML frontmatter?
+
+###Match
+[x] Rendering a visible **Tested with** version badge and grounding automated **Freshness Detector** drift checks
+[ ] Automatically granting `Tutorials SuperAdmin` access in SAP BTP Cockpit
+[x] Attesting verified SDK/CLI versions inside the tutorial's **Signed Provenance** envelope (`#2245`)
+[ ] Disabling server-side quiz validation in `rules.vr`
+[VALIDATE_2]
+
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+When SAGE's Learner Friction Heatmap highlights a step with high learner drop-off, which callout directive adds an inline collapsible fix **and** populates the bottom Troubleshooting index automatically?
+
+###Match
+[ ] `> [!NOTE]`
+[x] `> [!TROUBLESHOOT] Title`
+[ ] `> [!CAUTION]`
+[ ] `<!-- skipIf -->`
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+How does `replyToFeedback` (`#3149`) protect learner privacy when a tutorial owner responds to star/comment feedback?
+
+###Match
+[ ] It publishes the learner's email address on a public GitHub issue
+[x] Only signed-in learners who opt in mark a row `replyEligible: true`, and the backend relays the author's email reply server-side without ever exposing the learner's identity or email address
+[ ] Authors must export a full GDPR JSON dump before replying
+[ ] Feedback replies are only visible if the learner posts their SAP ID in the comment text
+[VALIDATE_4]
+
+[VALIDATE_5]
+###Rule
+exact-match
+
+###Question
+Which JSON filename inside `sap-tutorials/tutorial-checker/data/` stores the canonical Repository Group Owner mapping (`name` and SAP `email`)?
+
+###Match
+repository.owner.json
+[VALIDATE_5]

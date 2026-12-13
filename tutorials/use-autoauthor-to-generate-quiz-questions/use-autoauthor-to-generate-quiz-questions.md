@@ -20,7 +20,7 @@ author_profile: https://github.com/jung-thomas
 
 ## Prerequisites
 - A tutorial repo under `sap-tutorials` with `rules.vr` alongside the tutorial Markdown
-- Familiarity with [Add Validation to a Tutorial](../docs-tutorial-3-adding-validationv2/)
+- Familiarity with :tutorial[authoring-validation-rules]
 - A platform admin who can set `AI_AUTHOR_ENABLED=true` on the build runner
 - Familiarity with the basic `rules.vr` format
 

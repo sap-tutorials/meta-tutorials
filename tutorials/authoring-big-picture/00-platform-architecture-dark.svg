@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="arch-dark-title arch-dark-desc">
+  <title id="arch-dark-title">SAP Developers Tutorial Platform Architecture (Dark Theme)</title>
+  <desc id="arch-dark-desc">Flow from sap-tutorials GitHub Single-Repo pull request to tutorials-ims CI pipeline, SAP HANA Cloud and CAP backend, and dual delivery surfaces for human readers and AI coding agents.</desc>
+  <defs>
+    <style>
+      .bg { fill: #12171c; }
+      .card { fill: #1d232a; stroke: #354a5f; stroke-width: 1.5; rx: 12; }
+      .card-accent { fill: #162638; stroke: #4db1ff; stroke-width: 1.8; rx: 12; }
+      .card-surface { fill: #1d232a; stroke: #4db1ff; stroke-width: 1.5; rx: 10; }
+      .badge { fill: #0070f2; rx: 6; }
+      .badge-ai { fill: #7858ff; rx: 6; }
+      .badge-text { fill: #ffffff; font: 700 11px '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; letter-spacing: 0.4px; }
+      .h { fill: #eaecee; font: 700 14px '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+      .sub { fill: #a9b4be; font: 400 12px '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+      .mono { fill: #64b5f6; font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .arrow { stroke: #4db1ff; stroke-width: 2.2; fill: none; }
+      .arrow-ai { stroke: #a18aff; stroke-width: 2.2; fill: none; }
+      .caption { fill: #8396a8; font: 600 11px '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    </style>
+    <marker id="head-blue-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4db1ff"/>
+    </marker>
+    <marker id="head-purple-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#a18aff"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="960" height="360" rx="14"/>
+
+  <!-- Stage 1: sap-tutorials GitHub -->
+  <rect class="card" x="24" y="64" width="196" height="232" rx="12"/>
+  <rect class="badge" x="40" y="80" width="76" height="22" rx="6"/>
+  <text class="badge-text" x="78" y="95" text-anchor="middle">1. AUTHOR</text>
+  <text class="h" x="40" y="126">sap-tutorials GitHub</text>
+  <text class="sub" x="40" y="146">Single-Repo Pull Request</text>
+  <text class="mono" x="40" y="176">tutorials/&lt;slug&gt;/</text>
+  <text class="sub" x="48" y="196">• &lt;slug&gt;.md (parser: v2)</text>
+  <text class="sub" x="48" y="216">• rules.vr (quizzes &amp; checks)</text>
+  <text class="sub" x="48" y="236">• images &amp; SVG diagrams</text>
+  <text class="mono" x="40" y="268">tutorial-pr.yml</text>
+  <text class="sub" x="40" y="284">Stages secrets → @stored-in-ims</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <path class="arrow" d="M 220 180 L 256 180" marker-end="url(#head-blue-dark)"/>
+
+  <!-- Stage 2: tutorials-ims CI -->
+  <rect class="card" x="260" y="64" width="196" height="232" rx="12"/>
+  <rect class="badge" x="276" y="80" width="70" height="22" rx="6"/>
+  <text class="badge-text" x="311" y="95" text-anchor="middle">2. BUILD</text>
+  <text class="h" x="276" y="126">tutorials-ims CI</text>
+  <text class="sub" x="276" y="146">Parse, Lint &amp; Render</text>
+  <text class="sub" x="276" y="176">• v2 Directive &amp; Step Parser</text>
+  <text class="sub" x="276" y="196">• Tag &amp; CLI Freshness Lint</text>
+  <text class="sub" x="276" y="216">• Hugo Horizon Build</text>
+  <text class="sub" x="276" y="236">• Skill &amp; verify.sh Compiler</text>
+  <text class="mono" x="276" y="268">PR → /tutorials-qa/&lt;slug&gt;</text>
+  <text class="mono" x="276" y="284">main → /tutorials/&lt;slug&gt;</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <path class="arrow" d="M 456 180 L 492 180" marker-end="url(#head-blue-dark)"/>
+
+  <!-- Stage 3: SAP HANA Cloud + CAP -->
+  <rect class="card-accent" x="496" y="64" width="204" height="232" rx="12"/>
+  <rect class="badge" x="512" y="80" width="82" height="22" rx="6"/>
+  <text class="badge-text" x="553" y="95" text-anchor="middle">3. RUNTIME</text>
+  <text class="h" x="512" y="126">SAP HANA Cloud + CAP</text>
+  <text class="sub" x="512" y="146">Cloud Foundry runtime</text>
+  <text class="sub" x="512" y="176">• Gzip HTML BLOB Store</text>
+  <text class="sub" x="512" y="196">• Server-Side Quiz Grading</text>
+  <text class="sub" x="512" y="216">• Mission &amp; Group Rollups</text>
+  <text class="sub" x="512" y="236">• Knowledge Graph &amp; Vectors</text>
+  <text class="mono" x="512" y="268">/build/tags • /build/catalog</text>
+  <text class="sub" x="512" y="284">Signed Provenance Envelope</text>
+
+  <!-- Split Arrows 3 -> 4a and 4b -->
+  <path class="arrow" d="M 700 140 L 738 112" marker-end="url(#head-blue-dark)"/>
+  <path class="arrow-ai" d="M 700 220 L 738 248" marker-end="url(#head-purple-dark)"/>
+
+  <!-- Stage 4a: Human Readers -->
+  <rect class="card-surface" x="742" y="42" width="194" height="126" rx="10"/>
+  <rect class="badge" x="756" y="56" width="108" height="20" rx="6"/>
+  <text class="badge-text" x="810" y="70" text-anchor="middle">HUMAN READERS</text>
+  <text class="h" x="756" y="96">Horizon Web UI</text>
+  <text class="sub" x="756" y="116">• Interactive Steps &amp; PiP</text>
+  <text class="sub" x="756" y="134">• Joule Step Assistant</text>
+  <text class="sub" x="756" y="152">• Badges &amp; App Space</text>
+
+  <!-- Stage 4b: AI Agents -->
+  <rect class="card-surface" x="742" y="192" width="194" height="126" rx="10" style="stroke:#a18aff;"/>
+  <rect class="badge-ai" x="756" y="206" width="84" height="20" rx="6"/>
+  <text class="badge-text" x="798" y="220" text-anchor="middle">AI AGENTS</text>
+  <text class="h" x="756" y="246">Agentic Surfaces</text>
+  <text class="mono" x="756" y="266">/llms.txt • &lt;slug&gt;.md</text>
+  <text class="mono" x="756" y="284">/tutorials/&lt;slug&gt;/skill</text>
+  <text class="sub" x="756" y="302">MCP Server Tools &amp; Progress</text>
+
+  <text class="caption" x="480" y="338" text-anchor="middle">Single Markdown source in sap-tutorials → governed CI validation → dynamic HANA serving for developers and AI agents</text>
+</svg>
