@@ -6,7 +6,8 @@ single-choice
 In the Single-Repo authoring workflow, where does `rules.vr` live and how are quiz answers kept secret on `main`?
 
 ###Match
-[x] In `tutorials/<slug>/rules.vr` alongside `<slug>.md`, with secret answers stored in SAP HANA and replaced on `main` by `@stored-in-ims`
+@stored-in-ims
+[ ] In `tutorials/<slug>/rules.vr` alongside `<slug>.md`, with secret answers stored in SAP HANA and replaced on `main` by `@stored-in-ims`
 [ ] Exclusively in a separate private `<group>-Contribution` repository outside the main repo
 [ ] Embedded as plaintext answers inside the tutorial's YAML frontmatter
 [ ] In your local home directory outside Git version control

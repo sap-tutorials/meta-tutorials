@@ -16,8 +16,9 @@ single-choice
 Which `###Expect` value is required in an `[ASSERT_N]` block of `###Type` `http` that checks for an HTTP 200 OK response?
 
 ###Match
+@stored-in-ims
 [ ] exit 200
-[x] status 200
+[ ] status 200
 [ ] contains 200
 [ ] http 200
 [VALIDATE_2]
@@ -30,10 +31,8 @@ multiple-choice
 Which two rules apply when authoring a `[GRADING_CONTEXT]` block in `rules.vr`?
 
 ###Match
-[x] Include `###Domain`, `###GradingCriteria`, and `###CommonMistakes` subsections to guide AI grading across the tutorial
-[x] Never place literal reference answers inside `[GRADING_CONTEXT]` because it is rubric guidance rather than a redacted answer key
-[ ] Declare a separate `[GRADING_CONTEXT_N]` block for each step number
-[ ] Store database credentials and API tokens inside `###Domain`
+@stored-in-ims
+[ ] Include `
 [VALIDATE_3]
 
 [VALIDATE_4]
@@ -44,7 +43,7 @@ exact-match
 Which environment variable overrides the default `http://localhost:4004` server origin when running `http` step assertions in `verify.sh`?
 
 ###Match
-BASE_URL
+@stored-in-ims
 [VALIDATE_4]
 
 [ASSERT_2]
