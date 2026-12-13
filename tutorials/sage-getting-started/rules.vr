@@ -3,11 +3,12 @@
 single-choice
 
 ###Question
-Where should `rules.vr` validation files be stored when authoring SAP Developer Tutorials?
+In the Single-Repo authoring workflow, where does `rules.vr` live and how are quiz answers kept secret on `main`?
 
 ###Match
 @stored-in-ims
-[ ] Exclusively in the private `<repo>-Contribution` (QA) repository
-[ ] In the public Production repository only
-[ ] In your home directory outside the repository
+[ ] In `tutorials/<slug>/rules.vr` alongside `<slug>.md`, with secret answers stored in SAP HANA and replaced on `main` by `@stored-in-ims`
+[ ] Exclusively in a separate private `<group>-Contribution` repository outside the main repo
+[ ] Embedded as plaintext answers inside the tutorial's YAML frontmatter
+[ ] In your local home directory outside Git version control
 [VALIDATE_1]

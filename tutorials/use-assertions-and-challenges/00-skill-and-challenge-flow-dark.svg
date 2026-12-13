@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" role="img" aria-labelledby="title desc">
+  <title id="title">Dual-Mode Verification Flow from rules.vr (Dark Theme)</title>
+  <desc id="desc">tutorials/&lt;slug&gt;/rules.vr feeds [ASSERT_N] blocks into /tutorials/&lt;slug&gt;/skill (SKILL.md + verify.sh) for AI coding agents and CLI checks, and feeds [CHALLENGE_*] plus [GRADING_CONTEXT] into SAP AI Core and SAP HANA to render interactive json-render Challenge Widgets in the browser.</desc>
+  <defs>
+    <style>
+      .bg { fill: #12171C; }
+      .card { fill: #1D232A; stroke: #323C48; stroke-width: 1.5; rx: 10; }
+      .card-src { fill: #1D232A; stroke: #4DB1FF; stroke-width: 2; rx: 10; }
+      .card-agent { fill: #16261E; stroke: #5DC122; stroke-width: 1.75; rx: 10; }
+      .card-human { fill: #201B33; stroke: #A990FF; stroke-width: 1.75; rx: 10; }
+      .pill-agent { fill: #1E3528; stroke: #5DC122; stroke-width: 1; rx: 6; }
+      .pill-human { fill: #2B2347; stroke: #A990FF; stroke-width: 1; rx: 6; }
+      .h1 { font: 700 14px '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #EAECEE; }
+      .h2-agent { font: 700 13px '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #9BE870; }
+      .h2-human { font: 700 13px '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #CBBBFD; }
+      .sub { font: 400 11.5px '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #A9B4BE; }
+      .code { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #4DB1FF; }
+      .code-agent { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7CE043; }
+      .code-human { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #B8A3FF; }
+      .lane { font: 700 11px '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; letter-spacing: 0.5px; }
+    </style>
+    <marker id="arrow-agent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#5DC122"/>
+    </marker>
+    <marker id="arrow-human" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#A990FF"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="920" height="380" rx="12"/>
+
+  <!-- Left Source Box -->
+  <rect class="card-src" x="24" y="102" width="212" height="176" rx="10"/>
+  <text class="h1" x="40" y="130">Single-Repo Source</text>
+  <text class="code" x="40" y="150">tutorials/&lt;slug&gt;/rules.vr</text>
+  <line x1="40" y1="162" x2="220" y2="162" stroke="#323C48" stroke-width="1"/>
+  <rect class="pill-agent" x="40" y="174" width="180" height="36" rx="6"/>
+  <text class="code-agent" x="50" y="196">[ASSERT_N] (file|cmd|http)</text>
+  <rect class="pill-human" x="40" y="220" width="180" height="44" rx="6"/>
+  <text class="code-human" x="50" y="238">[CHALLENGE_CAPSTONE / _N]</text>
+  <text class="code-human" x="50" y="255">+ [GRADING_CONTEXT]</text>
+
+  <!-- Top Lane Label -->
+  <text class="lane" x="284" y="34" fill="#7CE043">AGENTIC &amp; CLI VERIFICATION</text>
+
+  <!-- Top Middle Box -->
+  <rect class="card" x="284" y="48" width="276" height="114" rx="10"/>
+  <text class="h1" x="302" y="74">Skill Bundle Endpoint</text>
+  <text class="code-agent" x="302" y="95">GET /tutorials/&lt;slug&gt;/skill</text>
+  <text class="sub" x="302" y="117">• Bundles SKILL.md + provenance JWS</text>
+  <text class="sub" x="302" y="136">• Compiles [ASSERT_N] → verify.sh (0755)</text>
+
+  <!-- Top Right Box -->
+  <rect class="card-agent" x="610" y="48" width="286" height="114" rx="10"/>
+  <text class="h2-agent" x="628" y="74">AI Coding Agent / Local CLI</text>
+  <text class="code-agent" x="628" y="95">bash &lt;slug&gt;/verify.sh</text>
+  <text class="sub" x="628" y="117">• Deterministic exit / HTTP / file checks</text>
+  <text class="sub" x="628" y="136">• Zero LLM cost, self-verifying loop</text>
+
+  <!-- Bottom Lane Label -->
+  <text class="lane" x="284" y="206" fill="#B8A3FF">INTERACTIVE LEARNER CHALLENGES</text>
+
+  <!-- Bottom Middle Box -->
+  <rect class="card" x="284" y="220" width="276" height="126" rx="10"/>
+  <text class="h1" x="302" y="246">Build Synthesis &amp; Anti-Leak</text>
+  <text class="code-human" x="302" y="267">SAP AI Core + SAP HANA</text>
+  <text class="sub" x="302" y="289">• Synthesizes opted-in step nodes</text>
+  <text class="sub" x="302" y="308">• Stores secret rubrics in HANA only</text>
+  <text class="sub" x="302" y="327">• Injects [GRADING_CONTEXT] criteria</text>
+
+  <!-- Bottom Right Box -->
+  <rect class="card-human" x="610" y="220" width="286" height="126" rx="10"/>
+  <text class="h2-human" x="628" y="246">json-render Challenge Widget</text>
+  <text class="code-human" x="628" y="267">ChallengeRenderer.vue</text>
+  <text class="sub" x="628" y="289">• Guardrailed heading, prose, mcq</text>
+  <text class="sub" x="628" y="308">• AI-graded freeText (pass/partial/fail)</text>
+  <text class="sub" x="628" y="327">• Capstone synthesis without answer leaks</text>
+
+  <!-- Connectors -->
+  <path d="M 236 192 C 260 192, 258 105, 282 105" fill="none" stroke="#5DC122" stroke-width="2" marker-end="url(#arrow-agent)"/>
+  <line x1="560" y1="105" x2="608" y2="105" stroke="#5DC122" stroke-width="2" marker-end="url(#arrow-agent)"/>
+
+  <path d="M 236 242 C 260 242, 258 283, 282 283" fill="none" stroke="#A990FF" stroke-width="2" marker-end="url(#arrow-human)"/>
+  <line x1="560" y1="283" x2="608" y2="283" stroke="#A990FF" stroke-width="2" marker-end="url(#arrow-human)"/>
+</svg>
