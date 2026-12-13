@@ -1,0 +1,44 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+How should an SAP developer tutorial relate to SAP Help Portal documentation and `SAP-samples` repositories?
+
+###Match
+@stored-in-ims
+[ ] It should copy complete API reference tables from SAP Help Portal so readers never leave the page
+[ ] It should guide the learner through a 10–30 minute outcome-driven build explaining both why and how, while linking to SAP Help Portal for exhaustive reference details
+[ ] It should contain no prose explanations and only link to a finished `SAP-samples` repository
+[ ] It should cover at least two hours of material in a single Markdown file
+[VALIDATE_1]
+
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+Which two statements accurately describe the Single-Repo Authoring Model (`#1729`) in `sap-tutorials`?
+
+###Match
+@stored-in-ims
+[ ] Both `<slug>.md` and `rules.vr` live side-by-side under `tutorials/<slug>/` in one repository carrying `.github/workflows/tutorial-pr.yml`
+[ ] Opening a pull request builds `/tutorials-qa/<slug>` and stages cleartext `rules.vr` answers to SAP HANA Cloud before rewriting them to `@stored-in-ims`
+[ ] Authors push commits directly to `main` to preview changes on `/tutorials-qa/<slug>`
+[ ] Quiz answers remain in cleartext `[x]` checkboxes inside the HTML sent to the reader's browser
+[VALIDATE_3]
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+According to the approved Tranche 1 and Tranche 2 SAP naming rules, which first-mention name is correct when referring to the Cloud Foundry runtime?
+
+###Match
+@stored-in-ims
+[ ] SAP BTP, CFR
+[ ] Cloud Foundry Runtime on SAP Business AI Platform
+[ ] Cloud Foundry runtime on SAP platform
+[ ] SAP Cloud Foundry Runtime for BTP
+[VALIDATE_5]

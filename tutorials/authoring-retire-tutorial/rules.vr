@@ -1,0 +1,59 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Your tutorial's screenshots and CLI flags are outdated after a new CAP release, but developers still perform the same task. What should you do?
+
+###Match
+@stored-in-ims
+[ ] Delete the folder and publish a brand-new tutorial with `-v2` appended to the slug
+[ ] Update `tutorials/<slug>/<slug>.md` in place so the existing `/tutorials/<slug>` URL, external links, Missions, and learner completions remain intact
+[ ] Create a duplicate copy in another repository with a different slug
+[ ] Set the tutorial's `time` to `0` and leave the broken commands unchanged
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+In a Single-Repo (`#1729`) tutorial repository, how do you abandon an unpublished draft that exists only on an open Pull Request?
+
+###Match
+@stored-in-ims
+[ ] Open a Center Admin ticket to run a production database rollback
+[ ] Close the unmerged Pull Request and delete the PR branch — `main` was never modified
+[ ] Configure a `LegacyRedirects` rule for `/tutorials-qa/<slug>`
+[ ] Push an empty `rules.vr` file to `main`
+[VALIDATE_2]
+
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+Which three steps belong to a clean **hard retirement** of a published tutorial that has active learner traffic?
+
+###Match
+@stored-in-ims
+[ ] Confirm the tutorial is removed from any active Groups and Missions first
+[ ] Open a Pull Request deleting the entire `tutorials/<slug>/` folder (`<slug>.md`, images, and `rules.vr`) and noting `retires <slug>`
+[ ] Leave orphan PNG screenshots behind in `tutorials/<slug>/` so Git history stays larger
+[ ] Coordinate with a Center Admin to configure a `301` redirect (`redirectTo`, `redirectUrl`, or `LegacyRedirects`) to the successor resource
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+When migrating an active tutorial from one `sap-tutorials` repository to another without downtime, in what order must you merge the two Pull Requests?
+
+###Match
+@stored-in-ims
+[ ] Merge the source-repo deletion PR first, wait 24 hours, and then open the destination-repo PR under a new slug
+[ ] Keep the exact same lowercase `slug`, merge the **destination** repository addition PR **first**, and then merge the **source** repository deletion PR
+[ ] Merge both PRs into `-Contribution` only and leave `main` unchanged
+[ ] Rename the slug prefix first before copying the files
+[VALIDATE_4]

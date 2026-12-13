@@ -17,7 +17,7 @@ author_profile: https://github.com/sap-tutorials
 - How a reader's choice in one step carries to every other step automatically
 
 ## Prerequisites
-- Basic familiarity with the tutorial OPTION block syntax (see [v2-example-tutorial](../v2-example-tutorial/v2-example-tutorial.md))
+- Basic familiarity with the tutorial OPTION block syntax (see :tutorial[authoring-starter-template])
 - A modern browser to switch between the rendered tabs
 
 > [!NOTE]

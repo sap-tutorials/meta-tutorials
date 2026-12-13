@@ -1,0 +1,91 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Where are deterministic `rules.vr` quiz answers evaluated when a learner submits a step check on `developers.sap.com`?
+
+###Match
+@stored-in-ims
+[ ] Inside browser JavaScript using answers embedded in the page HTML
+[ ] Server-side via `POST /content/validate-rule` against SAP HANA (`TutorialValidationRules`)
+[ ] Through a public GitHub API read of the `main` branch
+[ ] Only locally inside VS Code before publishing
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which frontmatter key activates companion `rules.vr` quiz grading for a v2 tutorial?
+
+###Match
+@stored-in-ims
+[ ] parser: v2
+[ ] auto_validation: true
+[ ] quizzes: enabled
+[ ] validation: server
+[VALIDATE_2]
+
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+Which two actions happen automatically when you push cleartext `[x]` answers on a Single-Repo Pull Request branch?
+
+###Match
+@stored-in-ims
+[ ] The PR workflow stores or stages the secret answers in SAP HANA
+[ ] Reference answers are embedded into the public HTML page source
+[ ] `sap-tutorials-bot` rewrites options to `[ ]` with `@stored-in-ims` on the PR branch
+[ ] The Pull Request is merged to `main` without human review
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+exact-match
+
+###Question
+Which anonymous server-side endpoint (`METHOD /path`) evaluates deterministic quiz answers?
+
+###Match
+@stored-in-ims
+[VALIDATE_4]
+
+[VALIDATE_4]
+###Rule
+exact-match
+
+###Question
+What ID does the parser assign to the second `[VALIDATE_4]` block on Step 4?
+
+###Match
+@stored-in-ims
+[VALIDATE_4]
+
+[VALIDATE_5]
+###Rule
+alpha-only
+
+###Question
+Enter the CAP service annotation that restricts an endpoint to signed-in users (quotes and spacing are ignored).
+
+###Match
+@stored-in-ims
+[VALIDATE_5]
+
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+Which modern `rules.vr` capability replaces the retired `http-status-check` rule for machine-executable endpoint verification?
+
+###Match
+@stored-in-ims
+[ ] `exact-match-precise`
+[ ] `regex-with-id-exact-match`
+[ ] `[ASSERT_N]` with `
+[VALIDATE_6]
