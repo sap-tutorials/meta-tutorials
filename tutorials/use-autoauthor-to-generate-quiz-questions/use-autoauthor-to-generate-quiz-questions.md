@@ -1,8 +1,8 @@
 ---
 parser: v2
 auto_validation: true
-primary_tag: tutorial>intermediate
-tags: [tutorial>intermediate, software-product>sap-business-technology-platform]
+primary_tag: tutorial>tutorial
+tags: [tutorial>intermediate, tutorial>tutorial, technology-platform>sap-business-technology-platform]
 time: 15
 author_name: Thomas Jung
 author_profile: https://github.com/jung-thomas
@@ -20,23 +20,22 @@ author_profile: https://github.com/jung-thomas
 
 ## Prerequisites
 - A tutorial repo under `sap-tutorials` with `rules.vr` alongside the tutorial Markdown
-- Familiarity with :tutorial[authoring-validation-rules]
+- Familiarity with [validation rules (`rules.vr`)](/tutorials/authoring-validation-rules)
 - A platform admin who can set `AI_AUTHOR_ENABLED=true` on the build runner
-- Familiarity with the basic `rules.vr` format
 
 ---
 
-### What [AUTOAUTHOR_*] does
+### What [AUTOAUTHOR_*] does {time=2m}
 
 Enable validation by setting `auto_validation: true` in your tutorial's frontmatter. AUTOAUTHOR generates ordinary validation questions, so the tutorial needs the same opt-in as a hand-authored quiz. Keep the directives in the co-located `rules.vr` file, not in the Markdown code examples that explain them.
 
 Single-sentence summary: the build pipeline calls an LLM with the step body and writes a `ValidationQuestion` for you.
 
-This is build-time, not runtime. CODECHECK and the free-text grader (Tutorials 1 and 2) run when the *reader* submits an answer; AUTOAUTHOR runs when the *build* fetches your tutorial. By the time a reader sees the page, the question is already a regular `[VALIDATE_N]` block — they can't tell whether you wrote it or the LLM did.
+This is build-time, not runtime. CODECHECK and the free-text grader (:tutorial[use-codecheck-to-ai-grade-reader-code] and :tutorial[use-validate-to-ai-grade-free-text-answers]) run when the *reader* submits an answer; AUTOAUTHOR runs when the *build* fetches your tutorial. By the time a reader sees the page, the question is already a regular `[VALIDATE_N]` block — they can't tell whether you wrote it or the LLM did.
 
 Hand-authored `[VALIDATE_N]` blocks always win. AUTOAUTHOR only fills steps that *don't already have* a hand-authored question. That means you can sprinkle AUTOAUTHOR across a tutorial to get coverage, then hand-author the specific steps where you want a particular question, and the two coexist without conflict.
 
-### The directive forms
+### The directive forms {time=2m}
 
 The directive supports per-step and tutorial-wide forms, with optional type bias:
 
@@ -51,7 +50,7 @@ Each directive is a single line in `rules.vr`; unlike `[VALIDATE_N]`, it does no
 
 Precedence, highest to lowest: hand-authored `[VALIDATE_N]` > per-step `[AUTOAUTHOR_N]` > tutorial-wide `[AUTOAUTHOR_ALL]` > nothing. So if a tutorial has `[AUTOAUTHOR_ALL]` plus a hand-authored `[VALIDATE_3]` plus an `[AUTOAUTHOR_5:mcq]`: step 3 gets the hand-authored question, step 5 gets an LLM-generated MCQ, every other step gets an LLM-generated default-mix question.
 
-### The build cap and cache
+### The build cap and cache {time=2m}
 
 Spend protection has three layers.
 
@@ -65,7 +64,7 @@ Spend protection has three layers.
 
 For the first-time bulk-seed pass against a large catalog, use `npm run seed-ai-quizzes`. It raises the cap to 10000 for that single run and writes the cache so subsequent regular builds are fast.
 
-### Demo: an auto-authored multiple-choice question
+### Demo: an auto-authored multiple-choice question {time=1m}
 
 The current parser is V2 — it uses H3 headings (`###`) to delimit steps. Each H3 becomes a navigable step in the rendered tutorial. The previous parser, V1, used `[ACCORDION-BEGIN]` / `[ACCORDION-END]` markers to delimit steps. V1 is still supported for legacy content but is not used for new tutorials.
 
@@ -79,15 +78,15 @@ If the build runs without the flag, no question appears here — the directive i
 
 Give the model enough substantive material for a fair question. By default the platform skips generation when the source has fewer than 50 meaningful words. Use hand-authored validation for a very short step, or expand its instructional body before opting into generation.
 
-### Demo: an auto-authored free-text question
+### Demo: an auto-authored free-text question {time=1m}
 
 Authors can opt into AI question generation per-step (`[AUTOAUTHOR_N]`) or tutorial-wide (`[AUTOAUTHOR_ALL]`). A type suffix (`:mcq` or `:text`) biases the output. Hand-authored `[VALIDATE_N]` blocks always take precedence — the AI generator skips any step that already has a hand-authored question.
 
-The directive for this step is `[AUTOAUTHOR_5:text]`, so the AI generates a free-text question. The free-text grader from [Tutorial 2](../use-validate-to-ai-grade-free-text-answers/) then grades the reader's answer at runtime.
+The directive for this step is `[AUTOAUTHOR_5:text]`, so the AI generates a free-text question. The free-text grader from :tutorial[use-validate-to-ai-grade-free-text-answers] then grades the reader's answer at runtime.
 
 The model generates a reference answer alongside the question. That answer stays server-side; it is not embedded in the public page's validation data. Readers explain the material in their own words rather than reproducing a fixed string, and the grader compares the meaning of their response with the generated benchmark.
 
-### Generate a quiz from a YouTube video transcript
+### Generate a quiz from a YouTube video transcript {time=2m}
 
 Sometimes the material you want to quiz on lives in a video, not in the step text. The `[AUTOAUTHOR_VIDEO_*]` directives use a YouTube video's transcript as the source. The cache, question shape, and grading work the same way as for step-based generation.
 
@@ -116,7 +115,7 @@ The official YouTube Data API integration is restricted to the SAP Developers ch
 
 If the URL is invalid, the transcript fetch fails, or no usable source is available, the build logs a warning and skips the quiz rather than failing publication. A description-only fallback can still generate questions when it contains enough substantive text. Review the source notice and build log instead of assuming every successful build produced a caption-based quiz.
 
-### Try a generated video quiz (uploaded captions)
+### Try a generated video quiz (uploaded captions) {time=2m}
 
 This video from the "Build Your Reputation" series explains how to use AI for blogging while keeping your own voice.
 
@@ -130,7 +129,7 @@ Our `rules.vr` already contains the directive for this step:
 
 Answer the generated question below. Check its source notice: "Questions generated from the video's captions" confirms that the build used captions; a notice mentioning the description identifies fallback coverage instead. If no question appears, check whether AI generation was enabled and inspect the build log for this step.
 
-### Try a generated video quiz (auto captions)
+### Try a generated video quiz (auto captions) {time=1m}
 
 This second video, featuring Bluebeard's "walk-and-talk" videos, exercises the auto-generated-caption path that previously caused video quizzes to disappear in CI.
 
@@ -144,9 +143,9 @@ Its co-located directive targets this step:
 
 Confirm that a question appears and review its source notice. If a video step shows only a Done button, inspect the build log for `[ai-author][EMPTY-QUIZ]` warnings or the minimum-substantive-words guard. Keep both examples as regression coverage when changing transcript fetching.
 
-### Rebuild, verify, and choose hand-authored coverage
+### Rebuild, verify, and choose hand-authored coverage {time=2m}
 
-Open a PR in this public repository with your Markdown and `rules.vr` changes. The PR workflow builds the QA preview from your branch. Before squash-merging to publish, confirm that:
+Open a PR in this public repository with your Markdown and `rules.vr` changes. The PR workflow builds the `/tutorials-qa/<slug>` preview from your branch (see :tutorial[authoring-publish-tutorial]). Before squash-merging to publish, confirm that:
 
 - questions appear on the intended steps,
 - a step with hand-authored validation does not receive an additional generated question,
@@ -163,6 +162,6 @@ Hand-authored is better when:
 - The step body is too short for the LLM to write a useful question. Two-sentence steps generate weak questions.
 - The step is conceptual rather than instructional, and you want a particular phrasing the LLM won't reach for.
 
-The pattern that scales: AUTOAUTHOR_ALL across the tutorial for default coverage, then hand-author `[VALIDATE_N]` for the three or four steps where you want a specific question. Hand-authored wins precedence, so you don't need to remove the AUTOAUTHOR_ALL — it just steps aside on those steps.
+The pattern that scales: `[AUTOAUTHOR_ALL]` across the tutorial for default coverage, then hand-author `[VALIDATE_N]` for the three or four steps where you want a specific question. Hand-authored wins precedence, so you don't need to remove `[AUTOAUTHOR_ALL]` — it just steps aside on those steps. When you also want a richer scenario-based synthesis exercise at the end of a tutorial, you can opt in to `[CHALLENGE_CAPSTONE]` (covered alongside `[ASSERT_N]` in :tutorial[use-assertions-and-challenges]).
 
-For runtime AI grading of code, see [Tutorial 1 — CODECHECK](../use-codecheck-to-ai-grade-reader-code/). For runtime AI grading of free-text answers, see [Tutorial 2 — VALIDATE with ai-judged](../use-validate-to-ai-grade-free-text-answers/). For non-AI quiz formats and other authoring features, see [Tutorial 4 — the Cookbook](../tutorial-platform-feature-cookbook/).
+For runtime AI grading of code, see :tutorial[use-codecheck-to-ai-grade-reader-code]. For runtime AI grading of free-text answers, see :tutorial[use-validate-to-ai-grade-free-text-answers]. For deterministic quiz formats, see :tutorial[authoring-validation-rules], and for layout and branching features, see :tutorial[tutorial-platform-feature-cookbook].

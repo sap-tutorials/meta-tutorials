@@ -1,0 +1,76 @@
+[GRADING_CONTEXT]
+###Domain
+This tutorial teaches SAP Developer Tutorial authors how to write executable step assertions, domain grading context, and opt-in json-render Challenge Widgets inside tutorials/<slug>/rules.vr.
+###GradingCriteria
+Accept explanations and rules.vr snippets that accurately distinguish deterministic verify.sh assertions from browser-side json-render challenges, preserve 1-based step numbering, and keep literal reference answers out of GRADING_CONTEXT.
+###CommonMistakes
+Authors sometimes confuse exit <int> (used by cmd assertions) with status <int> (used by http assertions), omit ###Match on file contains checks, or paste literal reference answers into GRADING_CONTEXT.
+
+[CHALLENGE_CAPSTONE]
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which `###Expect` value is required in an `[ASSERT_N]` block of `###Type` `http` that checks for an HTTP 200 OK response?
+
+###Match
+[ ] exit 200
+[x] status 200
+[ ] contains 200
+[ ] http 200
+[VALIDATE_2]
+
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+Which two rules apply when authoring a `[GRADING_CONTEXT]` block in `rules.vr`?
+
+###Match
+[x] Include `###Domain`, `###GradingCriteria`, and `###CommonMistakes` subsections to guide AI grading across the tutorial
+[x] Never place literal reference answers inside `[GRADING_CONTEXT]` because it is rubric guidance rather than a redacted answer key
+[ ] Declare a separate `[GRADING_CONTEXT_N]` block for each step number
+[ ] Store database credentials and API tokens inside `###Domain`
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+exact-match
+
+###Question
+Which environment variable overrides the default `http://localhost:4004` server origin when running `http` step assertions in `verify.sh`?
+
+###Match
+BASE_URL
+[VALIDATE_4]
+
+[ASSERT_2]
+###Type
+file
+###Path
+tutorials/use-assertions-and-challenges/use-assertions-and-challenges.md
+###Expect
+contains
+###Match
+auto_validation:\s*true
+
+[ASSERT_3]
+###Type
+file
+###Path
+tutorials/use-assertions-and-challenges/rules.vr
+###Expect
+contains
+###Match
+^\[GRADING_CONTEXT\]
+
+[ASSERT_4]
+###Type
+cmd
+###Run
+grep -Eq '^\[CHALLENGE_CAPSTONE\]' tutorials/use-assertions-and-challenges/rules.vr
+###Expect
+exit 0

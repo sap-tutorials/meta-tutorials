@@ -2,35 +2,34 @@
 parser: v2
 auto_validation: false
 time: 10
-tags: [ tutorial>beginner, software-product>sap-business-technology-platform ]
-primary_tag: software-product>sap-business-technology-platform
-author_name: SAP Developer Advocates
-author_profile: https://github.com/sap-tutorials
+primary_tag: tutorial>tutorial
+tags: [tutorial>beginner, tutorial>tutorial, technology-platform>sap-business-technology-platform]
+author_name: Thomas Jung
+author_profile: https://github.com/jung-thomas
 placeholders: auto
 ---
 
 # Code Block Enhancements
-<!-- description --> Demonstrate the five code-block enhancements: console blocks that separate prompts from output, diff markers, fill-in placeholders, file-tree fences, and `:::walkthrough` code-plus-notes.
+<!-- description --> Demonstrate the five code-block enhancements: console and `{prompt}` blocks that separate prompts from output, diff markers, fill-in placeholders, file-tree fences, and `:::walkthrough` code-plus-notes.
 
 ## You will learn
-- How console fences separate commands from output and copy commands only
+- How `console` fences and `{prompt}` language fences separate commands from output and copy commands only
 - How diff markers (`// [!code ++]` / `--` / `focus` / `highlight`) annotate changes
 - How `placeholders: auto` turns `<YOUR_…>` tokens into fillable chips
 - How `tree` fences render project structure, and how `:::walkthrough` pairs code with notes
 
 ## Prerequisites
-
-- Basic familiarity with tutorial Markdown and fenced code blocks
+- Basic familiarity with tutorial Markdown and fenced code blocks (see :tutorial[authoring-starter-template])
 - A modern browser to inspect the rendered examples
-
-> [!NOTE]
-> You can inspect the code-block features and adapt their Markdown without running the sample commands. A BTP account and the corresponding command-line tools are needed only if you choose to execute the examples. `<YOUR_SUBACCOUNT_ID>` is an illustrative placeholder.
 
 ---
 
-### Step 1: Console blocks — prompts and output separation
+### Step 1: Console blocks — prompts and output separation {time=2m}
 
-Console blocks separate command lines from output. Tag your fence `console`, `shell-session`, or `terminal-session`. Lines starting with `$`, `>`, or `PS>` are commands; all other lines are output. The copy button copies **commands only**, without prompts.
+> [!NOTE]
+> You can inspect the code-block features and adapt their Markdown without running the sample commands. An SAP BTP account and the corresponding command-line tools are needed only if you choose to execute the examples. `<YOUR_SUBACCOUNT_ID>` is an illustrative placeholder.
+
+Console blocks separate command lines from output. Tag your fence `console`, `shell-session`, or `terminal-session` — or keep syntax highlighting on a shell language fence by adding `{prompt}` (for example, ```` ```bash {prompt} ````). Lines starting with `$`, `>`, `PS>`, or `#` are treated as commands; all other lines render as dimmed output, and the Copy button copies **commands only**, without prompts.
 
 ```console
 $ cf login -a https://api.cf.eu10.hana.ondemand.com
@@ -51,15 +50,15 @@ tutorials-srv   started           web:1/1
 
 Copying this block yields three lines: the three `cf` commands, prompts stripped.
 
-Multi-line continuation works too:
+Adding `{prompt}` to a `bash` fence gives you full shell syntax highlighting plus multi-line continuation and prompt-stripped copy:
 
-```console
+```bash {prompt}
 $ cf create-service hana hdi-shared \
   my-hdi-container
 Creating service instance my-hdi-container...
 ```
 
-### Step 2: Diff markers — annotate changes
+### Step 2: Diff markers — annotate changes {time=2m}
 
 Use inline markers to highlight what changed. Add `// [!code ++]`, `// [!code --]`, `// [!code focus]`, or `// [!code highlight]` as trailing comments (adjust for your language).
 
@@ -74,7 +73,7 @@ function greet(name = 'World') { // [!code ++]
 
 Copying this fence produces only the **final** version (the added line; removed line excluded):
 
-```
+```js
 function greet(name = 'World') {
   const msg = `Hello, ${name}!`
   console.log(msg)
@@ -99,7 +98,7 @@ entity Books : managed {
 }
 ```
 
-### Step 3: Fill-in placeholders
+### Step 3: Fill-in placeholders {time=2m}
 
 This tutorial has `placeholders: auto` in its frontmatter. Any token matching `<YOUR_…>`, `<MY_…>`, or `<THREE_UPPERCASE>` becomes a fillable chip. Fill it once and every occurrence updates.
 
@@ -122,7 +121,7 @@ The tokens `<YOUR_ORG_NAME>`, `<YOUR_CF_SPACE>`, and `<YOUR_SUBACCOUNT_ID>` are 
 
 Unfilled tokens display and copy as their original text (e.g. `<YOUR_SUBACCOUNT_ID>`).
 
-### Step 4: File tree fences
+### Step 4: File tree fences {time=2m}
 
 Show project structure with a `tree` fence. Use `+` / `~` / `-` state prefixes and `# text` annotations.
 
@@ -143,7 +142,7 @@ my-cap-project/
 
 The copy button returns the **plain ASCII** source.
 
-### Step 5: Walkthrough — code + notes
+### Step 5: Walkthrough — code + notes {time=2m}
 
 A `:::walkthrough` directive pairs a code fence with a numbered list. Each list item starts with `{N}` or `{N-M}` to reference line numbers. Clicking a note highlights the corresponding lines.
 
@@ -169,6 +168,4 @@ srv.on('READ', Books, async (req) => {
 
 Line references out of bounds (e.g. `{40}` in a 9-line fence) fail the build with a clear error.
 
-## Next Steps
-
-Now you know how to use all five code-block enhancements. For full reference, see the authoring docs in the [tutorials-ims repository](https://github.com/sap-tutorials/tutorials-ims/blob/main/docs/authors/writing-tutorials.md) and the related [variables personalisation feature](../use-variables-in-tutorials/use-variables-in-tutorials.md).
+Now you know how to use all five code-block enhancements. Next, explore reader-personalized frontmatter variables in :tutorial[use-variables-in-tutorials], review overall tutorial structure in :tutorial[authoring-starter-template], or consult the [authoring documentation](https://github.com/sap-tutorials/tutorials-ims/blob/main/docs/authors/writing-tutorials.md).

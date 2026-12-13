@@ -2,10 +2,10 @@
 parser: v2
 auto_validation: false
 time: 10
-tags: [ tutorial>beginner, topic>developer-tools ]
-primary_tag: topic>developer-tools
-author_name: SAP Developer Advocates
-author_profile: https://github.com/sap-tutorials
+primary_tag: tutorial>tutorial
+tags: [tutorial>beginner, tutorial>tutorial, technology-platform>sap-business-technology-platform]
+author_name: Thomas Jung
+author_profile: https://github.com/jung-thomas
 ---
 
 # Use Authoring Aids to Annotate and Review Tutorials
@@ -17,14 +17,13 @@ author_profile: https://github.com/sap-tutorials
 - How the CLI freshness linter catches outdated commands at build time
 
 ## Prerequisites
-
 - You have write access to a repository under the `sap-tutorials` GitHub organization
 - You have the QA author-preview channel available at `/tutorials-qa/`
 - You have Node.js installed locally
 
 ---
 
-### Step 1: Add Author Notes to Mark Content for Review
+### Step 1: Add Author Notes to Mark Content for Review {time=4m}
 
 Author notes let you leave comments for co-authors and reviewers directly in the
 tutorial markdown. They are stripped before the HTML reaches production readers.
@@ -55,10 +54,11 @@ new BTP tenant is provisioned — tracked in https://github.com/sap-tutorials/�
 %% @reviewer: Does the step flow here feel natural for a new author? Consider splitting into sub-steps if needed. %%
 
 After you add a note, open the tutorial on the QA channel to verify it renders
-as a callout. When the content is finalized, remove the notes before promoting
-the tutorial to PROD.
+as a callout. When the content is finalized, remove the notes before squash-merging
+your PR to `main` (or promoting to production in unmigrated repos) — see
+:tutorial[authoring-publish-tutorial] for the full publishing workflow.
 
-### Step 2: Add QA-only Blocks for Reviewer Context
+### Step 2: Add QA-only Blocks for Reviewer Context {time=3m}
 
 Sometimes you want to leave instructions for your reviewer that are not part of
 the published content at all. Use a `:::qa-only` directive for this.
@@ -85,14 +85,15 @@ This block will not appear in the published tutorial. It is visible only on
 
 After reviewing the tutorial on QA, the block can stay in the source until the
 review is complete. Remove it (or leave it if it is permanently useful for
-future reviewers) before the final PROD push.
+future reviewers) before squash-merging your PR to `main` (or promoting to
+production in unmigrated repos; see :tutorial[authoring-publish-tutorial]).
 
 %%
 @author: We could keep this qa-only block permanently as a standard review checklist.
 Check with the team whether we want a shared template or per-tutorial checklists.
 %%
 
-### Step 3: Understand CLI Freshness Lint Findings
+### Step 3: Understand CLI Freshness Lint Findings {time=3m}
 
 The tutorial platform runs `lint-tutorial-markdown` during `npm run build:all`.
 One of its rules, `deprecated-cli`, scans every shell code fence for known

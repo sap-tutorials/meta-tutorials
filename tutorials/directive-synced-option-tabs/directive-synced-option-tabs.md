@@ -2,30 +2,39 @@
 parser: v2
 auto_validation: false
 time: 10
-tags: [ tutorial>beginner, software-product>sap-business-technology-platform ]
-primary_tag: software-product>sap-business-technology-platform
-author_name: SAP Developer Advocates
-author_profile: https://github.com/sap-tutorials
+primary_tag: tutorial>tutorial
+tags: [tutorial>beginner, tutorial>tutorial, technology-platform>sap-business-technology-platform]
+author_name: Thomas Jung
+author_profile: https://github.com/jung-thomas
+syncTabs: auto
+syncGroups:
+  db:
+    label: Database
+    values:
+      - SAP HANA Cloud
+      - PostgreSQL
 ---
 
 # Synced Option Tabs
-<!-- description --> Demonstrate synced OPTION tab groups that remember the reader's choice across every step of a tutorial, using the `syncTabs` frontmatter flag and the `sync=` qualifier on OPTION blocks.
+<!-- description --> Demonstrate synced OPTION tab groups that remember the reader's choice across every step of a tutorial — using `syncTabs: auto`, built-in presets (`runtime`, `account`, `ide`), custom `syncGroups:`, and URL deep-linking.
 
 ## You will learn
-- How to turn on synced option tabs with the `syncTabs: auto` frontmatter flag
-- How to group OPTION blocks into a synchronized set with the `sync=<group>` qualifier
-- How a reader's choice in one step carries to every other step automatically
+- How `syncTabs: auto` automatically synchronizes repeated preset tabs across steps
+- How to bind OPTION blocks explicitly with `sync=<group>` for built-in presets (`runtime`, `account`, `ide`)
+- How to define custom `syncGroups:` in frontmatter and pre-select tabs via URL query parameters (`?runtime=Java`)
 
 ## Prerequisites
 - Basic familiarity with the tutorial OPTION block syntax (see :tutorial[authoring-starter-template])
 - A modern browser to switch between the rendered tabs
 
-> [!NOTE]
-> Change the runtime tabs to see how synchronization works while reading. CAP familiarity and the selected runtime tools are needed only if you choose to execute the sample project.
-
 ---
 
-### Step 1: Initialize the project
+### Step 1: Initialize the project {time=3m}
+
+> [!NOTE]
+> Switch the runtime tabs below to see how synchronization works while reading. CAP familiarity and the selected runtime tools are needed only if you choose to execute the sample project.
+
+Setting `syncTabs: auto` in frontmatter automatically links repeated OPTION groups whose labels match one of the platform's built-in presets (`runtime`, `account`, or `ide`), even if you omit `sync=`. Adding `sync=runtime` explicitly makes the binding unambiguous in source and works on single-step groups as well.
 
 Pick your runtime and initialize a new CAP project.
 
@@ -53,7 +62,7 @@ mvn archetype:generate \
 Follow the prompts to set your project name and package.
 [OPTION END]
 
-### Step 2: Add a service
+### Step 2: Add a service {time=3m}
 
 Define a simple CDS service, then add the runtime-specific handler.
 
@@ -90,7 +99,7 @@ public class HelloServiceHandler implements EventHandler {
 ```
 [OPTION END]
 
-### Step 3: Run and test
+### Step 3: Run and test {time=2m}
 
 Start the server and try the endpoint.
 
@@ -121,9 +130,44 @@ curl "http://localhost:8080/hello/greet(name='World')"
 ```
 [OPTION END]
 
-### Step 4: Review what happened
+### Step 4: Built-in presets, custom `syncGroups`, and URL deep-linking {time=2m}
 
-You have now tried synced option tabs. The picker bar at the top of the page remembers your runtime choice and applies it to every group automatically — each OPTION block carrying the same `sync=runtime` qualifier switches together.
+The platform ships three built-in sync presets recognized automatically by `syncTabs: auto` (or via `sync=<preset>`):
 
-- Read the [CAP documentation](https://cap.cloud.sap/docs/) for more
-- Explore the other directive-syntax samples in this repository
+- **`runtime`** — `Node.js`, `Java`, `Python` (plus aliases like `CAP Node.js`, `CAP Java`, `TypeScript`)
+- **`account`** — `Trial`, `Free Tier`, `Enterprise`
+- **`ide`** — `BAS` (SAP Business Application Studio), `VS Code`
+
+When your tutorial branches on another dimension — such as choosing a database before deploying to the **Cloud Foundry runtime on SAP platform** — declare a custom group under `syncGroups:` in frontmatter:
+
+```yaml
+syncTabs: auto
+syncGroups:
+  db:
+    label: Database
+    values:
+      - SAP HANA Cloud
+      - PostgreSQL
+```
+
+Then tag your option blocks with `sync=db`:
+
+[OPTION BEGIN [SAP HANA Cloud] sync=db]
+Add the SAP HANA Cloud production profile before deploying to the Cloud Foundry runtime on SAP platform:
+
+```bash
+cds add hana --for production
+```
+[OPTION END]
+[OPTION BEGIN [PostgreSQL] sync=db]
+Add the PostgreSQL hyperscaler adapter before deploying to the Cloud Foundry runtime on SAP platform:
+
+```bash
+npm add @cap-js/postgres
+```
+[OPTION END]
+
+Every synced group also supports **URL deep-linking**: appending `?runtime=Java` (or `?runtime=Java&db=PostgreSQL`) to the tutorial URL pre-selects those tabs on load so missions, blog posts, and teammates can link straight to a specific track.
+
+- Read the [CAP documentation](https://cap.cloud.sap/docs/) for more runtime details
+- Explore prerequisite cards, snippets, and smart links in :tutorial[directive-content-reuse]
