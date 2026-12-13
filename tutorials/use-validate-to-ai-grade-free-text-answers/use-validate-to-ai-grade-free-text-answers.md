@@ -20,7 +20,7 @@ author_profile: https://github.com/jung-thomas
 ## Prerequisites
 - A tutorial repo under `sap-tutorials` with `rules.vr` alongside the tutorial Markdown
 - Your tutorial has `auto_validation: true` in its frontmatter
-- Familiarity with [validation rules (`rules.vr`)](/tutorials/authoring-validation-rules)
+- Familiarity with :tutorial[authoring-validation-rules]
 - An admin who can flip `ChatSettings.aiTextGraderEnabled` if needed
 
 ---

@@ -29,7 +29,7 @@ syncGroups:
 
 ---
 
-### Step 1: Initialize the project {time=3m}
+### Initialize the project {time=3m}
 
 > [!NOTE]
 > Switch the runtime tabs below to see how synchronization works while reading. CAP familiarity and the selected runtime tools are needed only if you choose to execute the sample project.
@@ -62,7 +62,7 @@ mvn archetype:generate \
 Follow the prompts to set your project name and package.
 [OPTION END]
 
-### Step 2: Add a service {time=3m}
+### Add a service {time=3m}
 
 Define a simple CDS service, then add the runtime-specific handler.
 
@@ -99,7 +99,7 @@ public class HelloServiceHandler implements EventHandler {
 ```
 [OPTION END]
 
-### Step 3: Run and test {time=2m}
+### Run and test {time=2m}
 
 Start the server and try the endpoint.
 
@@ -130,7 +130,7 @@ curl "http://localhost:8080/hello/greet(name='World')"
 ```
 [OPTION END]
 
-### Step 4: Built-in presets, custom `syncGroups`, and URL deep-linking {time=2m}
+### Built-in presets, custom `syncGroups`, and URL deep-linking {time=2m}
 
 The platform ships three built-in sync presets recognized automatically by `syncTabs: auto` (or via `sync=<preset>`):
 

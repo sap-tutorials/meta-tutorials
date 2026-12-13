@@ -12,22 +12,16 @@ author_profile: https://github.com/jung-thomas
 testedWith:
   "@sap/cds": "10.x"
   node: "22"
-syncGroups:
-  workflow:
-    label: "Repository Workflow"
-    values:
-      - "Single-Repo (2027 Standard)"
-      - "Legacy Dual-Repo (Unmigrated)"
 ---
 
 # Update, Modernize, and Rename Existing Tutorials
-<!-- description -->Branch safely on migrated repositories, maintain server-stored rules.vr quizzes under fingerprint protection, refresh deprecated CLI commands for CAP 10 and Node.js 22, and apply approved SAP product and service name changes.
+<!-- description -->Branch safely on single-repo repositories, maintain server-stored rules.vr quizzes under fingerprint protection, refresh deprecated CLI commands for CAP 10 and Node.js 22, and apply approved SAP product and service name changes.
 
 ## You will learn
-- How to clone and branch cleanly after `#1729` single-repo history compaction without hitting unrelated-history Git errors
-- When to leave `@stored-in-ims` untouched in `rules.vr` versus re-marking `[x]` or supplying cleartext `###Match` under `#3422` fingerprint and step-order protection
+- How to clone and branch cleanly on single-repo repositories without hitting unrelated-history Git errors
+- When to leave `@stored-in-ims` untouched in `rules.vr` versus re-marking `[x]` or supplying cleartext `###Match` under fingerprint and step-order protection
 - How to upgrade deprecated `cf`, `cds`, and `npm` CLI commands, modernize CAP 10 / Node.js 22 instructions, and declare `testedWith` frontmatter
-- How to apply the 27 approved Tranche 1 & 2 SAP product and service name changes (**SAP Business AI Platform** and lowercase **on SAP platform**) using SAGE Quick Fixes and SAP Naming Center tools (`#3384`)
+- How to apply approved SAP product and service naming standards (**SAP Business AI Platform** and lowercase **on SAP platform**) using SAGE Quick Fixes and SAP Naming Center tools
 
 ## Prerequisites
 - Completed [Create and Structure a New Tutorial](authoring-create-tutorial) and [Preview on QA, Review, and Publish to Production](authoring-publish-tutorial)
@@ -38,10 +32,9 @@ syncGroups:
 
 ### Start from a fresh clone and branch safely {time=4m}
 
-When a topic repository migrates to the **Single-Repo Authoring Workflow** (`#1729`), the migration compacts Git history into a single clean baseline commit (and renames `master` to `main` on older repos) while preserving all historical author/contributor credits and creation dates in the platform database (`TutorialContributors` and `TutorialMeta`).
+Every `sap-tutorials` repository compacts legacy Git history into a clean baseline on `main` while preserving all historical author/contributor credits and creation dates in the platform database (`TutorialContributors` and `TutorialMeta`).
 
-[OPTION BEGIN [Single-Repo (2027 Standard)] sync=workflow]
-1. **One-time setup per migrated repo:** If your local clone predates the repository's `#1729` migration, replace it once with a fresh clone from `github.com/sap-tutorials/<repo>`, then create a feature branch from `origin/main`:
+1. **Ensure you are working on a fresh clone:** If you still have a very old local clone on disk, replace it once with a fresh clone from `github.com/sap-tutorials/<repo>`, then create a feature branch from `origin/main`:
 
    ```console
    $ git clone https://github.com/sap-tutorials/cloud-application-programming.git
@@ -55,31 +48,18 @@ When a topic repository migrates to the **Single-Repo Authoring Workflow** (`#17
    ```console
    $ curl -fsSL "https://developers.sap.com/content/tutorials/cap-hana-cloud-service/provenance" | jq '{confidence, testedWith}'
    ```
-[OPTION END]
-
-[OPTION BEGIN [Legacy Dual-Repo (Unmigrated)] sync=workflow]
-1. Sync both `<topic>-Contribution` (QA + `rules.vr`) and `<topic>` (public production) before branching so your edits start from the latest baseline:
-
-   ```console
-   $ cd cloud-application-programming-Contribution
-   $ git switch main && git pull --ff-only
-   $ git switch -c refresh/cap-hana-cloud-service
-   ```
-
-2. Edit `<slug>.md` and `rules.vr` in `<topic>-Contribution` first to preview on `/tutorials-qa/<slug>`, then mirror `<slug>.md` (and any updated images) to the public `<topic>` repository once verified.
-[OPTION END]
 
 > [!TROUBLESHOOT] git pull fails with fatal: refusing to merge unrelated histories
-> You are pulling into a local clone created before the repository's `#1729` history compaction. Copy any uncommitted files to a temporary folder outside the repo, delete the old clone directory, run a fresh `git clone https://github.com/sap-tutorials/<repo>.git`, and re-apply your changes on a new branch off `main`. You only need to re-clone once per migrated repository.
+> You are pulling into an older local clone created before the repository's history compaction onto `main`. Copy any uncommitted files to a temporary folder outside the repo, delete the old clone directory, run a fresh `git clone https://github.com/sap-tutorials/<repo>.git`, and re-apply your changes on a new branch off `main`. You only need to re-clone once per repository.
 
 > [!NOTE]
 > If an older tutorial covers a decommissioned feature rather than something worth refreshing, retire it cleanly instead — see :tutorial[authoring-retire-tutorial] and :tutorial[authoring-lifecycle-and-feedback].
 
 ### Update rules.vr safely under fingerprint protection {time=5m}
 
-On `main` in a migrated repository, `tutorials/<slug>/rules.vr` never exposes secret answers: choice options are all `[ ]` beneath `@stored-in-ims`, and text answers plus `[CODECHECK_N]` `###ReferenceSolution` blocks carry `@stored-in-ims` (`#3421`).
+On `main`, `tutorials/<slug>/rules.vr` never exposes secret answers: choice options are all `[ ]` beneath `@stored-in-ims`, and text answers plus `[CODECHECK_N]` `###ReferenceSolution` blocks carry `@stored-in-ims`.
 
-To guarantee a stored answer never silently attaches to a reworded or renumbered question, the platform enforces **Fingerprint & Step-Order Protection (`#3422`)** against `(ruleType, questionText, options)` at `(stepNumber, questionId)`:
+To guarantee a stored answer never silently attaches to a reworded or renumbered question, the platform enforces **Fingerprint & Step-Order Protection** against `(ruleType, questionText, options)` at `(stepNumber, questionId)`:
 
 | Change you are making | What to do in `rules.vr` |
 | --- | --- |
@@ -89,7 +69,7 @@ To guarantee a stored answer never silently attaches to a reworded or renumbered
 | Adding, deleting, or reordering **`###` steps** so `[VALIDATE_N]` step numbers change (or reordering questions inside a step) | Update `[VALIDATE_N]` step numbers **and** re-mark `[x]` / re-supply cleartext `###Match` on every moved question |
 {.sortable .filterable}
 
-1. **Fastest workflow in SAGE (`#3423`):** Open the tutorial in Visual Studio Code with [SAGE](https://developers.sap.com/api-docs/sage/). If you own the tutorial, SAGE calls `AuthorSageService.hydrateRulesVr` to display your live `[x]`, `###Match`, and `###ReferenceSolution` values in the editor, and `saveRulesVrAnswers` stores updates to HANA while writing the sanitized `@stored-in-ims` file to disk automatically (see :tutorial[sage-agentic-authoring-and-studios] and :tutorial[authoring-validation-rules]).
+1. **Fastest workflow in SAGE:** Open the tutorial in Visual Studio Code with [SAGE](https://developers.sap.com/api-docs/sage/). If you own the tutorial, SAGE calls `AuthorSageService.hydrateRulesVr` to display your live `[x]`, `###Match`, and `###ReferenceSolution` values in the editor, and `saveRulesVrAnswers` stores updates to HANA while writing the sanitized `@stored-in-ims` file to disk automatically (see :tutorial[sage-agentic-authoring-and-studios] and :tutorial[authoring-validation-rules]).
 2. **Editing `rules.vr` directly in Git or GitHub Web UI:** Whenever you update a question's wording (for instance, applying an SAP product rename inside a quiz!), mark `[x]` on the correct option(s) in the same commit so `tutorial-pr.yml` syncs the updated fingerprint cleanly:
 
    ```diff
@@ -166,9 +146,9 @@ Outdated CLI flags and unverified framework versions are the top cause of learne
    ![Rendered Horizon tutorial demonstrating CLI freshness and review aids](01-authoring-aids-horizon.png)
    :::
 
-### Apply SAP product and service name changes (Tranches 1 & 2) {time=5m}
+### Apply approved SAP product and service naming standards {time=5m}
 
-All **27 SAP product and service name changes** across **Tranche 1 (16 entries)** and **Tranche 2 (11 entries)** are approved and live (`#3384`). Update titles, summaries, prerequisites, body prose, link labels, captions, alt text, and `rules.vr` quiz wording whenever you maintain a tutorial.
+Approved **SAP product and service name changes** from the SAP Naming Center are live across the catalog. Update titles, summaries, prerequisites, body prose, link labels, captions, alt text, and `rules.vr` quiz wording whenever you maintain a tutorial.
 
 1. Follow four core editorial rules from the SAP Naming Center guidance:
    - **Full name at first mention, permitted short forms afterward:** Write the approved full name on first mention in body text, then use the entry's approved short form on subsequent mentions.
@@ -176,7 +156,7 @@ All **27 SAP product and service name changes** across **Tranche 1 (16 entries)*
    - **Never invent unapproved abbreviations:** Avoid forms such as `CF runtime`, `CFR`, `CFE`, `SAP ANS`, `PSQL`, `KRS`, `OSS`, or `OA 2.0`. Spell out **Model Context Protocol** early when referencing **MCP server for SAP platform**, and note that **SAP HANA service on SAP platform** does **not** rename **SAP HANA** or **SAP HANA Cloud**.
    - **Preserve working technical identifiers and literal UI labels:** Never break URLs, tutorial slugs/filenames, GitHub repository names, npm/Maven packages, CLI commands, or service-broker plan names. If a cockpit tile still displays an older label on screen, keep the literal `:ui[...]` label the learner must click and explain the updated product name in surrounding prose.
 
-2. Filter or sort this quick-reference table of high-frequency Tranche 1 & Tranche 2 renames while editing:
+2. Filter or sort this quick-reference table of high-frequency SAP product and service renames while editing:
 
    | Previous name | Approved first-mention name | Permitted subsequent short form | Key guardrail |
    | --- | --- | --- | --- |
@@ -196,16 +176,16 @@ All **27 SAP product and service name changes** across **Tranche 1 (16 entries)*
    | SAP BTP Administrator's Guide | **SAP Business AI Platform Administration Guide** | `administration guide` or `guide` | Never `SAP BAIP Admin Guide` |
    {.sortable .filterable}
 
-3. Audit and apply renames in seconds with platform naming tools (`#3384`):
+3. Audit and apply renames in seconds with platform naming tools:
    - **SAGE 1-Click Quick Fixes in VS Code:** SAGE highlights outdated product names in prose (automatically skipping fenced code blocks and URLs). Place your cursor on a highlighted span, press :kbd[Mod+.] (or click :icon[lightbulb]{label="Quick Fix"}), and choose :ui[Replace with approved SAP name]{type=button}.
    - **SAGE Chat & `AuthorService` audit:** Invoke `#sage_check_product_naming` in VS Code Chat (powered by `AuthorService.auditMarkdownNaming` and `lookupNaming`) to scan an entire tutorial file and receive first-mention vs. subsequent-mention guidance.
    - **Public MCP lookup:** In any MCP-connected agent, call `lookup_sap_term` on `/mcp/search` (or inspect `GET /build/glossary`) to resolve historical names to their current SAP Naming Center entry. Need a quick check right now? :ask[What is the current approved name for SAP BTP, Cloud Foundry runtime?]
 
 4. Complete your update checklist before opening a pull request (:tutorial[authoring-publish-tutorial]):
-   - [ ] Started from a clean post-migration clone and branched from `origin/main`
+   - [ ] Started from an up-to-date repository clone and branched from `origin/main`
    - [ ] Updated `testedWith` frontmatter and replaced any deprecated `cf`, `cds`, or `npm` flags
-   - [ ] Applied Tranche 1 & 2 full names at first mention (`on SAP platform` lowercase) while preserving URLs, slugs, commands, and literal UI labels
-   - [ ] Re-marked `[x]` or cleartext `###Match` on any `[VALIDATE_N]` question whose wording, options, or step number changed (`#3422`)
+   - [ ] Applied approved SAP product and service full names at first mention (`on SAP platform` lowercase) while preserving URLs, slugs, commands, and literal UI labels
+   - [ ] Re-marked `[x]` or cleartext `###Match` on any `[VALIDATE_N]` question whose wording, options, or step number changed
 
 > [!RESULT]
 > Your refreshed tutorial passes technical freshness, CLI lint, `rules.vr` fingerprint validation, and SAP Naming Center review — ready to preview on `/tutorials-qa/<slug>` and Squash and merge in :mission[tutorial-authoring]! For help with edge-case naming variants or repository migrations, ask in the **Developer Tutorial Authors** Microsoft Teams channel or email `thomas.jung@sap.com`.

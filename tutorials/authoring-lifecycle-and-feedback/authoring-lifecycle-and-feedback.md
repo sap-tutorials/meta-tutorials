@@ -22,7 +22,7 @@ communityThreadUrl: https://community.sap.com/
 - How the **120/180-day review lifecycle** works and how to mark tutorials reviewed (`reviewTutorial`) or snooze reminders (`snoozeTutorial`) in SAGE
 - How `testedWith` frontmatter, the **Freshness Detector**, and **Signed Provenance** keep CLI commands and SAP product names current
 - How SAGE's **Learner Friction Heatmap** surfaces step drop-offs and quiz retry spikes so you can add targeted `> [!TROUBLESHOOT]` guidance
-- How to respond across all three learner feedback channels (`#3149`) — including anonymous blind email replies (`replyToFeedback`), GitHub Issues, and SAP Community Q&A — and hand over ownership cleanly
+- How to respond across all three learner feedback channels — including anonymous blind email replies (`replyToFeedback`), GitHub Issues, and SAP Community Q&A — and hand over ownership cleanly
 
 ## Prerequisites
 - Completion of :tutorial[sage-getting-started] and :tutorial[authoring-publish-tutorial]
@@ -54,7 +54,7 @@ Publishing a tutorial (:tutorial[authoring-publish-tutorial]) is the beginning o
 
 ### Ground technical accuracy with Freshness Detector and Signed Provenance {time=3m}
 
-Beyond calendar reminders, the platform proactively audits tutorial Markdown (`ContentFiles.sourceContent`) for technical drift, deprecated CLI flags, and SAP Naming Center updates (`#3384`).
+Beyond calendar reminders, the platform proactively audits tutorial Markdown (`ContentFiles.sourceContent`) for technical drift, deprecated CLI flags, and SAP Naming Center updates.
 
 1. Declare the exact tool and SDK versions you verified in your `<slug>.md` YAML frontmatter using `testedWith` (up to 10 key-value string pairs), alongside an optional `communityThreadUrl`:
 
@@ -72,7 +72,7 @@ communityThreadUrl: https://community.sap.com/
 
 2. Review how two platform trust signals build on this metadata:
    - **Corpus-Grounded Freshness Detector:** Compares commands, APIs, and product terminology in your tutorial against embedded SAP documentation and release notes (`freshness-corpus-embedding-job`), flagging deprecated CLI flags (such as legacy `cf push` hostname flags or outdated `cds` commands) and naming drift right inside SAGE (:tutorial[sage-agentic-authoring-and-studios]).
-   - **Signed Provenance Envelope (`#2245`):** When enabled, the platform exposes an Ed25519-signed provenance attestation at `/content/tutorials/<slug>/provenance` (verifiable against `/.well-known/tutorial-provenance/jwks.json`) capturing content hashes, review freshness, and `testedWith` declarations for AI agents and enterprise consumers.
+   - **Signed Provenance Envelope:** When enabled, the platform exposes an Ed25519-signed provenance attestation at `/content/tutorials/<slug>/provenance` (verifiable against `/.well-known/tutorial-provenance/jwks.json`) capturing content hashes, review freshness, and `testedWith` declarations for AI agents and enterprise consumers.
 
 > [!TIP]
 > Press :kbd[Mod+Shift+P] in your editor or open SAGE's Naming & Freshness audit (`AuthorService.auditMarkdownNaming`) before submitting a PR to catch deprecated CLI flags and unapproved product names automatically.
@@ -97,17 +97,17 @@ Even when every command is technically valid, learners may get stuck on an impli
 > Every `> [!TROUBLESHOOT] Title` callout renders collapsed inline where the error occurs **and** automatically registers an entry in the **Troubleshooting** index at the bottom of the published tutorial!
 
 > [!NOTE]
-> Learner privacy is enforced by design (`#3330`): `AuthorService.TaskRecords` strips `user` references and personal `progressNote` fields, so authors see actionable aggregate signals without ever accessing individual learner identities.
+> Learner privacy is enforced by design: `AuthorService.TaskRecords` strips `user` references and personal `progressNote` fields, so authors see actionable aggregate signals without ever accessing individual learner identities.
 
 ### Respond to learner feedback, GitHub issues, and SAP Community Q&A {time=4m}
 
-Every published Horizon tutorial footer provides three complementary channels (`#3149`) so learners can rate content, report bugs, or ask architectural questions without exposing personal data.
+Every published Horizon tutorial footer provides three complementary channels so learners can rate content, report bugs, or ask architectural questions without exposing personal data.
 
 :::figure[Published Horizon tutorial footer showing private star/comment feedback with blind reply opt-in, GitHub issue reporting, and SAP Community Q&A]{width=95% align=center}
 ![Bottom section of a published tutorial showing star ratings, blind email reply opt-in checkbox, open GitHub issue link, and SAP Community Q&A button](01-tutorial-feedback-and-contributors.png)
 :::
 
-1. **Private Star & Comment Feedback with Blind Email Reply (`#3149`):**
+1. **Private Star & Comment Feedback with Blind Email Reply:**
    - Learners can submit a 1–5 star rating and comment on any tutorial. Learner identity is **never** displayed to authors or admins (`TutorialFeedback` projects `replyEligible`, `authorReply`, `repliedAt`, and `repliedBy` while hiding the internal `relay` association).
    - When a signed-in learner checks :ui[Allow the tutorial author to send me a blind reply via email]{type=field}, the feedback row shows `replyEligible: true`.
    - From SAGE (for tutorials you own) or `/admin-ui/#feedback/list` (for Center Admins), click :icon[feedback]{label="Reply to Feedback"} :ui[Reply to Feedback]{type=button} (`replyToFeedback`, up to 2,000 characters). The backend resolves the learner's email internally, sends your reply through the platform mail relay, records an audit event, and stores your reply text on the feedback row — all without ever revealing the learner's name or email address!
@@ -126,7 +126,7 @@ Role changes happen naturally. Never leave a published tutorial orphaned — han
 
 1. **Transferring individual tutorials:**
    - Open a Pull Request on `sap-tutorials/<repo>` updating both `author_name` and `author_profile` (`https://github.com/<new-owner-handle>`) in `<slug>.md` YAML frontmatter.
-   - Always keep `author_profile` populated alongside `author_name` (`#2181`) so the published byline links to the maintainer's GitHub profile and avatar.
+   - Always keep `author_profile` populated alongside `author_name` so the published byline links to the maintainer's GitHub profile and avatar.
 
 2. **Transferring Repository Group Owner responsibility:**
    - Open a PR against `sap-tutorials/tutorial-checker` updating `data/repository.owner.json` with the incoming owner's GitHub `name` and SAP `email`:

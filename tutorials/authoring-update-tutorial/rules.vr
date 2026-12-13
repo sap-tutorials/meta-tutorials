@@ -3,12 +3,14 @@
 single-choice
 
 ###Question
-Under `#3422` fingerprint and step-order protection, what happens if you reword a `[VALIDATE_N]` quiz question or change its step number while leaving `@stored-in-ims` in `rules.vr`?
+Under fingerprint and step-order protection, what happens if you reword a `[VALIDATE_N]` quiz question or change its step number while leaving `@stored-in-ims` in `rules.vr`?
 
 ###Match
 @stored-in-ims
 [ ] The platform silently guesses a new answer using the previous step number
-[ ] The PR check fails with `answer_fingerprint_mismatch` until you re-mark `[x]` or re-supply the cleartext `
+[ ] The PR check fails with `answer_fingerprint_mismatch` until you re-mark `[x]` or re-supply the cleartext answer under the `Match` section (or save via SAGE)
+[ ] All quiz validation is automatically disabled on production
+[ ] The question reverts to its previous wording at build time
 [VALIDATE_2]
 
 [VALIDATE_3]
@@ -27,7 +29,7 @@ Which npm package must be installed globally (`npm install -g ...`) to get the `
 multiple-choice
 
 ###Question
-Which two statements follow the approved Tranche 1 and Tranche 2 SAP product and service naming rules?
+Which two statements follow the approved SAP product and service naming standards?
 
 ###Match
 @stored-in-ims

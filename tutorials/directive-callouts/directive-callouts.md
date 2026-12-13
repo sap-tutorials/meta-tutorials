@@ -22,7 +22,7 @@ author_profile: https://github.com/jung-thomas
 
 ---
 
-### Step 1: Standard alert callouts and visual reference {time=3m}
+### Standard alert callouts and visual reference {time=3m}
 
 Choose callouts **by intent, not loudness**. Escalating routine context to `[!WARNING]` or `[!CAUTION]` trains readers to ignore real hazards — reserve amber and red alerts for genuine risk of lost work, broken state, or irreversible changes.
 
@@ -70,7 +70,7 @@ Any alert type accepts an optional title after the designator:
 > [!NOTE] Custom heading
 > This note has a custom heading above its body text.
 
-### Step 2: DETAILS callouts {time=1m}
+### DETAILS callouts {time=1m}
 
 `DETAILS` creates a collapsible disclosure section. A title is **required** (omitting it fails the build). By default the section starts closed; append `+` to start it open. Never place a step's only executable command inside a closed `[!DETAILS]` or `[!TROUBLESHOOT]` callout — the tutorial linter warns when required commands are hidden from view.
 
@@ -87,7 +87,7 @@ Any alert type accepts an optional title after the designator:
 > This content is visible immediately. Use `+` when the reader is likely to need the
 > content on a first pass but it would clutter the step if always-visible.
 
-### Step 3: TROUBLESHOOT callouts {time=1m}
+### TROUBLESHOOT callouts {time=1m}
 
 TROUBLESHOOT callouts are collapsible and contribute to the auto-generated troubleshooting
 index at the bottom of the tutorial. A title is optional but recommended.
@@ -109,7 +109,7 @@ index at the bottom of the tutorial. A title is optional but recommended.
 > npx kill-port 4004
 > ```
 
-### Step 4: RESULT callouts {time=1m}
+### RESULT callouts {time=1m}
 
 RESULT marks the expected outcome after completing an action. It has a default title of
 "You should see" and a checkmark icon. Place it immediately after the action step.
@@ -132,9 +132,9 @@ You can also provide a custom title:
 > ```
 
 > [!NOTE]
-> Automatic verification links (`assert-link`) for RESULT callouts are handled separately through `[ASSERT_N]` blocks in `rules.vr`.
+> Automatic verification links (`assert-link`) for RESULT callouts are handled separately through `[ASSERT_N]` blocks in `rules.vr` (see :tutorial[use-assertions-and-challenges]).
 
-### Step 5: HINT and SOLUTION callouts {time=2m}
+### HINT and SOLUTION callouts {time=2m}
 
 Multiple HINT callouts in the same step unlock one at a time — the reader must open the
 first before the second becomes visible. Place SOLUTION at the end of the exercise.
@@ -159,7 +159,7 @@ first before the second becomes visible. Place SOLUTION at the end of the exerci
 > }
 > ```
 
-### Step 6: Inline spoilers and directive syntax {time=1m}
+### Inline spoilers and directive syntax {time=1m}
 
 Use `:spoiler[text]` to blur an answer inline — useful for quiz-style prompts:
 
@@ -181,7 +181,7 @@ cds:
 ```
 :::
 
-### Step 7: Directive equivalents for HINT and SOLUTION {time=1m}
+### Directive equivalents for HINT and SOLUTION {time=1m}
 
 All collapsible callout types have a `:::type[Title]` directive equivalent. This form is
 interchangeable with the blockquote form.

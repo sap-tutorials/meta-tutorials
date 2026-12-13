@@ -23,12 +23,12 @@ author_profile: https://github.com/jung-thomas
 - The release archive or installer file you need to publish
 - Access to the [SAP Digital Services Request Tool (DSRT)](https://dsrequest.int.sap/home)
 
-> [!NOTE]
-> Open the [SAP FCMS Cockpit](https://fcmscockpit-supportportal.dispatcher.hana.ondemand.com/index.html#) to confirm your access before starting. If you need publishing permissions, post in the **Developer Tutorial Authors** Microsoft Teams channel or contact [Thomas Jung](mailto:thomas.jung@sap.com) regarding the `SP5 publishing role`.
-
 ---
 
 ### Upload the file to FCMS {time=3m}
+
+> [!NOTE]
+> Open the [SAP FCMS Cockpit](https://fcmscockpit-supportportal.dispatcher.hana.ondemand.com/index.html#) to confirm your access before starting. If you need publishing permissions, post in the **Developer Tutorial Authors** Microsoft Teams channel or contact [Thomas Jung](mailto:thomas.jung@sap.com) regarding the `SP5 publishing role`.
 
 1. Open the [SAP FCMS Cockpit](https://fcmscockpit-supportportal.dispatcher.hana.ondemand.com/index.html#) and select :ui[File Check-in]{type=button}.
 

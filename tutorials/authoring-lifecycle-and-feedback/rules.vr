@@ -24,7 +24,7 @@ Which two platform capabilities use the `testedWith` tool/version map declared i
 @stored-in-ims
 [ ] Rendering a visible **Tested with** version badge and grounding automated **Freshness Detector** drift checks
 [ ] Automatically granting `Tutorials SuperAdmin` access in SAP BTP Cockpit
-[ ] Attesting verified SDK/CLI versions inside the tutorial's **Signed Provenance** envelope (`#2245`)
+[ ] Attesting verified SDK/CLI versions inside the tutorial's **Signed Provenance** envelope
 [ ] Disabling server-side quiz validation in `rules.vr`
 [VALIDATE_2]
 
@@ -48,7 +48,7 @@ When SAGE's Learner Friction Heatmap highlights a step with high learner drop-of
 single-choice
 
 ###Question
-How does `replyToFeedback` (`#3149`) protect learner privacy when a tutorial owner responds to star/comment feedback?
+How does `replyToFeedback` protect learner privacy when a tutorial owner responds to star/comment feedback?
 
 ###Match
 @stored-in-ims

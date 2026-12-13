@@ -25,7 +25,7 @@
   </defs>
 
   <rect class="bg" x="0" y="0" width="1120" height="220" rx="14"/>
-  <text class="banner" x="24" y="28">Single-Repo Authoring Workflow (#1729) — One Pull Request Powers Both QA Preview and Production</text>
+  <text class="banner" x="24" y="28">Single-Repo Authoring Workflow — One Pull Request Powers Both QA Preview and Production</text>
 
   <!-- Step 1 -->
   <rect class="card" x="20" y="48" width="160" height="142" rx="12"/>

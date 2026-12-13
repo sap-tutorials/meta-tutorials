@@ -20,7 +20,7 @@ author_profile: https://github.com/jung-thomas
 
 ## Prerequisites
 - A tutorial repo under `sap-tutorials` with `rules.vr` alongside the tutorial Markdown
-- Familiarity with [validation rules (`rules.vr`)](/tutorials/authoring-validation-rules)
+- Familiarity with :tutorial[authoring-validation-rules]
 - A platform admin who can set `AI_AUTHOR_ENABLED=true` on the build runner
 
 ---

@@ -23,7 +23,7 @@ author_profile: https://github.com/jung-thomas
 
 ---
 
-### Step 1: Open the Destinations panel {time=5m}
+### Open the Destinations panel {time=5m}
 
 > [!NOTE]
 > Read these steps as examples of authoring syntax. An SAP BTP subaccount and cockpit editor access are needed only if you choose to perform the destination-configuration scenario.
@@ -36,7 +36,7 @@ author_profile: https://github.com/jung-thomas
 
 :ask[What types of destinations are supported in SAP BTP Connectivity?]
 
-### Step 2: Enter the destination details {time=5m}
+### Enter the destination details {time=5m}
 
 1. Fill in the :ui[Name]{type=field} field. Destination names must be unique within a subaccount and may only contain letters, digits, hyphens, and underscores.
 
@@ -52,7 +52,7 @@ author_profile: https://github.com/jung-thomas
 
 :ask[How do I configure OAuth2 client credentials authentication for a BTP destination?]
 
-### Step 3: Test the connection {time=5m}
+### Test the connection {time=5m}
 
 1. In the destination list, find your new destination and click the :icon[play]{label="Check Connection"} button to the right of the row.
 

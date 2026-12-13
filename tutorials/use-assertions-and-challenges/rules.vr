@@ -13,7 +13,7 @@ Authors sometimes confuse exit <int> (used by cmd assertions) with status <int> 
 single-choice
 
 ###Question
-Which `###Expect` value is required in an `[ASSERT_N]` block of `###Type` `http` that checks for an HTTP 200 OK response?
+Which `Expect` value is required in an `[ASSERT_N]` block of `Type` `http` that checks for an HTTP 200 OK response?
 
 ###Match
 @stored-in-ims
@@ -32,7 +32,10 @@ Which two rules apply when authoring a `[GRADING_CONTEXT]` block in `rules.vr`?
 
 ###Match
 @stored-in-ims
-[ ] Include `
+[ ] Include at most one top-level `[GRADING_CONTEXT]` block per `rules.vr` file with `Domain`, `GradingCriteria`, and `CommonMistakes` subsections
+[ ] Keep literal reference answers and secret solutions out of `[GRADING_CONTEXT]` because it is rubric guidance rather than a redacted secret
+[ ] Add a separate `[GRADING_CONTEXT]` block inside every step of the tutorial
+[ ] Paste the full `ReferenceSolution` code directly inside `[GRADING_CONTEXT]` so the browser displays it
 [VALIDATE_3]
 
 [VALIDATE_4]

@@ -3,7 +3,7 @@
 single-choice
 
 ###Question
-How is a learner's completion of a Group or Mission recorded on `developers.sap.com` (`#1934`)?
+How is a learner's completion of a Group or Mission recorded on `developers.sap.com`?
 
 ###Match
 @stored-in-ims
@@ -22,9 +22,9 @@ Which two statements accurately contrast Synthetic (path-as-group) cards with Re
 
 ###Match
 @stored-in-ims
-[ ] A Synthetic (path-as-group) Completion Path of `Tutorial` items renders as a card using the path's title without creating a standalone `/groups/<slug>/` page
-[ ] Synthetic groups automatically create a public `/groups/<slug>/` landing page for reuse across Missions
-[ ] A Real Group Path Item (`Type: Group`) points to an existing `Groups` record that has its own `/groups/<slug>/` page and can be shared across Missions
+[ ] A Synthetic (path-as-group) Completion Path of `Tutorial` items renders as a card using the path's title without creating a standalone `/tutorials/group-<slug>` page
+[ ] Synthetic groups automatically create a public `/tutorials/group-<slug>` landing page for reuse across Missions
+[ ] A Real Group Path Item (`Type: Group`) points to an existing `Groups` record that has its own `/tutorials/group-<slug>` page and can be shared across Missions
 [ ] Leaving a Path Item row with an empty `Type` is recommended as a visual spacer between cards
 [VALIDATE_2]
 
@@ -59,7 +59,7 @@ What slug prefix (including the trailing hyphen) is used for Groups and Missions
 single-choice
 
 ###Question
-How should ongoing additions or updates to Missions and Groups be applied in production (`#3393`)?
+How should ongoing additions or updates to Missions and Groups be applied in production?
 
 ###Match
 @stored-in-ims

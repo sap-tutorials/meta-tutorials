@@ -24,7 +24,7 @@ placeholders: auto
 
 ---
 
-### Step 1: Console blocks — prompts and output separation {time=2m}
+### Console blocks — prompts and output separation {time=2m}
 
 > [!NOTE]
 > You can inspect the code-block features and adapt their Markdown without running the sample commands. An SAP BTP account and the corresponding command-line tools are needed only if you choose to execute the examples. `<YOUR_SUBACCOUNT_ID>` is an illustrative placeholder.
@@ -58,7 +58,7 @@ $ cf create-service hana hdi-shared \
 Creating service instance my-hdi-container...
 ```
 
-### Step 2: Diff markers — annotate changes {time=2m}
+### Diff markers — annotate changes {time=2m}
 
 Use inline markers to highlight what changed. Add `// [!code ++]`, `// [!code --]`, `// [!code focus]`, or `// [!code highlight]` as trailing comments (adjust for your language).
 
@@ -98,7 +98,7 @@ entity Books : managed {
 }
 ```
 
-### Step 3: Fill-in placeholders {time=2m}
+### Fill-in placeholders {time=2m}
 
 This tutorial has `placeholders: auto` in its frontmatter. Any token matching `<YOUR_…>`, `<MY_…>`, or `<THREE_UPPERCASE>` becomes a fillable chip. Fill it once and every occurrence updates.
 
@@ -121,7 +121,7 @@ The tokens `<YOUR_ORG_NAME>`, `<YOUR_CF_SPACE>`, and `<YOUR_SUBACCOUNT_ID>` are 
 
 Unfilled tokens display and copy as their original text (e.g. `<YOUR_SUBACCOUNT_ID>`).
 
-### Step 4: File tree fences {time=2m}
+### File tree fences {time=2m}
 
 Show project structure with a `tree` fence. Use `+` / `~` / `-` state prefixes and `# text` annotations.
 
@@ -142,7 +142,7 @@ my-cap-project/
 
 The copy button returns the **plain ASCII** source.
 
-### Step 5: Walkthrough — code + notes {time=2m}
+### Walkthrough — code + notes {time=2m}
 
 A `:::walkthrough` directive pairs a code fence with a numbered list. Each list item starts with `{N}` or `{N-M}` to reference line numbers. Clicking a note highlights the corresponding lines.
 
@@ -168,4 +168,4 @@ srv.on('READ', Books, async (req) => {
 
 Line references out of bounds (e.g. `{40}` in a 9-line fence) fail the build with a clear error.
 
-Now you know how to use all five code-block enhancements. Next, explore reader-personalized frontmatter variables in :tutorial[use-variables-in-tutorials], review overall tutorial structure in :tutorial[authoring-starter-template], or consult the [authoring documentation](https://github.com/sap-tutorials/tutorials-ims/blob/main/docs/authors/writing-tutorials.md).
+Now you know how to use all five code-block enhancements. Next, explore reader-personalized frontmatter variables in :tutorial[use-variables-in-tutorials], review overall tutorial structure in :tutorial[authoring-starter-template], or walk through creating a full tutorial in :tutorial[authoring-create-tutorial].

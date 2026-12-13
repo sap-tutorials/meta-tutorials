@@ -18,7 +18,7 @@ How should an SAP developer tutorial relate to SAP Help Portal documentation and
 multiple-choice
 
 ###Question
-Which two statements accurately describe the Single-Repo Authoring Model (`#1729`) in `sap-tutorials`?
+Which two statements accurately describe the Single-Repo Authoring Model in `sap-tutorials`?
 
 ###Match
 @stored-in-ims
@@ -33,7 +33,7 @@ Which two statements accurately describe the Single-Repo Authoring Model (`#1729
 single-choice
 
 ###Question
-According to the approved Tranche 1 and Tranche 2 SAP naming rules, which first-mention name is correct when referring to the Cloud Foundry runtime?
+According to the approved SAP product and service naming standards, which first-mention name is correct when referring to the Cloud Foundry runtime?
 
 ###Match
 @stored-in-ims

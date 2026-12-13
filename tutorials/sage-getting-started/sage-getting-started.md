@@ -10,23 +10,17 @@ tags:
   - tutorial>tutorial
   - technology-platform>sap-business-technology-platform
 time: 25
-syncGroups:
-  workflow:
-    label: "Repository Workflow"
-    values:
-      - "Single-Repo (2027 Standard)"
-      - "Legacy Dual-Repo (Unmigrated)"
 ---
 
 # Install and Set Up the SAGE Tutorial Authoring Extension
-<!-- description --> Download the SAGE VS Code extension from developers.sap.com, configure your Single-Repo or Dual-Repo authoring workspace, and explore the Front Matter Studio, Graphical Validation Rules Studio, and side-by-side Preview.
+<!-- description --> Download the SAGE VS Code extension from developers.sap.com, configure your authoring workspace, and explore the Front Matter Studio, Graphical Validation Rules Studio, and side-by-side Preview.
 
 ## You will learn
 - How to download and install the SAGE VS Code extension from `developers.sap.com/api-docs/sage/`
-- How to run the workspace setup wizard for **Single-Repo** (`sap-tutorials/<group>`) or **Legacy Dual-Repo** (`<group>-Contribution` + `<group>`) repositories
+- How to run the workspace setup wizard to clone your `sap-tutorials/<group>` repositories
 - How author-scoped actions in SAGE (`Tutorial.Author` scope), Personal Access Tokens on `developers.sap.com/me`, and the Admin-only `/admin-ui/` shell work together
 - How to use idle-debounced side-by-side **Preview**, real-time **Validation**, and the **SAP Fiori Horizon Front Matter Studio**
-- How SAGE hydrates and saves `@stored-in-ims` quiz answers with SAP HANA in Single-Repo authoring and publishes via Pull Request
+- How SAGE hydrates and saves `@stored-in-ims` quiz answers with SAP HANA and publishes via Pull Request
 
 ## Prerequisites
 - [Visual Studio Code](https://code.visualstudio.com/) (Stable Build for macOS, Windows, or Linux) is installed
@@ -63,25 +57,8 @@ syncGroups:
 > [!NOTE]
 > On corporate machines with automatic OneDrive sync on `Documents`, choosing a folder outside OneDrive (such as `C:\sap-tutorials` or `D:\projects`) keeps Git operations fast.
 
-3. **Select Repository Groups:** Choose your workflow tab below based on whether your topic repository has migrated to the Single-Repo workflow:
-
-[OPTION BEGIN [Single-Repo (2027 Standard)] sync=workflow]
-
-Migrated topic areas use a **single GitHub repository** (`sap-tutorials/<group>`) carrying `.github/workflows/tutorial-pr.yml` — there is no `-Contribution` companion repository:
-- Tutorial Markdown (`<slug>.md`), relative images, and `rules.vr` validation rules all live side-by-side under `tutorials/<slug>/`.
-- SAGE automatically detects single-repo workspaces whenever `.github/workflows/tutorial-pr.yml` is present (or no `-Contribution` folder exists).
-- Select the repository group(s) you contribute to and click :ui[Next]{type=button}.
-
-[OPTION END]
-
-[OPTION BEGIN [Legacy Dual-Repo (Unmigrated)] sync=workflow]
-
-Unmigrated product areas use a **pair of GitHub repositories** in the `sap-tutorials` organization:
-- A private QA repository (`<group>-Contribution`) where you author drafts, preview on `/tutorials-qa/`, and keep `rules.vr` validation rules.
-- A public Production repository (`<group>`) that serves published Markdown and images on `developers.sap.com`.
-- Select the repository group(s) you work with and click :ui[Next]{type=button}.
-
-[OPTION END]
+3. **Select Repository Groups:** Select the `sap-tutorials/<group>` repository group(s) you contribute to and click :ui[Next]{type=button}.
+   - Tutorial Markdown (`<slug>.md`), relative images, and `rules.vr` validation rules all live side-by-side under `tutorials/<slug>/` in a single repository carrying `.github/workflows/tutorial-pr.yml`.
 
 4. **Sign In to GitHub & SAP Developers Platform:**
    - Click :ui[Sign in to GitHub]{type=button} and authorize VS Code in your browser.
@@ -107,7 +84,7 @@ Unmigrated product areas use a **pair of GitHub repositories** in the `sap-tutor
 
 When you open any tutorial `.md` file, SAGE displays a **CodeLens action bar** at line 1:
 
-`Preview Tutorial | QA Preview | Validate | Validation Rules (rules.vr) | Record Step (Terminal & Code) | Promote to Prod | Admin Portal`
+`Preview Tutorial | QA Preview | Validate | Validation Rules (rules.vr) | Record Step (Terminal & Code) | Admin Portal`
 
 1. Click :ui[Preview Tutorial]{type=button} (or press :kbd[Mod+Shift+V]). The preview opens **side-by-side** next to your Markdown editor so both remain visible.
 
@@ -132,29 +109,15 @@ When you open any tutorial `.md` file, SAGE displays a **CodeLens action bar** a
 
 1. Click :ui[Validation Rules (rules.vr)]{type=button} in the CodeLens at line 1 of your tutorial to open the **Graphical `rules.vr` Studio**.
 
-2. Author single-choice quizzes, multiple-choice quizzes, AI-judged free-text questions (`###Grading: ai-judged`), `[CODECHECK_N]` code checks, `[ASSERT_N]` step assertions, or `[AUTOAUTHOR_ALL]`, then publish using your repository's workflow:
+2. Author single-choice quizzes, multiple-choice quizzes, AI-judged free-text questions (`###Grading: ai-judged`), `[CODECHECK_N]` code checks, `[ASSERT_N]` step assertions, or `[AUTOAUTHOR_ALL]`.
 
-[OPTION BEGIN [Single-Repo (2027 Standard)] sync=workflow]
-
-1. **Hydrate & Save Secret Answers via SAP HANA:**
-   - When you open Validation Rules Studio in a single-repo workspace, SAGE calls `hydrateRulesVr` (`AuthorSageService` / `AuthorService`) to load your live `[x]`, `###Match`, and `###ReferenceSolution` secrets from SAP HANA into the editor.
+3. **Hydrate & Save Secret Answers via SAP HANA:**
+   - When you open Validation Rules Studio, SAGE calls `hydrateRulesVr` (`AuthorSageService` / `AuthorService`) to load your live `[x]`, `###Match`, and `###ReferenceSolution` secrets from SAP HANA into the editor.
    - When you click :ui[Save rules.vr]{type=button}, SAGE calls `saveRulesVrAnswers` to store the secret answers in SAP HANA while writing `@stored-in-ims` placeholders to `tutorials/<slug>/rules.vr` on disk so answers stay hidden on public `main`. (If you edit `rules.vr` by hand on a PR branch, mark `[x]` or write cleartext `###Match` normally — `.github/workflows/tutorial-pr.yml` syncs secrets to HANA and rewrites them to `@stored-in-ims` automatically.)
 
-2. **Preview on QA & Publish via a Single Pull Request:**
+4. **Preview on QA & Publish via a Single Pull Request:**
    - Commit `tutorials/<slug>/<slug>.md`, referenced images, and `tutorials/<slug>/rules.vr` to a feature branch and open a Pull Request against `main`.
    - The `tutorial-pr.yml` workflow automatically builds your QA preview at `/tutorials-qa/<slug>` and posts the preview link on your PR.
-   - Once reviewed, click :ui[Squash and Merge]{type=button} on the Pull Request to publish `/tutorials/<slug>` directly to Production.
+   - Once reviewed, click :ui[Squash and Merge]{type=button} on the Pull Request to publish `/tutorials/<slug>` directly to Production (see :tutorial[authoring-publish-tutorial]).
 
-[OPTION END]
-
-[OPTION BEGIN [Legacy Dual-Repo (Unmigrated)] sync=workflow]
-
-1. Click :ui[Save rules.vr]{type=button} to save `rules.vr` inside your private `<group>-Contribution` repository.
-
-2. Right-click the tutorial in **My Tutorials** and select **Commit to QA** to push your changes to `<group>-Contribution` and verify the preview on `/tutorials-qa/<slug>`.
-
-3. Click :ui[Promote to Prod]{type=button} in the CodeLens at line 1 to run pre-flight checks, copy `<slug>.md` and referenced assets to the public `<group>` repository (while keeping `rules.vr` in `<group>-Contribution`), and open your Production pull request.
-
-[OPTION END]
-
-3. Next, explore AI authoring skills, live terminal recording, and visual studios in :tutorial[sage-agentic-authoring-and-studios], or add executable step assertions and `json-render` challenges in :tutorial[use-assertions-and-challenges].
+5. Next, explore AI authoring skills, live terminal recording, and visual studios in :tutorial[sage-agentic-authoring-and-studios], or add executable step assertions and `json-render` challenges in :tutorial[use-assertions-and-challenges].

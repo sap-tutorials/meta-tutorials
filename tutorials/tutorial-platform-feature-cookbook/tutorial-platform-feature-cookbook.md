@@ -11,8 +11,6 @@ author_profile: https://github.com/jung-thomas
 # Tutorial Platform Feature Cookbook
 <!-- description -->Eight platform authoring features at a glance, with live demos and copy-pasteable syntax that you can reuse in your own tutorials.
 
-> **A note on maintenance:** this tutorial is a living example of the platform's authoring syntax (building on :tutorial[authoring-starter-template]). If you spot drift between the syntax shown here and what's documented in [writing-tutorials.md](https://github.com/sap-tutorials/tutorials-ims/blob/main/docs/authors/writing-tutorials.md), treat the docs as the source of truth and open an issue.
-
 ## You will learn
 - How to use OS-conditional content blocks (with the global OS picker)
 - How to use generic option blocks (per-step tabs)
@@ -24,11 +22,14 @@ author_profile: https://github.com/jung-thomas
 - How the lightbox image viewer works
 
 ## Prerequisites
-- Familiarity with the [tutorial starter template](/tutorials/authoring-starter-template) and [writing-tutorials.md](https://github.com/sap-tutorials/tutorials-ims/blob/main/docs/authors/writing-tutorials.md)
+- Familiarity with :tutorial[authoring-starter-template] and :tutorial[authoring-create-tutorial]
 
 ---
 
 ### OS-conditional content {time=3m}
+
+> [!NOTE]
+> This tutorial is a living showcase of the platform's authoring syntax, building on :tutorial[authoring-starter-template] and :tutorial[authoring-create-tutorial].
 
 When a step's variants are about the operating system, the platform auto-detects this and wires every OS block on the page to a single global picker at the top of the tutorial. The reader picks their OS once, and that choice persists across tutorials.
 
@@ -46,7 +47,7 @@ Open PowerShell and run `cd $HOME\projects`.
 Open a terminal and run `cd ~/projects`.
 [OPTION END]
 
-The platform recognizes Windows, macOS / Mac OS / Mac / OS X / Darwin, Linux / Ubuntu / Debian / Fedora / Unix, and BAS / Business Application Studio / SAP BAS as OS labels. Combined labels like `Mac and Linux` or `Mac & Linux` match both. For the full taxonomy and override syntax, see [writing-tutorials.md](https://github.com/sap-tutorials/tutorials-ims/blob/main/docs/authors/writing-tutorials.md) §3.5.2.
+The platform recognizes Windows, macOS / Mac OS / Mac / OS X / Darwin, Linux / Ubuntu / Debian / Fedora / Unix, and BAS / Business Application Studio / SAP BAS as OS labels. Combined labels like `Mac and Linux` or `Mac & Linux` match both. For synced non-OS option groups across steps, see :tutorial[directive-synced-option-tabs].
 
 ### Generic option blocks {time=2m}
 
@@ -66,11 +67,11 @@ The block source looks identical to the OS form; the only difference is the labe
 ```
 [OPTION END]
 
-If you have a tab that's *named* like an OS but isn't actually OS-conditional (e.g. a "Linux" tab that's about a Linux container product, not the operating system), use the `osOverrides` frontmatter key documented in [writing-tutorials.md](https://github.com/sap-tutorials/tutorials-ims/blob/main/docs/authors/writing-tutorials.md) §3.5.2 to force a step's group back to per-step tabs.
+If you have a tab that's *named* like an OS but isn't actually OS-conditional (e.g. a "Linux" tab that's about a Linux container product, not the operating system), set the `osOverrides` frontmatter key keyed by the step's slugified heading (for example, `osOverrides: { "generic-option-blocks": "regular" }`) to force that step's group back to per-step tabs.
 
 ### Branched tutorials with [BRANCH_BEGIN ...] {time=4m}
 
-When a tutorial has a fork that the reader picks — HANA vs PostgreSQL, Java vs Node, on-prem vs cloud — use BRANCH markers to define alternative step-runs. Unlike OPTION blocks (which split a single step into per-tab variants), BRANCH blocks split a *run* of subsequent content into pickable paths. See the full syntax reference at <https://github.com/sap-tutorials/tutorials-ims/blob/main/docs/authors/branched-tutorials.md>.
+When a tutorial has a fork that the reader picks — HANA vs PostgreSQL, Java vs Node, on-prem vs cloud — use BRANCH markers to define alternative step-runs. Unlike OPTION blocks (which split a single step into per-tab variants), BRANCH blocks split a *run* of subsequent content into pickable paths.
 
 You'll deploy to either HANA Cloud or PostgreSQL. Pick the runtime your team uses.
 
@@ -178,4 +179,3 @@ When you embed an image in a tutorial — whether via standard `![alt text](imag
 Try it right on this page by clicking Figure 1 (`01-cookbook-os-picker.png`) up in Step 1! The lightbox opens with a deep-link URL you can share, plus zoom, pan, and gallery navigation whenever there are sibling images on the page. Pressing :kbd[Esc] closes it, and opening the deep-link URL reopens the lightbox on a fresh page load.
 
 For grouped galleries, before/after comparison sliders (`::compare`), and image hotspot callouts, see :tutorial[directive-rich-media]. For AI-powered grading and validation features across tutorials, continue with :tutorial[use-codecheck-to-ai-grade-reader-code] and :tutorial[use-validate-to-ai-grade-free-text-answers].
-<!-- ci: #1154 real single-tutorial slug-targeted test 2026-07-23T1157Z -->

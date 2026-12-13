@@ -21,8 +21,8 @@ author_profile: https://github.com/jung-thomas
 
 ## Prerequisites
 
-- A tutorial repository under `sap-tutorials` (in single-repo topics, `tutorials/<slug>/rules.vr` lives side-by-side with `<slug>.md`; unmigrated topics continue to use their `*-Contribution` sibling repository)
-- Familiarity with [validation rules (`rules.vr`)](/tutorials/authoring-validation-rules)
+- A tutorial repository under `sap-tutorials` with `tutorials/<slug>/rules.vr` alongside `<slug>.md`
+- Familiarity with :tutorial[authoring-validation-rules]
 - An admin who can flip `ChatSettings.codeCheckEnabled` if it's off
 
 ---
@@ -39,7 +39,7 @@ The feature is gated by `ChatSettings.codeCheckEnabled`. If your platform admin 
 
 ### The rules.vr block format {time=4m}
 
-In the single-repo workflow, `tutorials/<slug>/rules.vr` sits right next to `<slug>.md` in the public repository (legacy topics not yet migrated still fall back automatically to their companion `-Contribution` repository; see :tutorial[authoring-validation-rules]). Set `auto_validation: true` in `<slug>.md` frontmatter whenever `rules.vr` is present. The number after `CODECHECK_` matches the 1-based `###` step number it applies to. Here's the canonical shape on your pull-request branch:
+Your `tutorials/<slug>/rules.vr` file sits right next to `<slug>.md` in the repository (see :tutorial[authoring-validation-rules]). Set `auto_validation: true` in `<slug>.md` frontmatter whenever `rules.vr` is present. The number after `CODECHECK_` matches the 1-based `###` step number it applies to. Here's the canonical shape on your pull-request branch:
 
 ```text
 [CODECHECK_3]
@@ -132,4 +132,4 @@ Open a pull request with your `<slug>.md` and `rules.vr` changes to test the wid
 
 Code-check shines for short, convergent snippets or small configuration/model files — define an entity, write a function signature, finish a YAML or JSON config. For "explain in your own words" prompts where there's no canonical code answer, see :tutorial[use-validate-to-ai-grade-free-text-answers]. For build-time auto-generation of quiz questions, see :tutorial[use-autoauthor-to-generate-quiz-questions]. For executable CLI/HTTP/file step assertions (`[ASSERT_N]`) and interactive challenges, see :tutorial[use-assertions-and-challenges].
 
-For the admin-side toggle workflow and rate-limit operations, see the [Center Admin docs](https://github.com/sap-tutorials/tutorials-ims/blob/main/docs/authors/center-admin.md).
+For ongoing lifecycle monitoring and platform administration workflows, see :tutorial[authoring-lifecycle-and-feedback].

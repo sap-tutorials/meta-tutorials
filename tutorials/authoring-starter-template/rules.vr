@@ -22,7 +22,10 @@ Which two syntax patterns are valid ways to control step pacing and conditional 
 
 ###Match
 @stored-in-ims
-[ ] Appending `{time=5m}` or `{time=2m optional}` to an `
+[ ] Appending `{time=5m}` or `{time=2m optional}` to an H3 step heading (while keeping at least one step required)
+[ ] Placing a `skipIf` HTML comment block immediately below an H3 step heading
+[ ] Declaring `skipIf` as a top-level YAML frontmatter key
+[ ] Indenting numbered list item `2.` four spaces underneath `1.`
 [VALIDATE_3]
 
 [VALIDATE_5]
@@ -35,5 +38,7 @@ When authoring a brand-new tutorial with `auto_validation: true` on a Single-Rep
 ###Match
 @stored-in-ims
 [ ] Leave every checkbox unchecked (`[ ]`) and write `@stored-in-ims` manually before pushing your branch
-[ ] Mark the real correct option(s) with `[x]` (or write the cleartext `
+[ ] Mark the real correct option(s) with `[x]` (or write the cleartext answer under the `Match` section) on your PR branch so `tutorial-pr.yml` stages them to SAP HANA Cloud and rewrites them to `@stored-in-ims`
+[ ] Embed the quiz answers inside an HTML comment at the bottom of `<slug>.md`
+[ ] Push cleartext answers directly to `main` without a pull request
 [VALIDATE_5]

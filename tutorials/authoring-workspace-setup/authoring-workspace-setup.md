@@ -12,24 +12,18 @@ author_profile: https://github.com/jung-thomas
 requires:
   - authoring-big-picture
 placeholders: auto
-syncGroups:
-  workflow:
-    label: Repository Workflow
-    values:
-      - Single-Repo (2027 Standard)
-      - Legacy Dual-Repo (Unmigrated)
 testedWith:
   git: "2.47+"
   vscode: "1.96+"
 ---
 
 # Set Up Access, Git, and Your Tutorial Authoring Workspace
-<!-- description -->Register your GitHub account with sap-tutorials, request the Tutorials Author role on SAP Business Technology Platform, identify your repository's authoring workflow, and configure Git and Visual Studio Code.
+<!-- description -->Register your GitHub account with sap-tutorials, request the Tutorials Author role on SAP Business Technology Platform, explore the single-repo workspace layout, and configure Git and Visual Studio Code.
 
 ## You will learn
 - How to join the `sap-tutorials` GitHub organization via the SAP Open Source Portal
 - Which SAP Business Technology Platform role collection grants `/tutorials-qa/*` preview and SAGE authoring access (and how it differs from `Tutorials Admin`)
-- How to switch instructions between **Single-Repo (2027 Standard)** and **Legacy Dual-Repo (Unmigrated)** repositories
+- How a single-repo `sap-tutorials/<repo>` workspace organizes `tutorials/<slug>/`, pull-request automation, and AI authoring skills
 - How to configure Git, secure GitHub authentication, and a local workspace outside cloud-synced folders
 - Where the hosted SAGE VS Code extension (`developers.sap.com/api-docs/sage/`) and `.claude/skills/` fit into your workflow
 
@@ -75,35 +69,20 @@ While anyone can read published tutorials at `/tutorials/<slug>`, previewing pre
 > [!TROUBLESHOOT] Still receiving 403 Forbidden on `/tutorials-qa/` after signing back in?
 > Open an incognito/private window, sign in to `https://developers.sap.com` with the exact corporate identity to which **`Tutorials Author`** was assigned (not a separate personal Universal ID), and retry the `/tutorials-qa/<slug>` URL. If 403 persists, share your user ID in **Developer Tutorial Authors** on Microsoft Teams.
 
-### Identify your repository workflow {time=4m}
+### Explore the single-repo workspace layout {time=4m}
 
-Before cloning, check whether your target topic repository has already migrated to the **Single-Repo (2027 Standard)** workflow (`#1729`) or is still an unmigrated `-Contribution` pair.
+Every `sap-tutorials/<YOUR_TOPIC_REPO>` repository uses the **Single-Repo Authoring Workflow**, keeping your tutorial Markdown, image assets, quiz specifications, and CI workflows together in one public repository.
 
-:::figure[A migrated single-repo repository layout in sap-tutorials/meta-tutorials]{width=90% align=center}
+:::figure[Single-repo repository layout in sap-tutorials/meta-tutorials]{width=90% align=center}
 ![Single-repo layout showing .claude/skills, .github/workflows, tutorials, and AGENTS.md](02-single-repo-layout.png)
 :::
 
-Open `https://github.com/sap-tutorials/<YOUR_TOPIC_REPO>` in your browser and select the workflow tab below that matches what you see — your selection automatically syncs across the rest of this tutorial:
+Open `https://github.com/sap-tutorials/<YOUR_TOPIC_REPO>` in your browser and inspect its root structure:
 
-[OPTION BEGIN [Single-Repo (2027 Standard)] sync=workflow]
-
-Your repository contains `.github/workflows/tutorial-pr.yml`, `AGENTS.md`, and `.claude/skills/` at its root (and any older `<repo>-Contribution` repository is archived or absent):
-
-- **One repository for everything:** Author both `tutorials/<slug>/<slug>.md` and `tutorials/<slug>/rules.vr` directly on a feature branch in `sap-tutorials/<YOUR_TOPIC_REPO>`.
-- **Automatic QA preview:** Opening or updating a pull request builds `/tutorials-qa/<slug>` and stages any cleartext `rules.vr` answers to SAP HANA Cloud (`@stored-in-ims`).
-- **One-click production publish:** Squash-merging the approved PR into `main` publishes `/tutorials/<slug>`.
-
-[OPTION END]
-
-[OPTION BEGIN [Legacy Dual-Repo (Unmigrated)] sync=workflow]
-
-Your topic still has an active private `sap-tutorials/<YOUR_TOPIC_REPO>-Contribution` repository alongside the public `sap-tutorials/<YOUR_TOPIC_REPO>` repository:
-
-- **QA & quizzes in `-Contribution`:** Create a feature branch in `sap-tutorials/<YOUR_TOPIC_REPO>-Contribution` to edit `tutorials/<slug>/<slug>.md` and `tutorials/<slug>/rules.vr` and preview on `/tutorials-qa/<slug>`.
-- **Production promotion:** Once verified on QA, mirror `<slug>.md` (and images, never `rules.vr`) via a second pull request to the public `sap-tutorials/<YOUR_TOPIC_REPO>` repository.
-- Need your topic compacted to Single-Repo? Ask in **Developer Tutorial Authors** on Microsoft Teams.
-
-[OPTION END]
+- **One repository for everything (`tutorials/<slug>/`):** Author `tutorials/<slug>/<slug>.md`, co-located screenshots and SVG diagrams, and `tutorials/<slug>/rules.vr` directly on a feature branch in `sap-tutorials/<YOUR_TOPIC_REPO>`.
+- **Automatic QA preview & answer sync (`.github/workflows/tutorial-pr.yml`):** Opening or updating a pull request builds `/tutorials-qa/<slug>` and syncs or stages any cleartext `rules.vr` answers to SAP HANA Cloud before rewriting them to `@stored-in-ims` on your branch.
+- **One-click production publish (`Squash and merge`):** Squash-merging the approved pull request into `main` publishes `/tutorials/<slug>`.
+- **Built-in AI guardrails (`AGENTS.md` & `.claude/skills/`):** Pre-configured instructions and skills keep AI coding assistants aligned with `parser: v2` syntax and naming standards.
 
 ### Install Git, VS Code, and configure secure authentication {time=6m}
 
@@ -141,28 +120,12 @@ git version 2.47.1
    - **SSH — Ed25519 Key Protected by a Strong Passphrase:** If you prefer SSH, generate an Ed25519 key (`ssh-keygen -t ed25519 -C "<YOUR_EMAIL_ADDRESS>"`), **protect it with a strong non-empty passphrase**, add it to your OS `ssh-agent` (:icon[key]{label="SSH Key"}), and upload `id_ed25519.pub` under GitHub :menu[Settings > SSH and GPG keys]. Never create passphrase-less SSH private keys.
 4. Create a local projects folder **outside** OneDrive, iCloud Drive, or Dropbox-synced directories (cloud sync daemons lock `.git/index.lock` mid-operation and corrupt working trees), then clone your repository:
 
-[OPTION BEGIN [Single-Repo (2027 Standard)] sync=workflow]
-
 ```console
 $ mkdir -p ~/projects && cd ~/projects
 $ git clone https://github.com/sap-tutorials/<YOUR_TOPIC_REPO>.git
 $ cd <YOUR_TOPIC_REPO>
 $ code .
 ```
-
-[OPTION END]
-
-[OPTION BEGIN [Legacy Dual-Repo (Unmigrated)] sync=workflow]
-
-```console
-$ mkdir -p ~/projects && cd ~/projects
-$ git clone https://github.com/sap-tutorials/<YOUR_TOPIC_REPO>-Contribution.git
-$ git clone https://github.com/sap-tutorials/<YOUR_TOPIC_REPO>.git
-$ cd <YOUR_TOPIC_REPO>-Contribution
-$ code .
-```
-
-[OPTION END]
 
 5. Inside VS Code, press :kbd[Mod+Shift+P], type `Git: Fetch`, and press :kbd[Enter] to confirm your GitHub credentials work cleanly.
 
@@ -178,7 +141,7 @@ With Git, VS Code, and **`Tutorials Author`** ready, you can supercharge your au
 :::
 
 - **SAGE Portal (`https://developers.sap.com/api-docs/sage/`):** Distributes the official `.vsix` extension for VS Code, providing live Horizon v2 preview, `/build/tags` autocomplete, screenshot annotation studios, and owner-gated hydration of `@stored-in-ims` answers in `rules.vr`. Walk through installing and connecting SAGE next in :tutorial[sage-getting-started] and :tutorial[sage-agentic-authoring-and-studios].
-- **Built-in Agent Skills (`.claude/skills/` & `AGENTS.md`):** Every Single-Repo repository includes `sap-tutorial-author`, `sap-tutorial-branching`, `sap-tutorial-quiz-and-grading`, and `sap-tutorial-freshness-upgrade` so AI assistants automatically apply platform directives (`:ui`, `:menu`, `:kbd`) and Tranche 1 & 2 naming rules (:ask[How do SAGE and .claude/skills work together when authoring a tutorial?]).
+- **Built-in Agent Skills (`.claude/skills/` & `AGENTS.md`):** Every Single-Repo repository includes `sap-tutorial-author`, `sap-tutorial-branching`, `sap-tutorial-quiz-and-grading`, and `sap-tutorial-freshness-upgrade` so AI assistants automatically apply platform directives (`:ui`, `:menu`, `:kbd`) and approved SAP product and service naming standards (:ask[How do SAGE and .claude/skills work together when authoring a tutorial?]).
 
 Confirm your workspace setup before moving on:
 
