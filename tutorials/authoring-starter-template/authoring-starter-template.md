@@ -116,7 +116,7 @@ Enable debug output whenever you want to inspect generated queries during local 
 Click each numbered note in the interactive walkthrough below to highlight the corresponding lines of the frontmatter and introduction header:
 
 :::walkthrough
-````markdown
+```markdown
 ---
 parser: v2
 auto_validation: true
@@ -149,7 +149,7 @@ requires:
 - Completion of :tutorial[authoring-big-picture]
 
 ---
-````
+```
 1. {1-19} **YAML Frontmatter Block:** Delimited by `---` lines at the very top of `<slug>.md`; configures parsing, discovery tags, estimated time, attribution, and interactive features.
 2. {2-3} **Parser & Server Validation:** Always set `parser: v2`; set `auto_validation: true` whenever `rules.vr` is present alongside `<slug>.md`.
 3. {4-8} **Taxonomy Tags (`/build/tags`):** `primary_tag` defines the main topic, and `tags[0]` **must** be `tutorial>beginner`, `tutorial>intermediate`, or `tutorial>advanced`.
