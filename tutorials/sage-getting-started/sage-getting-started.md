@@ -34,7 +34,7 @@ time: 25
 1. Sign in to the [SAGE Tutorial Authoring Extension portal](https://developers.sap.com/api-docs/sage/) using an SAP account assigned the **Tutorials Author** (`Tutorial.Author` scope) role collection (see :tutorial[authoring-workspace-setup] if you still need author access), and download the latest `.vsix` package.
 
 :::figure[SAGE Tutorial Authoring Extension portal at developers.sap.com/api-docs/sage/]{width=90% align=center}
-![SAGE Tutorial Authoring Extension download portal](01-sage-download-portal.png)
+![SAGE Tutorial Authoring Extension download portal](01-sage-extension-portal.png)
 :::
 
 2. Open Visual Studio Code and open the Command Palette using :menu[View > Command Palette...] (or press :kbd[Mod+Shift+P]).

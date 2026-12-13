@@ -143,7 +143,7 @@ Outdated CLI flags and unverified framework versions are the top cause of learne
    - Upgrade plain bold UI instructions and raw shortcuts to `:ui[...]`, `:menu[...]`, `:kbd[Mod+...]`, and `:icon[...]` directives (see :tutorial[directive-ui-instructions] and :tutorial[directive-code-blocks]).
 
    :::figure[Rendered Horizon tutorial demonstrating CLI freshness badges and authoring review aids]{width=90% align=center}
-   ![Rendered Horizon tutorial demonstrating CLI freshness and review aids](01-authoring-aids-horizon.png)
+   ![Rendered Horizon tutorial demonstrating CLI freshness and review aids](01-cli-freshness-step.png)
    :::
 
 ### Apply approved SAP product and service naming standards {time=5m}

@@ -32,8 +32,8 @@ author_profile: https://github.com/jung-thomas
 On the [SAP Developer Center](https://developers.sap.com), tutorials are **hands-on, outcome-driven learning units** designed to take a developer **10 to 30 minutes** from clear prerequisites to a working, verifiable result. Great tutorials do not merely list clicks — they explain *why* each architectural or configuration choice matters alongside *how* to perform it.
 
 :::figure[The SAP Developer Center homepage and Tutorial Navigator at /tutorial-navigator/]{width=90% align=center}
-![SAP Developer Center Horizon homepage](01-developer-center-home.png)
-![Tutorial Navigator showing filters, search, and learning cards](02-tutorial-navigator.png)
+![SAP Developer Center Horizon homepage](01-sap-developer-center-home.png)
+![Tutorial Navigator showing filters, search, and learning cards](02-sap-tutorial-navigator.png)
 :::
 
 From the homepage, learners open :ui[Tutorial Navigator]{type=link} at `/tutorial-navigator/` or press :kbd[Mod+K] to search across topics, products, and skill levels. Tutorials sit alongside — rather than duplicate — SAP's other developer resources:
@@ -57,17 +57,17 @@ Individual tutorials are the building blocks of larger curated learning journeys
 - **Mission (`/tutorials/mission-<slug>`):** A complete learning path combining tutorials and groups toward a major developer outcome — such as :mission[tutorial-authoring]. Completing every required item in a group or mission automatically rolls up completion credit, awards digital badges, and powers live event scoreboards in **App Space** (`/app-space/`).
 
 :::figure[The Tutorial Authoring mission page at /tutorials/mission-tutorial-authoring]{width=88% align=center}
-![Tutorial Authoring Mission overview and curriculum track](04-mission-tutorial-authoring.png)
+![Tutorial Authoring Mission overview and curriculum track](04-tutorial-authoring-mission.png)
 :::
 
 Every rendered tutorial uses the SAP Horizon theme with automatic glossary tooltips, step pacing, and built-in AI assistance. Explore the five core regions of a live tutorial page below:
 
-![Horizon tutorial page anatomy](03-tutorial-page-horizon.png){hotspots="1:27%,8% 2:15%,52% 3:76%,36% 4:74%,86% 5:92%,89%"}
+![Horizon tutorial page anatomy](03-horizon-tutorial-anatomy.png){hotspots="1:58%,9% 2:45%,26% 3:85%,23% 4:78%,88% 5:96%,85%"}
 1. **Section Navigation Bar:** Jump directly between :ui[Overview]{type=tab}, :ui[Prerequisites]{type=tab}, :ui[Steps]{type=tab}, :ui[Resources]{type=tab}, and :ui[Feedback, Issues & Q&A]{type=tab}, or click :ui[Print]{type=button}.
 2. **Outcome & Metadata Header:** Displays level, total time, taxonomy tags, `testedWith` version badges, and the bulleted **You will learn** outcomes.
 3. **Interactive Steps Sidebar:** Tracks step-by-step completion, validation status, and Picture-in-Picture pop-out mode so learners can keep steps docked beside their IDE.
 4. **Knowledge-Graph Related Learning:** Automatically surfaces conceptual peer tutorials and recommended prerequisites based on shared SAP concepts.
-5. **Joule Step Assistant (:icon[ai]{label="AI Assistant"}):** Opens contextual help scoped to the active step or pre-filled from inline `:ask[...]` prompts.
+5. **Joule Step Assistant (:icon[da]{label="AI Assistant"}):** Opens contextual help scoped to the active step or pre-filled from inline `:ask[...]` prompts.
 
 When you are ready to assemble multiple tutorials into a curated track, see :tutorial[authoring-groups-and-missions].
 

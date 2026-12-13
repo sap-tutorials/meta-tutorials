@@ -74,7 +74,7 @@ While anyone can read published tutorials at `/tutorials/<slug>`, previewing pre
 Every `sap-tutorials/<YOUR_TOPIC_REPO>` repository uses the **Single-Repo Authoring Workflow**, keeping your tutorial Markdown, image assets, quiz specifications, and CI workflows together in one public repository.
 
 :::figure[Single-repo repository layout in sap-tutorials/meta-tutorials]{width=90% align=center}
-![Single-repo layout showing .claude/skills, .github/workflows, tutorials, and AGENTS.md](02-single-repo-layout.png)
+![Single-repo layout showing .claude/skills, .github/workflows, tutorials, and AGENTS.md](02-meta-tutorials-repo-root.png)
 :::
 
 Open `https://github.com/sap-tutorials/<YOUR_TOPIC_REPO>` in your browser and inspect its root structure:

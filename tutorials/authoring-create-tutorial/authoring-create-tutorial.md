@@ -63,7 +63,7 @@ Every tutorial on `developers.sap.com` is addressed by a canonical **slug** that
    ```
 
    :::figure[Single-repo tutorial folder layout on GitHub showing the Markdown source and rules.vr side by side]{width=85% align=center}
-   ![GitHub folder view of tutorials/<slug>/ containing <slug>.md and rules.vr](01-tutorial-slug-folder.png)
+   ![GitHub folder view of tutorials/<slug>/ containing <slug>.md and rules.vr](01-co-located-slug-folder.png)
    :::
 
 > [!TIP]
@@ -160,7 +160,7 @@ Immediately below the closing `---` of your frontmatter, add the tutorial introd
    - **Use interactive variables and checklists:** Standard `- [ ]` task items persist learner progress across reloads, and `placeholders: auto` turns `<YOUR_SUBACCOUNT>` tokens into an interactive **Your values** bar at the top of the page.
 
    :::figure[Rendered Horizon tutorial showing the introduction, interactive variables bar, and navigable steps]{width=90% align=center}
-   ![Rendered Horizon tutorial page with variables bar and step navigation](02-tutorial-variables-and-steps.png)
+   ![Rendered Horizon tutorial page with variables bar and step navigation](02-live-variables-and-steps.png)
    :::
 
 ### Add a starter quiz in rules.vr {time=4m}

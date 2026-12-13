@@ -43,7 +43,7 @@ Choose callouts **by intent, not loudness**. Escalating routine context to `[!WA
 {.sortable .filterable}
 
 :::figure[Standard Horizon alert callouts with icons and semantic colors]{width=90% align=center}
-![Standard Horizon alert callouts rendered in a tutorial step](01-horizon-callouts.png)
+![Standard Horizon alert callouts rendered in a tutorial step](01-rendered-horizon-callouts.png)
 :::
 
 A plain blockquote (`>`) adds quiet visual separation with no icon, while the five standard Horizon alerts (`NOTE`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`) are non-collapsible and pair semantic color with an icon:

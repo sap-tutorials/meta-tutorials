@@ -182,7 +182,7 @@ Use the filterable reference table below whenever you need to check an optional 
 {.sortable .filterable}
 
 :::figure[Rendered Horizon header showing the collapsible Tested with badge and Prerequisites section]{width=88% align=center}
-![Horizon tutorial header with Tested with panel and Prerequisites list](01-tested-with-and-requires.png)
+![Horizon tutorial header with Tested with panel and Prerequisites list](01-tested-with-and-prereqs.png)
 :::
 
 > [!IMPORTANT]
