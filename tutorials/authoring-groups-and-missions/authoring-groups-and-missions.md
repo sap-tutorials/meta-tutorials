@@ -35,8 +35,8 @@ A single tutorial should take 10–30 minutes and teach one coherent task. When 
    - **Missions (`/tutorials/mission-<slug>`):** Structured, end-to-end learning paths composed of one or more **Completion Paths** (such as :mission[tutorial-authoring]). Missions can award digital badges/accomplishments upon completion and power **App Space** live conference experiences (`horizon`, `joule`, and `sapphire` themes with QR-code registration and real-time `/display-app/` leaderboards).
 
 :::figure[A Mission curriculum track at `/tutorials/mission-tutorial-authoring` and a standalone Group landing page at `/tutorials/group-tutorial-authoring-write-update`]{width=95% align=center columns=2}
-![Mission curriculum showing ordered Groups and member tutorials](01-missions-catalog.png)
-![Group landing page showing ordered tutorials, time estimates, and Start Tutorial actions](02-groups-navigator.png)
+![Mission curriculum showing ordered Groups and member tutorials](01-mission-curriculum-track.png)
+![Group landing page showing ordered tutorials, time estimates, and Start Tutorial actions](02-group-landing-page.png)
 :::
 
 2. Understand **automatic rollup completions**:

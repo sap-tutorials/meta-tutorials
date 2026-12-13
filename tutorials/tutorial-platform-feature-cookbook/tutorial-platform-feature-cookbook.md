@@ -34,7 +34,7 @@ author_profile: https://github.com/jung-thomas
 When a step's variants are about the operating system, the platform auto-detects this and wires every OS block on the page to a single global picker at the top of the tutorial. The reader picks their OS once, and that choice persists across tutorials.
 
 :::figure[Global OS picker bar wired automatically from OS-labeled OPTION blocks]{width=90% align=center}
-![Global OS picker bar at the top of the tutorial](01-cookbook-os-picker.png)
+![Global OS picker bar at the top of the tutorial](01-global-os-picker.png)
 :::
 
 The body of *this* step uses the syntax — change the OS picker at the top of the tutorial and the visible block below changes too:
@@ -176,6 +176,6 @@ The auto-decoration is keyed on the *first* occurrence per page. Subsequent ment
 
 When you embed an image in a tutorial — whether via standard `![alt text](image.png)` or inside a `:::figure[...]` block — the platform automatically wraps it so a click opens it in a full-size lightbox dialog with zoom and pan controls.
 
-Try it right on this page by clicking Figure 1 (`01-cookbook-os-picker.png`) up in Step 1! The lightbox opens with a deep-link URL you can share, plus zoom, pan, and gallery navigation whenever there are sibling images on the page. Pressing :kbd[Esc] closes it, and opening the deep-link URL reopens the lightbox on a fresh page load.
+Try it right on this page by clicking Figure 1 (`01-global-os-picker.png`) up in Step 1! The lightbox opens with a deep-link URL you can share, plus zoom, pan, and gallery navigation whenever there are sibling images on the page. Pressing :kbd[Esc] closes it, and opening the deep-link URL reopens the lightbox on a fresh page load.
 
 For grouped galleries, before/after comparison sliders (`::compare`), and image hotspot callouts, see :tutorial[directive-rich-media]. For AI-powered grading and validation features across tutorials, continue with :tutorial[use-codecheck-to-ai-grade-reader-code] and :tutorial[use-validate-to-ai-grade-free-text-answers].

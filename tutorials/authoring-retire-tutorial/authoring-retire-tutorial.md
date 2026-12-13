@@ -78,7 +78,7 @@ tutorials/
 ```
 
 :::figure[Pull Request cleanly removing an obsolete tutorial directory (`<slug>.md`, `rules.vr`, and screenshots) in one atomic change]{width=95% align=center}
-![GitHub Pull Request Files Changed view showing deleted tutorial markdown, rules.vr, and image files](01-pr-retire-files.png)
+![GitHub Pull Request Files Changed view showing deleted tutorial markdown, rules.vr, and image files](01-pr-deleted-tutorial-files.png)
 :::
 
 3. **Coordinate the `301` redirect before or immediately upon merge:**

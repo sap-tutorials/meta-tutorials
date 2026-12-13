@@ -76,13 +76,13 @@ SAP's OSPO ruleset (**Protect default branch (org-wide)**) blocks direct pushes 
 Roughly **90 seconds** after your pull request opens (or updates), `github-actions` posts or refreshes a single sticky comment on the PR with direct `/tutorials-qa/<slug>` links for every changed tutorial.
 
 :::figure[Sticky pull request comment posted by github-actions with direct /tutorials-qa/<slug> preview links]{width=90% align=center}
-![GitHub PR comment from github-actions bot linking to /tutorials-qa/<slug>](01-pr-qa-preview-comment.png)
+![GitHub PR comment from github-actions bot linking to /tutorials-qa/<slug>](01-pr-preview-bot-comment.png)
 :::
 
 1. Click the `/tutorials-qa/<slug>` link in the PR comment (sign in with an account holding `Tutorial.Author`). Confirm the yellow **QA Preview** banner appears at the top of the rendered Horizon page:
 
    :::figure[Rendered QA preview page displaying the yellow QA preview banner]{width=90% align=center}
-   ![Rendered /tutorials-qa/ page with yellow QA preview banner](02-qa-preview-page.png)
+   ![Rendered /tutorials-qa/ page with yellow QA preview banner](02-qa-preview-banner-page.png)
    :::
 
 2. Verify your page from top to bottom using this pre-merge quality checklist (if you used QA-only reviewer notes such as `%% @reviewer: ... %%` or `:::qa-only[Reason]` from :tutorial[directive-authoring-aids], confirm reviewer questions are resolved and remove temporary notes before merging):

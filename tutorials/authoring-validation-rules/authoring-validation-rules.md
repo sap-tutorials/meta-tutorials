@@ -37,8 +37,8 @@ tutorials/
   authoring-validation-rules/
     ~ authoring-validation-rules.md  # sets auto_validation: true
     + rules.vr                       # co-located validation rules
-    01-stored-in-ims-github.png
-    02-quiz-widget-horizon.png
+    01-stored-in-ims-on-main.png
+    02-interactive-quiz-card.png
 ```
 
 2. Review how reference answers stay completely hidden in production:
@@ -47,8 +47,8 @@ tutorials/
    - On PR push, `.github/workflows/tutorial-pr.yml` syncs those secrets to SAP HANA (`TutorialValidationRules`, staging them automatically for brand-new slugs until first publish) and commits a `sap-tutorials-bot` update replacing `[x]` with `[ ]` and reference answers with `@stored-in-ims`.
 
 :::figure[Sanitized `@stored-in-ims` sentinel on GitHub `main` and the rendered Horizon quiz widget]{width=95% align=center columns=2}
-![GitHub view of rules.vr showing unchecked options and the @stored-in-ims sentinel](01-stored-in-ims-github.png)
-![Published Horizon tutorial step displaying an interactive server-validated quiz card](02-quiz-widget-horizon.png)
+![GitHub view of rules.vr showing unchecked options and the @stored-in-ims sentinel](01-stored-in-ims-on-main.png)
+![Published Horizon tutorial step displaying an interactive server-validated quiz card](02-interactive-quiz-card.png)
 :::
 
 > [!IMPORTANT]
