@@ -2,7 +2,7 @@
 
 # SAP Developers — Tutorial Authoring Tutorials (`meta-tutorials`)
 
-This repository contains the official "how to author tutorials" source Markdown and validation files (`rules.vr`) published to [developers.sap.com](https://developers.sap.com) as part of the [Tutorial Authoring Mission](https://developers.sap.com/missions/tutorial-authoring).
+This repository contains the official "how to author tutorials" source Markdown and validation files (`rules.vr`) published to [developers.sap.com](https://developers.sap.com) as part of the [Tutorial Authoring Mission](https://developers.sap.com/tutorials/mission-tutorial-authoring).
 
 ## Authoring Workflow (Single-Repo)
 
@@ -19,7 +19,7 @@ This repository uses the **Single-Repo Authoring Workflow**:
 
 - **Author & Operator Guides:** [`sap-tutorials/tutorials-ims/docs/authors`](https://github.com/sap-tutorials/tutorials-ims/tree/main/docs/authors)
 - **Single-Repo Workflow Guide:** [`single-repo-workflow.md`](https://github.com/sap-tutorials/tutorials-ims/blob/main/docs/authors/single-repo-workflow.md)
-- **Product & Service Naming (Tranches 1 & 2):** [`product-and-service-name-changes.md`](https://github.com/sap-tutorials/tutorials-ims/blob/main/docs/authors/product-and-service-name-changes.md)
+- **Approved SAP Product & Service Naming:** [`product-and-service-name-changes.md`](https://github.com/sap-tutorials/tutorials-ims/blob/main/docs/authors/product-and-service-name-changes.md)
 - **SAGE VS Code Extension:** `https://developers.sap.com/api-docs/sage/`
 - **Owner & Support:** Post in the **Developer Tutorial Authors** channel in Microsoft Teams, open an [issue in this repository](https://github.com/sap-tutorials/meta-tutorials/issues/new), or contact [Thomas Jung](mailto:thomas.jung@sap.com) (`@jung-thomas`).
 

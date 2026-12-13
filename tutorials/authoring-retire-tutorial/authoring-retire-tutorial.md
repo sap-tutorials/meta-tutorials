@@ -9,12 +9,6 @@ tags:
 time: 10
 author_name: Thomas Jung
 author_profile: https://github.com/jung-thomas
-syncGroups:
-  workflow:
-    label: Authoring Workflow
-    values:
-      - Single-Repo
-      - Legacy Dual-Repo
 ---
 
 # Abandon a Draft, Move, or Retire a Tutorial Safely
@@ -22,7 +16,7 @@ syncGroups:
 
 ## You will learn
 - Why **updating in place** (:tutorial[authoring-update-tutorial]) beats deleting whenever the underlying SAP capability still exists
-- How to abandon an unpublished QA draft in **Single-Repo** (`#1729`) vs. unmigrated **Legacy Dual-Repo** repositories
+- How to abandon an unpublished QA draft cleanly by closing its pull request and deleting the branch
 - When to post a soft-deprecation notice vs. executing a full hard retirement with a `301` redirect (`LegacyRedirects` or `Tutorials` redirect target)
 - How to move a tutorial to another `sap-tutorials` repository without changing its `slug` or causing a `404` outage window
 
@@ -54,39 +48,26 @@ Published tutorial URLs (`/tutorials/<slug>`) are durable public contracts linke
 
 ### Abandon an unpublished QA draft {time=2m}
 
-If a tutorial has **never been merged to `main`** in the public repository, it has no production URL, no learner completions, and no catalog dependencies. How you discard the draft depends on your repository's authoring workflow:
-
-[OPTION BEGIN [Single-Repo] sync=workflow]
-In migrated Single-Repo repositories (`#1729`), QA previews (`/tutorials-qa/<slug>`) are built directly from your open Pull Request branch — `main` was never modified:
+If a tutorial has **never been merged to `main`**, it has no production URL, no learner completions, and no catalog dependencies. Because QA previews (`/tutorials-qa/<slug>`) are built directly from your open Pull Request branch, `main` was never modified:
 
 1. Open your Pull Request on `https://github.com/sap-tutorials/<repo>/pulls`.
 2. Add a brief comment explaining why the draft is being closed (for example, *"Superseded by `authoring-validation-rules`"*).
 3. Click :ui[Close pull request]{type=button}, then click :icon[delete]{label="Delete branch"} :ui[Delete branch]{type=button}.
 
 > [!RESULT]
-> Production (`main`) remains completely untouched, and any pre-publish quiz answers staged for the draft slug (`#3420`) remain inert without ever entering the live catalog.
-[OPTION END]
-[OPTION BEGIN [Legacy Dual-Repo] sync=workflow]
-In repositories not yet migrated to Single-Repo, your unpublished QA draft was merged into the private `sap-tutorials/<repo>-Contribution` repository while the public `sap-tutorials/<repo>` repository never received it:
-
-1. Create a cleanup branch in `sap-tutorials/<repo>-Contribution` and remove `tutorials/<slug>/` (`<slug>.md`, images, and `rules.vr`).
-2. Open and merge that cleanup Pull Request into `<repo>-Contribution` so the QA preview channel no longer builds the abandoned draft.
-[OPTION END]
+> Production (`main`) remains completely untouched, and any pre-publish quiz answers staged for the draft slug remain inert without ever entering the live catalog.
 
 ### Soft-retire or hard-retire a published tutorial with a 301 redirect {time=4m}
 
 When a published tutorial genuinely reaches end-of-life, choose between a temporary **soft-deprecation notice** or a **hard retirement** paired with a `301` redirect.
 
 1. **Option A — Soft-deprecation notice (grace-period sunset):**
-   - If you need a short transition window while external teams update links, edit `tutorials/<slug>/<slug>.md` to remove the bullet items under `## You will learn` and `## Prerequisites` and remove all `###` steps, leaving a clear `> [!WARNING]` notice in the introduction pointing to `` `:tutorial[<successor-slug>]` ``.
+   - If you need a short transition window while external teams update links, edit `tutorials/<slug>/<slug>.md` to remove the bullet items under `## You will learn` and `## Prerequisites` and remove all `###` steps, leaving a clear `> [!WARNING]` notice in the introduction pointing to `:tutorial[<successor-slug>]`.
    - Because empty `## You will learn`, `## Prerequisites`, and step-navigation chrome automatically hide in `parser: v2`, learners see a clean, focused redirect callout.
 
 2. **Option B — Hard retirement (permanent removal + `301` redirect):**
    - **Check parent Groups, Missions, and traffic first:** In [SAGE](https://developers.sap.com/api-docs/sage/) (`AuthorTutorialParents`) or with your Repo Group Owner / Center Admin, confirm the tutorial is removed from every active **Group** and **Mission** (:tutorial[authoring-groups-and-missions]) and check whether the slug has active learner traffic.
-   - **Delete the entire tutorial directory in Git:**
-
-[OPTION BEGIN [Single-Repo] sync=workflow]
-Open a single Pull Request on `sap-tutorials/<repo>` deleting the entire `tutorials/<slug>/` directory — `<slug>.md`, every image asset, and `rules.vr` together:
+   - **Delete the entire tutorial directory in Git:** Open a single Pull Request on `sap-tutorials/<repo>` deleting the entire `tutorials/<slug>/` directory — `<slug>.md`, every image asset, and `rules.vr` together:
 
 ```tree
 tutorials/
@@ -95,10 +76,6 @@ tutorials/
     - rules.vr                       # deleted in the same PR
     - 01-screen.png                  # deleted
 ```
-[OPTION END]
-[OPTION BEGIN [Legacy Dual-Repo] sync=workflow]
-Open two Pull Requests: one on `sap-tutorials/<repo>` deleting `tutorials/<slug>/` (`<slug>.md` and images), and a companion PR on `sap-tutorials/<repo>-Contribution` deleting `tutorials/<slug>/` including `rules.vr`.
-[OPTION END]
 
 :::figure[Pull Request cleanly removing an obsolete tutorial directory (`<slug>.md`, `rules.vr`, and screenshots) in one atomic change]{width=95% align=center}
 ![GitHub Pull Request Files Changed view showing deleted tutorial markdown, rules.vr, and image files](01-pr-retire-files.png)
@@ -107,7 +84,7 @@ Open two Pull Requests: one on `sap-tutorials/<repo>` deleting `tutorials/<slug>
 3. **Coordinate the `301` redirect before or immediately upon merge:**
    - Write `retires <slug>` in your PR description and name the successor tutorial (or SAP Help Portal / SAP Community destination).
    - Post the PR link and target URL in the **Developer Tutorial Authors** Microsoft Teams channel (or notify your Repo Group Owner / `thomas.jung@sap.com`).
-   - Once the PR squash-merges and `rebuild-content.yml` completes, the publish pipeline marks the slug `RETIRED` (`INACTIVE`). A Center Admin configures a permanent `301` redirect either on the `INACTIVE` tutorial record in :menu[Admin UI > Tutorials] (`redirectTo` pointing to an `ACTIVE` tutorial, or `redirectUrl` pointing to an allowlisted `https://` SAP documentation host, `#2690`) or via `LegacyRedirects` under :menu[Admin UI > Operations] — ensuring learners and search engines never hit a dead `404`!
+   - Once the PR squash-merges and `rebuild-content.yml` completes, the publish pipeline marks the slug `RETIRED` (`INACTIVE`). A Center Admin configures a permanent `301` redirect either on the `INACTIVE` tutorial record in :menu[Admin UI > Tutorials] (`redirectTo` pointing to an `ACTIVE` tutorial, or `redirectUrl` pointing to an allowlisted `https://` SAP documentation host) or via `LegacyRedirects` under :menu[Admin UI > Operations] — ensuring learners and search engines never hit a dead `404`!
 
 > [!WARNING]
 > Deleting `tutorials/<slug>/` without removing the tutorial from parent Groups/Missions or setting up a `301` redirect for high-traffic URLs leaves learners facing a `404 Not Found` page. Always coordinate with a Center Admin when retiring a popular tutorial.

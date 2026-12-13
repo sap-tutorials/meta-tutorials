@@ -233,7 +233,7 @@ Replace brittle bold text, raw HTML, and manual OS parentheticals with semantic 
 
 Whenever your tutorial sets `auto_validation: true`, create `tutorials/<your-tutorial-slug>/rules.vr` alongside `<your-tutorial-slug>.md`. In `[VALIDATE_N]` and `[CODECHECK_N]`, **`N` is the exact 1-based `###` step number** in your Markdown file.
 
-On a brand-new or updated PR branch, write **real cleartext answers** (`[x]` on correct choices and cleartext `###Match` text). When you push your pull request, `.github/workflows/tutorial-pr.yml` stages the secret answers to SAP HANA Cloud (`#3420`) and automatically rewrites them to `@stored-in-ims` on the branch (`#3421`).
+On a brand-new or updated PR branch, write **real cleartext answers** (`[x]` on correct choices and cleartext `###Match` text). When you push your pull request, `.github/workflows/tutorial-pr.yml` stages the secret answers to SAP HANA Cloud and automatically rewrites them to `@stored-in-ims` on the branch.
 
 ```text
 [VALIDATE_1]
@@ -275,7 +275,7 @@ ai-judged
 In your own words, why should tutorial screenshots use relative filenames instead of raw GitHub URLs?
 
 ###Match
-Relative paths resolve automatically for both PR preview branches on /tutorials-qa/ and main on /tutorials/, and route through the platform image proxy.
+Relative paths resolve automatically for both PR preview branches on `/tutorials-qa/<slug>` and `main` on `/tutorials/<slug>`, and route through the platform image proxy.
 [VALIDATE_3]
 ```
 

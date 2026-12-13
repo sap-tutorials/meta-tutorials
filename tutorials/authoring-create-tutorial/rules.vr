@@ -34,5 +34,7 @@ Which two statements are true when adding a starter `rules.vr` quiz to a brand-n
 ###Match
 @stored-in-ims
 [ ] Set `auto_validation: true` in `<slug>.md` frontmatter and place `rules.vr` in `tutorials/<slug>/` alongside `<slug>.md`
-[ ] Mark the correct option with `[x]` (or write cleartext `
+[ ] Mark the correct option with `[x]` (or write the cleartext answer under the `Match` section) on your PR branch so `tutorial-pr.yml` stages it to HANA and rewrites it to `@stored-in-ims`
+[ ] Manually type `@stored-in-ims` with all `[ ]` options unchecked when creating a brand-new quiz question
+[ ] Commit `rules.vr` directly to `main` without opening a pull request
 [VALIDATE_4]

@@ -23,7 +23,7 @@ author_profile: https://github.com/jung-thomas
 
 ---
 
-### Step 1: Understand the BTP Cockpit Layout {time=6m}
+### Understand the BTP Cockpit Layout {time=6m}
 
 > [!NOTE]
 > These steps demonstrate rich-media syntax using a CAP deployment scenario. An SAP BTP account, the Cloud Foundry CLI (`cf`), and `@sap/cds-dk` are needed only if you choose to execute that scenario. The image, diagram, and cast files referenced below are illustrative placeholders — supply your own assets when adapting these directives in a real tutorial.
@@ -39,7 +39,7 @@ In the global account view you manage entitlements across all subaccounts. Drill
 
 To reach the subaccount overview, click :image[Go to subaccount button]{src=icon-goto-subaccount.png width=18} next to the subaccount name, or click the name itself.
 
-### Step 2: Log In and Select a Target Space {time=6m}
+### Log In and Select a Target Space {time=6m}
 
 Run the following commands to log in to the **Cloud Foundry runtime on SAP platform** and point the CLI at the space where you will deploy.
 
@@ -52,7 +52,7 @@ After login, the terminal confirms the API endpoint, organisation, and space. Th
 
 ::compare{before=cf-login-first-time.png after=cf-login-cached-token.png labels="First-time login (SSO prompt)|Re-authentication (cached token)"}
 
-### Step 3: Understand the Deployment Architecture {time=8m}
+### Understand the Deployment Architecture {time=8m}
 
 The diagram below shows how the three tiers of a standard CAP application map to components in the **Cloud Foundry runtime on SAP platform** after deployment.
 
@@ -72,7 +72,7 @@ Now annotate this on a real screenshot to see exactly where each component appea
 2. The **CAP service** (`tutorials-srv`) — the backend API. It should also show **1/1** running instances.
 3. The **HANA Cloud service instance** (`tutorials-hana`) in the service instances list — bound to both apps.
 
-### Step 4: Build and Deploy {time=5m}
+### Build and Deploy {time=5m}
 
 Run the Multi-Target Application (MTA) build and deploy commands. The recording below shows a complete `mbt build` + `cf deploy` sequence on a minimal CAP project.
 
@@ -85,7 +85,7 @@ cf bind-service tutorials-srv tutorials-hana
 cf restart tutorials-srv
 ```
 
-### Step 5: Verify the Deployment {time=5m}
+### Verify the Deployment {time=5m}
 
 After deploy completes, open the AppRouter URL and confirm that each surface is reachable. Adding `{.sortable .filterable .sticky}` immediately below a Markdown table enables column sorting, live row filtering, and a sticky header row for tall tables.
 

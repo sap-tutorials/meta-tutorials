@@ -18,7 +18,7 @@ Your tutorial's screenshots and CLI flags are outdated after a new CAP release, 
 single-choice
 
 ###Question
-In a Single-Repo (`#1729`) tutorial repository, how do you abandon an unpublished draft that exists only on an open Pull Request?
+In a Single-Repo tutorial repository, how do you abandon an unpublished draft that exists only on an open Pull Request?
 
 ###Match
 @stored-in-ims
@@ -54,6 +54,6 @@ When migrating an active tutorial from one `sap-tutorials` repository to another
 @stored-in-ims
 [ ] Merge the source-repo deletion PR first, wait 24 hours, and then open the destination-repo PR under a new slug
 [ ] Keep the exact same lowercase `slug`, merge the **destination** repository addition PR **first**, and then merge the **source** repository deletion PR
-[ ] Merge both PRs into `-Contribution` only and leave `main` unchanged
+[ ] Close both PRs without merging so `main` stays unchanged
 [ ] Rename the slug prefix first before copying the files
 [VALIDATE_4]

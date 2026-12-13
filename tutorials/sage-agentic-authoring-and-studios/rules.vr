@@ -1,19 +1,5 @@
 [AUTOAUTHOR_ALL]
 
-[VALIDATE_1]
-###Rule
-single-choice
-
-###Question
-Which keyboard shortcut pastes a screenshot directly from your clipboard into the current tutorial step and saves the PNG in the tutorial folder?
-
-###Match
-@stored-in-ims
-[ ] Ctrl+Alt+V (Cmd+Alt+V on macOS)
-[ ] Ctrl+Shift+N
-[ ] Alt+F4
-[VALIDATE_1]
-
 [VALIDATE_5]
 ###Rule
 multiple-choice
@@ -28,3 +14,17 @@ What artifacts can the Sage Live Step Recorder (`Record Step (Terminal & Code)`)
 [ ] ASCII ```tree blocks for created files and [!code ++] / [!code --] diffs for modified files
 [ ] Unencrypted database passwords in frontmatter
 [VALIDATE_5]
+
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+Which keyboard shortcut pastes a screenshot directly from your clipboard into the current tutorial step and saves the PNG in the tutorial folder?
+
+###Match
+@stored-in-ims
+[ ] Ctrl+Alt+V (Cmd+Alt+V on macOS)
+[ ] Ctrl+Shift+N
+[ ] Alt+F4
+[VALIDATE_6]

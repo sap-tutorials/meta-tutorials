@@ -31,12 +31,12 @@ author_profile: https://github.com/jung-thomas
 
 On the [SAP Developer Center](https://developers.sap.com), tutorials are **hands-on, outcome-driven learning units** designed to take a developer **10 to 30 minutes** from clear prerequisites to a working, verifiable result. Great tutorials do not merely list clicks — they explain *why* each architectural or configuration choice matters alongside *how* to perform it.
 
-:::figure[The SAP Developer Center homepage and Tutorial Navigator at /tutorials/]{width=90% align=center}
+:::figure[The SAP Developer Center homepage and Tutorial Navigator at /tutorial-navigator/]{width=90% align=center}
 ![SAP Developer Center Horizon homepage](01-developer-center-home.png)
 ![Tutorial Navigator showing filters, search, and learning cards](02-tutorial-navigator.png)
 :::
 
-From the homepage, learners open :ui[Tutorial Navigator]{type=link} at `/tutorials/` or press :kbd[Mod+K] to search across topics, products, and skill levels. Tutorials sit alongside — rather than duplicate — SAP's other developer resources:
+From the homepage, learners open :ui[Tutorial Navigator]{type=link} at `/tutorial-navigator/` or press :kbd[Mod+K] to search across topics, products, and skill levels. Tutorials sit alongside — rather than duplicate — SAP's other developer resources:
 
 | Content Type | Primary Home | Typical Shape | Reader Goal |
 |---|---|---|---|
@@ -53,16 +53,16 @@ From the homepage, learners open :ui[Tutorial Navigator]{type=link} at `/tutoria
 Individual tutorials are the building blocks of larger curated learning journeys. Understanding all three catalog levels helps you scope each tutorial cleanly instead of cramming a two-hour workshop into a single file:
 
 - **Tutorial (`/tutorials/<slug>`):** A single, self-contained 10–30 minute unit with its own prerequisites, `###` steps, and server-graded validation rules (`rules.vr`). Note that canonical URLs never end in file extensions.
-- **Group (`/groups/<slug>`):** An ordered cluster of 2–6 related tutorials representing one milestone or chapter inside a broader journey.
-- **Mission (`/missions/<slug>`):** A complete learning path combining tutorials and groups toward a major developer outcome — such as :mission[tutorial-authoring]. Completing every required item in a group or mission automatically rolls up completion credit, awards digital badges, and powers live event scoreboards in **App Space** (`/app-space/`).
+- **Group (`/tutorials/group-<slug>`):** An ordered cluster of 2–6 related tutorials representing one milestone or chapter inside a broader journey (referenced in Markdown via `:group[<slug>]`).
+- **Mission (`/tutorials/mission-<slug>`):** A complete learning path combining tutorials and groups toward a major developer outcome — such as :mission[tutorial-authoring]. Completing every required item in a group or mission automatically rolls up completion credit, awards digital badges, and powers live event scoreboards in **App Space** (`/app-space/`).
 
-:::figure[The Tutorial Authoring mission page at /missions/tutorial-authoring]{width=88% align=center}
+:::figure[The Tutorial Authoring mission page at /tutorials/mission-tutorial-authoring]{width=88% align=center}
 ![Tutorial Authoring Mission overview and curriculum track](04-mission-tutorial-authoring.png)
 :::
 
 Every rendered tutorial uses the SAP Horizon theme with automatic glossary tooltips, step pacing, and built-in AI assistance. Explore the five core regions of a live tutorial page below:
 
-![Horizon tutorial page anatomy](03-tutorial-page-horizon.png){hotspots="1:27%,19% 2:15%,47% 3:76%,37% 4:76%,73% 5:91%,95%"}
+![Horizon tutorial page anatomy](03-tutorial-page-horizon.png){hotspots="1:27%,8% 2:15%,52% 3:76%,36% 4:74%,86% 5:92%,89%"}
 1. **Section Navigation Bar:** Jump directly between :ui[Overview]{type=tab}, :ui[Prerequisites]{type=tab}, :ui[Steps]{type=tab}, :ui[Resources]{type=tab}, and :ui[Feedback, Issues & Q&A]{type=tab}, or click :ui[Print]{type=button}.
 2. **Outcome & Metadata Header:** Displays level, total time, taxonomy tags, `testedWith` version badges, and the bulleted **You will learn** outcomes.
 3. **Interactive Steps Sidebar:** Tracks step-by-step completion, validation status, and Picture-in-Picture pop-out mode so learners can keep steps docked beside their IDE.
@@ -77,7 +77,7 @@ Tutorial Markdown lives in topic repositories inside the [`sap-tutorials`](https
 
 ::diagram[00-platform-architecture.svg]{alt="Four-stage architecture diagram showing sap-tutorials GitHub single-repo pull requests flowing into tutorials-ims CI parsing and Hugo build, persisted as gzip HTML BLOBs and validation specs in SAP HANA Cloud and CAP, and served to both Horizon human readers and AI coding agents" caption="One Single-Repo pull request powers QA previews, production Horizon pages, and AI agent endpoints" src-dark="00-platform-architecture-dark.svg"}
 
-Under the **Single-Repo Authoring Model (`#1729`)**, everything for a tutorial lives side-by-side in one public repository:
+Under the **Single-Repo Authoring Model**, everything for a tutorial lives side-by-side in one public repository:
 
 ```tree
 sap-tutorials/<repo>/
@@ -86,7 +86,7 @@ sap-tutorials/<repo>/
   .github/
     workflows/
       tutorial-pr.yml            # Builds /tutorials-qa/<slug> + stages rules.vr secrets
-      tutorial-merge.yml         # Publishes /tutorials/<slug> on Squash & Merge
+      notify-tutorials-ims.yml   # Publishes /tutorials/<slug> on Squash & Merge
   AGENTS.md                      # Guardrails for AI coding agents
   tutorials/
     <slug>/
@@ -95,14 +95,14 @@ sap-tutorials/<repo>/
       + 01-screenshot.png        # Relative image assets
 ```
 
-How do you tell in **five seconds** whether a `sap-tutorials/<repo>` repository uses the Single-Repo workflow or is still an unmigrated legacy dual-repo pair?
+Every change flows through a single pull request against `main`:
 
-1. Look for `.github/workflows/tutorial-pr.yml` in `sap-tutorials/<repo>` (or check that any companion `<repo>-Contribution` repository is archived or absent).
-2. In a Single-Repo repository, opening a pull request automatically builds your QA preview at `/tutorials-qa/<slug>` and posts the preview link on your PR. Squash-merging to `main` publishes `/tutorials/<slug>` to production.
-3. Unmigrated topics temporarily retain a private `<repo>-Contribution` repository for QA previews and `rules.vr` until compacted into their single public repo.
+1. Create a feature branch in `sap-tutorials/<repo>` and edit `tutorials/<slug>/<slug>.md`, co-located images, and optional `tutorials/<slug>/rules.vr` side by side.
+2. Open a pull request against `main` — `.github/workflows/tutorial-pr.yml` syncs or stages any newly authored quiz answers to SAP HANA Cloud, rewrites them to `@stored-in-ims` on your branch, and builds your QA preview at `/tutorials-qa/<slug>`.
+3. After peer review approval, **Squash and merge** into `main` publishes `/tutorials/<slug>` to production.
 
 > [!IMPORTANT]
-> Quiz answers never ship to the browser or stay in cleartext on `main`. When you author a new or updated quiz on your PR branch, mark `[x]` or write `###Match` normally — `tutorial-pr.yml` (or SAGE) stages the secret answer to SAP HANA Cloud (`#3420`) and rewrites the file on your branch to `@stored-in-ims` before merge (`#3421`).
+> Quiz answers never ship to the browser or stay in cleartext on `main`. When you author a new or updated quiz on your PR branch, mark `[x]` or write `###Match` normally — `tutorial-pr.yml` (or SAGE) stages the secret answer to SAP HANA Cloud and rewrites the file on your branch to `@stored-in-ims` before merge.
 
 ### Inspect the AI agent surfaces and live tag taxonomy {time=3m optional}
 
@@ -118,16 +118,16 @@ Your frontmatter `primary_tag` and `tags` power search, shelves, and MCP discove
 ```console
 $ curl -fsSL https://developers.sap.com/build/tags | jq '.tags | map(select(startswith("tutorial>"))) | .[:5]'
 [
-  "tutorial>advanced",
   "tutorial>beginner",
-  "tutorial>intermediate",
-  "tutorial>license",
-  "tutorial>tutorial"
+  "tutorial>free-tier",
+  "tutorial>hana",
+  "tutorial>how-to",
+  "tutorial>license"
 ]
 ```
 
 > [!RESULT]
-> The `/build/tags` endpoint returns the live JSON array of valid taxonomy tags. Every tutorial's `tags` array must start with a difficulty tag (`tutorial>beginner`, `tutorial>intermediate`, or `tutorial>advanced`), and every tag must exist in `/build/tags`.
+> The `/build/tags` endpoint returns the live JSON array of governed taxonomy tags — including tutorial tags such as `tutorial>beginner` and `tutorial>how-to` alongside product and platform tags such as `sap-cloud-application-programming-model` and `technology-platform>sap-business-technology-platform`. Start your `tags` array with a level tag (`tutorial>beginner`, `tutorial>intermediate`, or `tutorial>advanced`) and choose `primary_tag` and topic tags from `/build/tags`.
 
 > [!TROUBLESHOOT] What if a product or topic tag I need is missing from `/build/tags`?
 > Tags are governed centrally in SAP Semaphore so navigation filters stay consistent across SAP properties. Pick the closest parent product tag from `/build/tags` today and request new taxonomy terms in the **Developer Tutorial Authors** Microsoft Teams channel.
@@ -138,12 +138,12 @@ Publishing a tutorial (:tutorial[authoring-publish-tutorial]) is the beginning o
 
 - **120 / 180-Day Freshness Reviews:** Tutorials declare tested CLI and SDK versions via `testedWith` frontmatter. Automated freshness Signals alert you at **120 days** (review due soon) and **180 days** (stale review required) so you can re-verify steps (:tutorial[authoring-update-tutorial]) or cleanly retire superseded content (:tutorial[authoring-retire-tutorial]).
 - **Blind Reader Feedback Replies:** Readers report friction directly from :ui[Feedback, Issues & Q&A]{type=tab}. The platform routes comments to the tutorial owner and lets you send helpful replies back to the learner through a privacy-preserving blind relay — without exposing personal email addresses — or track fixes via GitHub Issues.
-- **Approved SAP Product Naming (Tranches 1 & 2):** Always use current approved names at first mention — keep **SAP Business Technology Platform** (`SAP BTP`) where unchanged, use lowercase qualifiers for platform runtimes and services such as **Cloud Foundry runtime on SAP platform**, **Cloud Foundry environment on SAP platform**, and **PostgreSQL service on SAP platform**, and use **SAP Business AI Platform Developer's Guide** / **SAP Business AI Platform Administration Guide** when citing those former BTP guides.
+- **Approved SAP Product and Service Naming:** Always use current approved names at first mention — keep **SAP Business Technology Platform** (`SAP BTP`) where unchanged, use lowercase qualifiers for platform runtimes and services such as **Cloud Foundry runtime on SAP platform**, **Cloud Foundry environment on SAP platform**, and **PostgreSQL service on SAP platform**, and use **SAP Business AI Platform Developer's Guide** / **SAP Business AI Platform Administration Guide** when citing those former BTP guides.
 
 Use this interactive checklist to confirm you are ready :icon[accept]{label="Ready"} to set up your workspace:
 
-- [ ] Understand how Tutorials (`/tutorials/<slug>`), Groups (`/groups/<slug>`), and Missions (`/missions/<slug>`) fit together
-- [ ] Know how to spot a Single-Repo repository via `.github/workflows/tutorial-pr.yml`
+- [ ] Understand how Tutorials (`/tutorials/<slug>`), Groups (`/tutorials/group-<slug>`), and Missions (`/tutorials/mission-<slug>`) fit together
+- [ ] Understand how a Single-Repo pull request builds `/tutorials-qa/<slug>`, stages `@stored-in-ims` quiz answers, and publishes `/tutorials/<slug>` on Squash and merge
 - [ ] Know where to reach the authoring community (**Developer Tutorial Authors** channel in Microsoft Teams or `thomas.jung@sap.com`)
 
 > [!NOTE]

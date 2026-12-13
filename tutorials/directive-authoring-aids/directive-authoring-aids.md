@@ -18,12 +18,12 @@ author_profile: https://github.com/jung-thomas
 
 ## Prerequisites
 - You have write access to a repository under the `sap-tutorials` GitHub organization
-- You have the QA author-preview channel available at `/tutorials-qa/`
+- You have the QA author-preview channel available at `/tutorials-qa/<slug>`
 - You have Node.js installed locally
 
 ---
 
-### Step 1: Add Author Notes to Mark Content for Review {time=4m}
+### Add Author Notes to Mark Content for Review {time=4m}
 
 Author notes let you leave comments for co-authors and reviewers directly in the
 tutorial markdown. They are stripped before the HTML reaches production readers.
@@ -31,11 +31,11 @@ tutorial markdown. They are stripped before the HTML reaches production readers.
 An inline note sits on the same line as prose, delimited by `%%`:
 
 ```markdown
-Run the deployment command below %% @reviewer: confirm this works with SDK v4 — see issue #321 %% and wait for the output.
+Run the deployment command below %% @reviewer: confirm this works with SDK v4 before merging %% and wait for the output.
 ```
 
 <!-- The inline author note above is intentional. On QA it renders as a styled
-     callout showing "@reviewer: confirm this works with SDK v4". On PROD the
+     callout showing "@reviewer: confirm this works with SDK v4 before merging". On PROD the
      entire %% … %% span is removed and readers see only the surrounding prose. -->
 
 A block note spans multiple lines. A bare `%%` opens it and a bare `%%` closes it:
@@ -43,7 +43,7 @@ A block note spans multiple lines. A bare `%%` opens it and a bare `%%` closes i
 ```markdown
 %%
 @author: The screenshot below is from the old tenant. Replace once the
-new BTP tenant is provisioned — tracked in https://github.com/sap-tutorials/…/issues/88.
+new BTP tenant is provisioned on the staging landscape.
 %%
 ```
 
@@ -55,10 +55,9 @@ new BTP tenant is provisioned — tracked in https://github.com/sap-tutorials/�
 
 After you add a note, open the tutorial on the QA channel to verify it renders
 as a callout. When the content is finalized, remove the notes before squash-merging
-your PR to `main` (or promoting to production in unmigrated repos) — see
-:tutorial[authoring-publish-tutorial] for the full publishing workflow.
+your PR to `main` — see :tutorial[authoring-publish-tutorial] for the full publishing workflow.
 
-### Step 2: Add QA-only Blocks for Reviewer Context {time=3m}
+### Add QA-only Blocks for Reviewer Context {time=3m}
 
 Sometimes you want to leave instructions for your reviewer that are not part of
 the published content at all. Use a `:::qa-only` directive for this.
@@ -66,8 +65,8 @@ the published content at all. Use a `:::qa-only` directive for this.
 The block below is visible on the QA channel only. On PROD it is stripped
 entirely, including this sentence:
 
-:::qa-only[Reviewer checklist — remove or resolve before PROD promotion]
-Before approving this tutorial for PROD, verify:
+:::qa-only[Reviewer checklist — remove or resolve before merging to main]
+Before approving this tutorial for production, verify:
 
 - The screenshots in Step 1 match the current BTP Cockpit UI
 - The time estimate (10 minutes) is realistic for a new developer
@@ -75,25 +74,24 @@ Before approving this tutorial for PROD, verify:
 - No author notes (`%% … %%`) remain in the source
 
 This block will not appear in the published tutorial. It is visible only on
-`/tutorials-qa/` when you are logged in with the `Tutorial.Author` scope.
+`/tutorials-qa/<slug>` when you are logged in with the `Tutorial.Author` scope.
 :::
 
 <!-- The :::qa-only block above demonstrates how to embed reviewer checklists.
-     The label "Reviewer checklist — remove or resolve before PROD promotion" is
+     The label "Reviewer checklist — remove or resolve before merging to main" is
      shown as the callout header on QA. The body (the bullet list) is shown below
      it. On PROD, the entire block including the label and body produces no HTML. -->
 
 After reviewing the tutorial on QA, the block can stay in the source until the
 review is complete. Remove it (or leave it if it is permanently useful for
-future reviewers) before squash-merging your PR to `main` (or promoting to
-production in unmigrated repos; see :tutorial[authoring-publish-tutorial]).
+future reviewers) before squash-merging your PR to `main` (see :tutorial[authoring-publish-tutorial]).
 
 %%
 @author: We could keep this qa-only block permanently as a standard review checklist.
 Check with the team whether we want a shared template or per-tutorial checklists.
 %%
 
-### Step 3: Understand CLI Freshness Lint Findings {time=3m}
+### Understand CLI Freshness Lint Findings {time=3m}
 
 The tutorial platform runs `lint-tutorial-markdown` during `npm run build:all`.
 One of its rules, `deprecated-cli`, scans every shell code fence for known

@@ -33,7 +33,7 @@ variables:
 - How values persist per-reader and carry across the tutorials in a mission
 
 ## Prerequisites
-- Familiarity with the [tutorial starter template](/tutorials/authoring-starter-template) and [writing-tutorials.md](https://github.com/sap-tutorials/tutorials-ims/blob/main/docs/authors/writing-tutorials.md)
+- Familiarity with :tutorial[authoring-starter-template] and :tutorial[authoring-create-tutorial]
 - A tutorial source repo under the `sap-tutorials` org
 
 ---
@@ -160,4 +160,4 @@ Variables ride through the normal pull-request workflow — no special publish s
 2. **Copy-paste test.** Type a value, then copy a command out of a fenced block and confirm your value is baked in — this is the behavior that actually matters to a workshop attendee.
 3. **Check the build didn't fail.** A malformed `variables:` block or a `{{var:<name>}}` token whose `<name>` you never declared fails the build loudly; a green PR check means your declarations and tokens are consistent.
 
-For the full set of authoring features, see :tutorial[authoring-starter-template], :tutorial[tutorial-platform-feature-cookbook], and [writing-tutorials.md](https://github.com/sap-tutorials/tutorials-ims/blob/main/docs/authors/writing-tutorials.md).
+For the full set of authoring features, see :tutorial[authoring-starter-template], :tutorial[authoring-create-tutorial], and :tutorial[tutorial-platform-feature-cookbook].

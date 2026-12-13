@@ -106,12 +106,12 @@ placeholders: auto
    - **From a terminal:** Query the live production `/build/tags` endpoint directly with `curl` and `jq`:
 
    ```console
-   $ curl -fsSL https://tutorial-system-prod-tutorials-srv.cfapps.eu10-005.hana.ondemand.com/build/tags | jq '.tags[] | select(contains("cloud-application-programming"))'
+   $ curl -fsSL https://developers.sap.com/build/tags | jq '.tags[] | select(contains("cloud-application-programming"))'
    "sap-cloud-application-programming-model"
    ```
 
 > [!WARNING]
-> Stick strictly to supported `parser: v2` frontmatter keys (`parser`, `auto_validation`, `primary_tag`, `tags`, `time`, `author_name`, `author_profile`, `testedWith`, `variables`, `placeholders`, `syncTabs`, `syncGroups`, `osOverrides`, `video`). Do not invent undocumented keys, and never leave `author_profile` blank when `author_name` is set.
+> Stick strictly to supported `parser: v2` frontmatter keys (`parser`, `auto_validation`, `primary_tag`, `tags`, `time`, `author_name`, `author_profile`, `testedWith`, `requires`, `variables`, `placeholders`, `syncTabs`, `syncGroups`, `osOverrides`, `video`, `communityThreadUrl`). Do not invent undocumented keys, and never leave `author_profile` blank when `author_name` is set.
 
 Unsure which tags or runtime options fit your scenario? :ask[Which frontmatter fields are required in a parser v2 SAP tutorial?]
 
@@ -165,7 +165,7 @@ Immediately below the closing `---` of your frontmatter, add the tutorial introd
 
 ### Add a starter quiz in rules.vr {time=4m}
 
-Quizzes verify comprehension and award completion credit on `developers.sap.com`. In single-repo repositories (`#1729`), `tutorials/<slug>/rules.vr` lives right next to `<slug>.md` — and for brand-new tutorials (`#3420`), you ship both `<slug>.md` and `rules.vr` **together in a single pull request**.
+Quizzes verify comprehension and award completion credit on `developers.sap.com`. In `sap-tutorials` repositories, `tutorials/<slug>/rules.vr` lives right next to `<slug>.md` — and for brand-new tutorials, you ship both `<slug>.md` and `rules.vr` **together in a single pull request**.
 
 1. Confirm `auto_validation: true` is set in `<slug>.md` frontmatter.
 2. Create `tutorials/<slug>/rules.vr` with `[VALIDATE_N]` blocks, where `N` is the exact **1-based `###` step number** in `<slug>.md`:
@@ -188,7 +188,7 @@ Quizzes verify comprehension and award completion credit on `developers.sap.com`
 3. Mark the real answer with `[x]` (for `single-choice` or `multiple-choice`) or write the cleartext answer under `###Match` (for `exact-match`, `alpha-only`, or `ai-judged`).
 
 > [!IMPORTANT]
-> You write real `[x]` or `###Match` answers on your pull request branch, **never** `@stored-in-ims` by hand for a new question. When you open your PR, `.github/workflows/tutorial-pr.yml` stages the secret answers in HANA (`StagedRulesVrAnswers`, `#3420`) so deterministic quizzes work immediately on `/tutorials-qa/<slug>`, and commits back a sanitized `rules.vr` (`[ ]` + `@stored-in-ims`) before merge. For AI-graded free-text, `[AUTOAUTHOR_*]`, `[CODECHECK_N]`, and `[ASSERT_N]`, see :tutorial[authoring-validation-rules] and :tutorial[sage-agentic-authoring-and-studios].
+> You write real `[x]` or `###Match` answers on your pull request branch, **never** `@stored-in-ims` by hand for a new question. When you open your PR, `.github/workflows/tutorial-pr.yml` stages the secret answers in HANA (`StagedRulesVrAnswers`) so deterministic quizzes work immediately on `/tutorials-qa/<slug>`, and commits back a sanitized `rules.vr` (`[ ]` + `@stored-in-ims`) before merge. For AI-graded free-text, `[AUTOAUTHOR_*]`, `[CODECHECK_N]`, and `[ASSERT_N]`, see :tutorial[authoring-validation-rules] and :tutorial[sage-agentic-authoring-and-studios].
 
 ### Preview locally in SAGE and run a pre-PR check {time=2m optional}
 

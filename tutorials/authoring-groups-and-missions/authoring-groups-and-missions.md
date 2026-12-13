@@ -15,7 +15,7 @@ author_profile: https://github.com/jung-thomas
 <!-- description -->Bundle individual tutorials into thematic Groups and badge-awarding Missions, configure Synthetic vs. Real Groups and Branched Missions, and choose the right visibility tier (`LISTED`, `UNLISTED`, or `ROLE_GATED`).
 
 ## You will learn
-- How **Groups** (`/groups/<slug>`) and **Missions** (`/missions/<slug>`) differ and how automatic completion rollup (`#1934`) tracks learner progress
+- How **Groups** (`/tutorials/group-<slug>`) and **Missions** (`/tutorials/mission-<slug>`) differ and how automatic completion rollup tracks learner progress
 - When to use **Synthetic (path-as-group)** cards, **Real Groups**, and **Branched Missions** inside a Mission's Completion Paths
 - How to control discoverability with `LISTED`, `UNLISTED`, and `ROLE_GATED` (`/tutorials-prerelease/<slug>`) visibility tiers
 - How to apply topic slug prefixes, smart cross-reference directives (`:group[...]`, `:mission[...]`), and batch curation specs (`curate_missions_and_groups`)
@@ -31,15 +31,15 @@ author_profile: https://github.com/jung-thomas
 A single tutorial should take 10–30 minutes and teach one coherent task. When your subject spans multiple tutorials, the platform provides two catalog containers — **Groups** and **Missions** — served from SAP HANA via `GET /build/catalog`.
 
 1. Compare how learners experience Groups and Missions across `developers.sap.com`:
-   - **Groups (`/groups/<slug>/`):** Thematic, ordered collections of related tutorials (for example, *SAP BTP Security Best Practices*). Groups appear as filtered views in the Tutorial Navigator and give learners a clean landing page for a topic cluster without enforcing badge prerequisites.
-   - **Missions (`/missions/<slug>/`):** Structured, end-to-end learning paths composed of one or more **Completion Paths** (such as :mission[tutorial-authoring]). Missions can award digital badges/accomplishments upon completion and power **App Space** live conference experiences (`horizon`, `joule`, and `sapphire` themes with QR-code registration and real-time `/display-app/` leaderboards).
+   - **Groups (`/tutorials/group-<slug>`):** Thematic, ordered collections of related tutorials (for example, *SAP BTP Security Best Practices*). Groups appear as filtered views in the Tutorial Navigator (`/tutorial-navigator/`) and give learners a clean landing page for a topic cluster without enforcing badge prerequisites.
+   - **Missions (`/tutorials/mission-<slug>`):** Structured, end-to-end learning paths composed of one or more **Completion Paths** (such as :mission[tutorial-authoring]). Missions can award digital badges/accomplishments upon completion and power **App Space** live conference experiences (`horizon`, `joule`, and `sapphire` themes with QR-code registration and real-time `/display-app/` leaderboards).
 
-:::figure[Missions catalog at `developers.sap.com/missions/` and Groups filtered view in the Tutorial Navigator]{width=95% align=center columns=2}
-![Missions catalog page showing structured learning paths and time estimates](01-missions-catalog.png)
-![Tutorial Navigator filtered to Groups showing thematic tutorial collections](02-groups-navigator.png)
+:::figure[A Mission curriculum track at `/tutorials/mission-tutorial-authoring` and a standalone Group landing page at `/tutorials/group-tutorial-authoring-write-update`]{width=95% align=center columns=2}
+![Mission curriculum showing ordered Groups and member tutorials](01-missions-catalog.png)
+![Group landing page showing ordered tutorials, time estimates, and Start Tutorial actions](02-groups-navigator.png)
 :::
 
-2. Understand **automatic rollup completions (`#1934`)**:
+2. Understand **automatic rollup completions**:
    - Learners never click a manual "Complete Group" or "Complete Mission" button.
    - Whenever a signed-in learner completes a member tutorial (or an event checkpoint/puzzle), the backend rollup engine automatically evaluates every parent Group and Mission containing that item and records the Group or Mission completion in SAP HANA as soon as all required items are satisfied.
 
@@ -53,12 +53,12 @@ A single tutorial should take 10–30 minutes and teach one coherent task. When 
 Inside `/admin-ui/`, a Mission's curriculum lives two levels deep: a **Mission** owns one or more ordered **Completion Paths**, and each Completion Path holds ordered **Path Items** (`Tutorial`, `Group`, or `Checkpoint`).
 
 1. Choose between **Synthetic (path-as-group)** cards and **Real Groups** when structuring a Mission page:
-   - **Synthetic (path-as-group):** A Completion Path whose Path Items are all of type `Tutorial` renders on `/missions/<slug>/` as a visual card titled with the Completion Path's own name — without creating a separate `Groups` database record or `/groups/<slug>/` URL. Use this when a grouping only makes sense inside that specific Mission (for example, *"Phase 1: Set Up Your Authoring Workspace"*).
-   - **Real Group:** A Path Item of type `Group` references a standalone `Groups` record. The Mission card inherits the Group's title, slug, and member tutorials, and the same Group can be reused across multiple Missions while maintaining its own `/groups/<slug>/` landing page.
+   - **Synthetic (path-as-group):** A Completion Path whose Path Items are all of type `Tutorial` renders on `/tutorials/mission-<slug>` as a visual card titled with the Completion Path's own name — without creating a separate `Groups` database record or `/tutorials/group-<slug>` URL. Use this when a grouping only makes sense inside that specific Mission (for example, *"Phase 1: Set Up Your Authoring Workspace"*).
+   - **Real Group:** A Path Item of type `Group` references a standalone `Groups` record. The Mission card inherits the Group's title, slug, and member tutorials, and the same Group can be reused across multiple Missions while maintaining its own `/tutorials/group-<slug>` landing page.
 
 2. Design **Branched Missions** when learners can take alternative tracks:
    - Suppose Steps 1–2 of a Mission are shared foundation tutorials, followed by a choice between **CAP Node.js** tutorials or **CAP Java** tutorials before a shared deployment tutorial.
-   - Branched Mission alternative groups allow learners to pick **one** of N alternative tutorial groups to satisfy the Mission's completion rollup (`#1934`), rather than forcing a Java developer to complete Node.js steps (for single-tutorial forks, compare in-tutorial `[BRANCH_BEGIN ...]` groups in :tutorial[authoring-create-tutorial]).
+   - Branched Mission alternative groups allow learners to pick **one** of N alternative tutorial groups to satisfy the Mission's completion rollup, rather than forcing a Java developer to complete Node.js steps (for single-tutorial forks, compare in-tutorial `[BRANCH_BEGIN ...]` groups in :tutorial[authoring-create-tutorial]).
 
 ```tree
 mission: cap-cloud-native-onboarding/
@@ -66,8 +66,8 @@ mission: cap-cloud-native-onboarding/
     + cap-workspace-setup             # Type: Tutorial
     + cap-domain-modeling             # Type: Tutorial
   path-2-runtime-track/               # Branched Mission alt-group (pick 1)
-    + group: cap-nodejs-services      # Option A — Real Group (/groups/cap-nodejs-services/)
-    + group: cap-java-services        # Option B — Real Group (/groups/cap-java-services/)
+    + group: cap-nodejs-services      # Option A — Real Group (/tutorials/group-cap-nodejs-services)
+    + group: cap-java-services        # Option B — Real Group (/tutorials/group-cap-java-services)
   path-3-deployment/                  # Synthetic (path-as-group)
     + cap-mta-deploy                  # Type: Tutorial
 ```
@@ -95,7 +95,7 @@ By default, every merged tutorial is publicly indexed. When you run a private ha
 
 ### Follow slug prefix conventions and smart cross-reference directives {time=3m}
 
-Every Group and Mission requires a lowercase kebab-case `slug` (`[a-z0-9-]`, up to 80 characters) prefixed by its primary technology area so URLs remain predictable across `/groups/<slug>/` and `/missions/<slug>/`.
+Every Group and Mission requires a lowercase kebab-case `slug` (`[a-z0-9-]`, up to 80 characters) prefixed by its primary technology area so URLs remain predictable across `/tutorials/group-<slug>` and `/tutorials/mission-<slug>`.
 
 | Primary Topic Area | Required Slug Prefix | Example Slug |
 |---|---|---|
@@ -106,7 +106,7 @@ Every Group and Mission requires a lowercase kebab-case `slug` (`[a-z0-9-]`, up 
 | Joule Studio | `joule-` | `joule-agentic-skills-onboarding` |
 | SAP Business AI | `ai-` | `ai-core-generative-hub-basics` |
 | SAP Build | `build-` | `build-process-automation-starter` |
-| SAP BTP, Kyma Runtime | `kyma-` | `kyma-serverless-microservices` |
+| Kyma runtime on SAP platform | `kyma-` | `kyma-serverless-microservices` |
 {.sortable .filterable}
 
 1. Once a tutorial, Group, or Mission is in the catalog, reference it in your Markdown with **smart directives** instead of hardcoded URLs so titles and learner completion badges resolve automatically:
@@ -125,8 +125,8 @@ This tutorial belongs to :mission[tutorial-authoring] and builds on :tutorial[au
 For related directive deep dives, explore :group[btp-tutorial-directives]{label="Directive Reference Group"}.
 ```
 1. {2-3} `::requires[slug]` (and `{optional}`) renders rich prerequisite cards showing estimated time and live completion status.
-2. {9} `:mission[slug]` and `:tutorial[slug]` resolve canonical catalog titles and link cleanly to `/missions/<slug>` or `/tutorials/<slug>`.
-3. {10} `:group[slug]{label="..."}` links to the Group with an optional custom display label.
+2. {9} `:mission[slug]` and `:tutorial[slug]` resolve canonical catalog titles and link cleanly to `/tutorials/mission-<slug>` or `/tutorials/<slug>`.
+3. {10} `:group[slug]{label="..."}` links to `/tutorials/group-<slug>` with an optional custom display label.
 :::
 
 > [!TROUBLESHOOT] Build fails with "Mission/Group slug not found in catalog"
@@ -161,7 +161,7 @@ Tutorial authors own Markdown and `rules.vr` in GitHub, while **Center Admins** 
 3. {8-12} List already-published, lowercase tutorial slugs in exact pedagogical order.
 :::
 
-2. Center Admins apply multi-item updates using either the `/admin-ui/` **Groups** / **Missions** tiles (including multi-row mass edit `#3297` for `status`, `experienceTag`, and `published`) or the batch curation CLI / `/mcp-admin` tool `curate_missions_and_groups`, which previews a field-level diff by default before committing:
+2. Center Admins apply multi-item updates using either the `/admin-ui/` **Groups** / **Missions** tiles (including multi-row mass edit for `status`, `experienceTag`, and `published`) or the batch curation CLI / `/mcp-admin` tool `curate_missions_and_groups`, which previews a field-level diff by default before committing:
 
 ```console
 $ npm run admin:curate -- --env prod --file changes.json
@@ -171,7 +171,7 @@ Committed 1 group + audit entry written + debounced catalog-only rebuild schedul
 ```
 
 > [!CAUTION]
-> **Never edit repository seed files for catalog curation (`#3393`):** Files like `homepage-shelves-defaults.js` and `scripts/seed-*.cjs` in `tutorials-ims` are cold-start test fixtures only. All ongoing Group, Mission, shelf, and concept changes must go through `/admin-ui/` or `AdminService` batch curation (`curate_missions_and_groups`).
+> **Never edit repository seed files for catalog curation:** Files like `homepage-shelves-defaults.js` and `scripts/seed-*.cjs` in `tutorials-ims` are cold-start test fixtures only. All ongoing Group, Mission, shelf, and concept changes must go through `/admin-ui/` or `AdminService` batch curation (`curate_missions_and_groups`).
 
 Verify your request against this checklist before handing it to a Center Admin:
 

@@ -87,5 +87,6 @@ Which modern `rules.vr` capability replaces the retired `http-status-check` rule
 @stored-in-ims
 [ ] `exact-match-precise`
 [ ] `regex-with-id-exact-match`
-[ ] `[ASSERT_N]` with `
+[ ] `[ASSERT_N]` with `Type` set to `http`
+[ ] `http-status-v2`
 [VALIDATE_6]

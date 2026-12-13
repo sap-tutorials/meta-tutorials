@@ -18,14 +18,14 @@ Which SAP Business Technology Platform role collection should a regular tutorial
 multiple-choice
 
 ###Question
-Which two indicators confirm that a `sap-tutorials/<repo>` repository uses the Single-Repo (2027 Standard) workflow rather than the legacy dual-repo setup?
+Which two statements accurately describe the layout and workflow of a `sap-tutorials/<repo>` repository?
 
 ###Match
 @stored-in-ims
-[ ] `.github/workflows/tutorial-pr.yml` and `AGENTS.md` are present in `sap-tutorials/<repo>`
+[ ] `.github/workflows/tutorial-pr.yml`, `AGENTS.md`, and `.claude/skills/` live in `sap-tutorials/<repo>` to power QA previews, answer sync, and AI authoring skills
 [ ] Both `<slug>.md` and `rules.vr` live side-by-side under `tutorials/<slug>/` in `sap-tutorials/<repo>`
-[ ] Quiz files (`rules.vr`) must be committed only inside a separate `<repo>-Contribution` repository
-[ ] Authors push directly to `main` without opening a pull request
+[ ] Quiz files (`rules.vr`) must be stored outside Git on a local workstation only
+[ ] Authors push commits directly to `main` without opening a pull request
 [VALIDATE_3]
 
 [VALIDATE_4]

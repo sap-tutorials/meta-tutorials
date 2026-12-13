@@ -11,12 +11,6 @@ tags:
   - technology-platform>sap-business-technology-platform
   - artificial-intelligence
 time: 30
-syncGroups:
-  workflow:
-    label: "Repository Workflow"
-    values:
-      - "Single-Repo (2027 Standard)"
-      - "Legacy Dual-Repo (Unmigrated)"
 variables:
   - name: name
     type: string
@@ -32,7 +26,7 @@ variables:
 <!-- description --> Use SAGE's AI skills, MCP servers, SAP Naming Center tools, Live Step Recorder, Visual Screenshot Hotspot Studio, Graphical Validation Rules Studio, and v2 Directive IntelliSense to author and maintain SAP Developer Tutorials.
 
 ## You will learn
-- How to sync the **SAP Developers MCP servers** and **AI authoring skills** across Single-Repo or Dual-Repo workspaces and use all six `#sage_*` VS Code Language Model tools
+- How to sync the **SAP Developers MCP servers** and **AI authoring skills** in your workspace and use all six `#sage_*` VS Code Language Model tools
 - How to configure `syncTabs: auto`, `placeholders: auto`, `requires`, `variables` (`{{var:name}}`), per-step `skipIf` comments, and `testedWith` provenance in the **SAP Fiori Horizon Front Matter Studio**
 - How to use **Live v2 Directive & Tag IntelliSense** (:kbd[Ctrl+Space]) and **1-Click Quick Fixes** (:kbd[Mod+.]) for SAP Naming Center rules and CLI deprecations
 - How to record terminal commands and code changes into a complete step (with `.cast` recordings, `tree` blocks, `[!code ++]` diffs, and `[ASSERT_N]`) using the **Live Step Recorder**
@@ -41,7 +35,7 @@ variables:
 
 ## Prerequisites
 - You have installed and configured the SAGE extension (:tutorial[sage-getting-started])
-- You have cloned a migrated Single-Repo (`sap-tutorials/<group>`) — or a `<group>-Contribution` and `<group>` repository pair for unmigrated topics — in your SAGE workspace
+- You have cloned a `sap-tutorials/<group>` repository in your SAGE workspace
 
 ---
 
@@ -53,14 +47,12 @@ SAGE automatically configures your workspace so AI coding assistants (GitHub Cop
 
 2. SAGE provisions:
    - **`.vscode/mcp.json` and `.mcp.json`** with the four SAP Developers MCP endpoints (`sap-developers-search`, `sap-developers-graph`, `sap-developers-homepage`, and `sap-developers-auth`).
-   - **`.claude/skills/`** tailored to your repository workflow:
-     - In **Single-Repo** workspaces (`sap-tutorials/<group>`), SAGE syncs the **4 single-repo authoring skills** (`sap-tutorial-author`, `sap-tutorial-branching`, `sap-tutorial-freshness-upgrade`, and `sap-tutorial-quiz-and-grading`) plus the single-repo `AGENTS.md`, `CLAUDE.md`, and `.github/copilot-instructions.md`.
-     - In unmigrated **Dual-Repo** workspaces (`<group>-Contribution`), SAGE additionally syncs `tutorial-qa-to-prod` for dual-repo QA-to-Prod promotion.
+   - **`.claude/skills/` and agent instructions:** SAGE syncs the four authoring skills (`sap-tutorial-author`, `sap-tutorial-branching`, `sap-tutorial-freshness-upgrade`, and `sap-tutorial-quiz-and-grading`) along with `AGENTS.md`, `CLAUDE.md`, and `.github/copilot-instructions.md`.
 
 3. In GitHub Copilot Chat, reference any of the six native **SAGE Language Model Tools**:
    - `#sage_validate_tutorial` — runs the full v2 Markdown validator and `rules.vr` validator on a file
    - `#sage_lookup_sap_naming` — queries the live SAP Naming Center integration for official product terminology, approved names, and branding guidance
-   - `#sage_check_product_naming` — audits tutorial prose against all 27 approved Tranche 1 & 2 SAP product naming rules
+   - `#sage_check_product_naming` — audits tutorial prose against official SAP product and service naming standards
    - `#sage_search_tags` — searches the official `/build/tags` taxonomy catalog
    - `#sage_check_slug_available` — checks whether a candidate tutorial slug is globally available
    - `#sage_generate_verify_script` — compiles `[ASSERT_N]` blocks from `rules.vr` into a runnable `verify.sh` script
@@ -93,12 +85,12 @@ SAGE provides real-time IntelliSense (:kbd[Ctrl+Space]) and Quick Fixes (:kbd[Mo
    - `:tutorial[` or `::requires[` to autocomplete tutorial slugs with their titles.
    - `{{var:` to autocomplete variable names declared in your frontmatter `variables:` list.
 
-3. **1-Click Quick Fixes (:kbd[Mod+.]):**
-   - Hover over any outdated SAP product name (Tranches 1 & 2, such as `PostgreSQL on SAP BTP` or `SAP BTP, Cloud Foundry runtime`) and press :kbd[Mod+.] to replace it with the approved first-mention or short-form name.
+3. **1-Click Quick Fixes (:kbd[Mod+.])**
+   - Hover over any outdated SAP product or service name (such as `PostgreSQL on SAP BTP` or `SAP BTP, Cloud Foundry runtime`) and press :kbd[Mod+.] to replace it with the approved first-mention or short-form name.
    - Hover over deprecated CLI commands in shell fences (such as `cds serve --in-memory` or `cf push -n`) and press :kbd[Mod+.] to rewrite them.
    - Place your cursor on a line containing `click **Deploy**` or `` `Ctrl+Shift+P` `` and press :kbd[Mod+.] to convert them into `:ui[Deploy]{type=button}` and `:kbd[Mod+Shift+P]`.
 
-4. **Per-Step Duration CodeLenses:** Above every `### Step N` heading, click :ui[$(clock) Step N: Stamp {time=Xm}]{type=button} to stamp the estimated step duration and update the total `time:` in frontmatter.
+4. **Per-Step Duration CodeLenses:** Above every `###` step heading, click :ui[$(clock) Step N: Stamp {time=Xm}]{type=button} to stamp the estimated step duration and update the total `time:` in frontmatter.
 
 ### Insert Architecture Diagrams (`::diagram`) & Code Walkthroughs (`:::walkthrough`) {time=3m}
 
@@ -144,7 +136,7 @@ Instead of copying and pasting terminal outputs and diffs by hand, record your s
 ### Build Quizzes, AI Grading, `json-render` Challenges & Assertions {time=4m}
 
 1. Click :ui[$(tasklist) Validation Rules (rules.vr)]{type=button} in the CodeLens at line 1 (or click :ui[$(tasklist) + Step N Quiz / Rule]{type=button} above any step heading).
-   - In **Single-Repo** workspaces, SAGE automatically calls `hydrateRulesVr` (`AuthorSageService` / `AuthorService`) on open so your stored `[x]`, `###Match`, and `###ReferenceSolution` secrets from SAP HANA appear live in the visual studio.
+   - SAGE automatically calls `hydrateRulesVr` (`AuthorSageService` / `AuthorService`) on open so your stored `[x]`, `###Match`, and `###ReferenceSolution` secrets from SAP HANA appear live in the visual studio.
 
 2. In the **SAP Fiori Horizon Validation Rules Studio**:
    - **Global AI & Challenge Directives:** Toggle `[AUTOAUTHOR_ALL]`, `[AUTOAUTHOR_ALL:mcq]`, `[AUTOAUTHOR_VIDEO_ALL url=...]`, `[GRADING_CONTEXT]` (`###Domain`, `###GradingCriteria`, `###CommonMistakes`), or opt in to interactive `json-render` Challenge Widgets globally via `[CHALLENGE_CAPSTONE]` (recommended) or `[CHALLENGE_ALL]`.
@@ -154,7 +146,7 @@ Instead of copying and pasting terminal outputs and diffs by hand, record your s
      - **+ AI CodeCheck (`[CODECHECK_N]`)** (`###Goal`, `###Language`, `###Hints`, `###ReferenceSolution`)
      - **+ Step Assertion (`[ASSERT_N]`)** (`cmd`, `http`, or `file` verification checks) and per-step `[CHALLENGE_N]` (`:mcq` / `:text`) opt-ins (see :tutorial[use-assertions-and-challenges] for a complete deep dive)
    - Click :ui[▶ Test Assertions (verify.sh)]{type=button} in the header bar to preview or run the compiled `verify.sh` script against your workspace.
-   - Click :ui[Save rules.vr]{type=button}. In Single-Repo workspaces, SAGE calls `saveRulesVrAnswers` to persist secret answers directly to SAP HANA while writing `@stored-in-ims` to `tutorials/<slug>/rules.vr` on disk and ensuring `auto_validation: true` is set in frontmatter.
+   - Click :ui[Save rules.vr]{type=button}. SAGE calls `saveRulesVrAnswers` to persist secret answers directly to SAP HANA while writing `@stored-in-ims` to `tutorials/<slug>/rules.vr` on disk and ensuring `auto_validation: true` is set in frontmatter.
 
 3. To visually compose a custom guardrailed generative-UI step challenge (`json-render`), click :ui[$(extensions) + Challenge Widget]{type=button} above any step heading and arrange `heading`, `prose`, 4-option `mcq`, and AI-graded `freeText` nodes with live preview and server-side anti-leak answer separation.
 
@@ -173,21 +165,9 @@ Instead of copying and pasting terminal outputs and diffs by hand, record your s
 1. **Check Links & Branching Consistency:** Right-click in the editor and run **Sage: Check External Links & `:tutorial[slug]` References**, **Sage: Audit Option Tabs & Branching Consistency**, and **Sage: Audit & Clean Orphaned / Case-Mismatched Tutorial Images**.
 
 2. **Preview on QA & Publish to Production:**
-
-[OPTION BEGIN [Single-Repo (2027 Standard)] sync=workflow]
-
-Push your feature branch (`tutorials/<slug>/<slug>.md`, images, and `@stored-in-ims` `rules.vr`) and open a Pull Request against `main`:
-- `.github/workflows/tutorial-pr.yml` builds your QA preview at `/tutorials-qa/<slug>` (stripping any `%%` author notes and `:::qa-only` blocks automatically on Production) and posts the preview URL on your PR.
-- Once verified, click :ui[Squash and Merge]{type=button} on GitHub to publish `/tutorials/<slug>` to Production.
-
-[OPTION END]
-
-[OPTION BEGIN [Legacy Dual-Repo (Unmigrated)] sync=workflow]
-
-Click :ui[$(rocket) Promote to Prod]{type=button} in the CodeLens at line 1:
-- SAGE verifies there are no validation errors or missing assets, offers to strip any `%%` author notes or `:::qa-only` blocks, copies `<slug>.md` and referenced assets from `<group>-Contribution` to the public `<group>` Production repository (keeping `rules.vr` in `-Contribution`), and opens your Production pull request.
-
-[OPTION END]
+   - Push your feature branch (`tutorials/<slug>/<slug>.md`, images, and `@stored-in-ims` `rules.vr`) and open a Pull Request against `main`.
+   - `.github/workflows/tutorial-pr.yml` builds your QA preview at `/tutorials-qa/<slug>` (stripping any `%%` author notes and `:::qa-only` blocks automatically on Production) and posts the preview URL on your PR.
+   - Once verified, click :ui[Squash and Merge]{type=button} on GitHub to publish `/tutorials/<slug>` to Production (see :tutorial[authoring-publish-tutorial]).
 
 3. **Manage Personal Access Tokens & Catalog Items:**
    - **Personal Access Tokens (`Tutorial.Author` or any signed-in developer):** Create, inspect, or revoke Personal Access Tokens at [https://developers.sap.com/me](https://developers.sap.com/me). Author-scoped operations (`My Tutorials`, `reviewTutorial`, `snoozeTutorial`, `hydrateRulesVr`, `saveRulesVrAnswers`, Naming Center checks) run directly inside SAGE without opening `/admin-ui/`.

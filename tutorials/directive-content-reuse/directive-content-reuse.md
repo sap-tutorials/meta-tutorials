@@ -25,7 +25,7 @@ testedWith:
 
 ---
 
-### Step 1: Prerequisites and Versions {time=4m}
+### Prerequisites and Versions {time=4m}
 
 The following frontmatter shows how a HANA tutorial could declare a prerequisite:
 
@@ -38,7 +38,7 @@ The HANA tutorial is a sample reference used to demonstrate prerequisite syntax.
 
 The tested environment is declared in the `testedWith` frontmatter above — you will see a collapsible "Tested with" panel at the top of the rendered tutorial.
 
-### Step 2: Inline Snippets with Parameters {time=5m}
+### Inline Snippets with Parameters {time=5m}
 
 Reusable snippets let you share common setup steps across tutorials. The snippet below is fetched from the `_snippets/` directory at the root of the source repository.
 
@@ -46,7 +46,7 @@ Reusable snippets let you share common setup steps across tutorials. The snippet
 
 > The `{region=eu10}` parameter substitutes `{{param:region}}` in the snippet with `eu10`.
 
-### Step 3: Smart Reference Links {time=5m}
+### Smart Reference Links {time=5m}
 
 Reference SAP resources inline without hard-coding URLs:
 
@@ -57,7 +57,7 @@ Reference SAP resources inline without hard-coding URLs:
 - Mission cross-reference: :mission[tutorial-authoring] — links to a mission and resolves its catalog title automatically
 - Version badge: :since[CAP 10] — renders an inline version badge
 
-### Step 4: Prerequisite Cards {time=4m}
+### Prerequisite Cards {time=4m}
 
 The `::requires` directive renders a card linking to a prerequisite tutorial.
 
@@ -65,7 +65,7 @@ The `::requires` directive renders a card linking to a prerequisite tutorial.
 
 When you are authenticated, the card shows your completion status (Completed, In progress, or Start).
 
-### Step 5: Summary {time=2m}
+### Summary {time=2m}
 
 You have seen how to:
 

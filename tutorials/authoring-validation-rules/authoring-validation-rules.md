@@ -9,12 +9,6 @@ tags:
 time: 15
 author_name: Thomas Jung
 author_profile: https://github.com/jung-thomas
-syncGroups:
-  workflow:
-    label: Authoring Workflow
-    values:
-      - Single-Repo
-      - Legacy Dual-Repo
 ---
 
 # Add Quizzes and Server-Side Validation (rules.vr)
@@ -36,10 +30,7 @@ syncGroups:
 
 Interactive step quizzes turn passive reading into active verification and power step-completion tracking across :mission[tutorial-authoring]. Every quiz is defined in a companion `rules.vr` file and connected to your tutorial by setting `auto_validation: true` in `<slug>.md` YAML frontmatter.
 
-1. Place `rules.vr` directly alongside your tutorial Markdown and images using the layout for your repository's workflow:
-
-[OPTION BEGIN [Single-Repo] sync=workflow]
-In migrated Single-Repo repositories (`#1729`), `rules.vr` lives in the same public `tutorials/<slug>/` folder as `<slug>.md`:
+1. Place `rules.vr` directly alongside your tutorial Markdown and images in `tutorials/<slug>/`:
 
 ```tree
 tutorials/
@@ -49,23 +40,11 @@ tutorials/
     01-stored-in-ims-github.png
     02-quiz-widget-horizon.png
 ```
-[OPTION END]
-[OPTION BEGIN [Legacy Dual-Repo] sync=workflow]
-In repositories not yet migrated to Single-Repo, `<slug>.md` lives in the public repository while `rules.vr` lives under the matching folder in the private `<repo>-Contribution` repository:
-
-```tree
-<repo>-Contribution/
-  tutorials/
-    <slug>/
-      <slug>.md                      # QA copy with auto_validation: true
-      + rules.vr                     # private validation rules
-```
-[OPTION END]
 
 2. Review how reference answers stay completely hidden in production:
    - All deterministic quiz grading (`single-choice`, `multiple-choice`, `exact-match`, and `alpha-only`) executes **server-side** via `POST /content/validate-rule` (an anonymous, rate-limited endpoint). Reference answers are never serialized into page HTML or client-side JSON.
-   - When you author a brand-new tutorial or add a question on a Pull Request branch in a Single-Repo repository, write your real cleartext answers (`[x]` on correct choice options, or cleartext text under `###Match`).
-   - On PR push, `.github/workflows/tutorial-pr.yml` syncs those secrets to SAP HANA (`TutorialValidationRules`, staging them automatically for brand-new slugs until first publish, `#3420`) and commits a `sap-tutorials-bot` update replacing `[x]` with `[ ]` and reference answers with `@stored-in-ims` (`#3421`).
+   - When you author a brand-new tutorial or add a question on a Pull Request branch, write your real cleartext answers (`[x]` on correct choice options, or cleartext text under `###Match`).
+   - On PR push, `.github/workflows/tutorial-pr.yml` syncs those secrets to SAP HANA (`TutorialValidationRules`, staging them automatically for brand-new slugs until first publish) and commits a `sap-tutorials-bot` update replacing `[x]` with `[ ]` and reference answers with `@stored-in-ims`.
 
 :::figure[Sanitized `@stored-in-ims` sentinel on GitHub `main` and the rendered Horizon quiz widget]{width=95% align=center columns=2}
 ![GitHub view of rules.vr showing unchecked options and the @stored-in-ims sentinel](01-stored-in-ims-github.png)
@@ -73,7 +52,7 @@ In repositories not yet migrated to Single-Repo, `<slug>.md` lives in the public
 :::
 
 > [!IMPORTANT]
-> **Question fingerprint protection (`#3422`):** Stored answers in SAP HANA are bound to a normalized fingerprint of the question text and options. Whenever you reword a question, edit choice labels, reorder options, or renumber `###` steps, re-mark `[x]` or supply the cleartext `###Match` value on your PR branch (or edit directly in **SAGE** at `https://developers.sap.com/api-docs/sage/`, whose Graphical `rules.vr` Studio calls `AuthorService.hydrateRulesVr` and `AuthorService.saveRulesVrAnswers` for tutorial owners, `#3423`).
+> **Question fingerprint protection:** Stored answers in SAP HANA are bound to a normalized fingerprint of the question text and options. Whenever you reword a question, edit choice labels, reorder options, or renumber `###` steps, re-mark `[x]` or supply the cleartext `###Match` value on your PR branch (or edit directly in **SAGE** at `https://developers.sap.com/api-docs/sage/`, whose Graphical `rules.vr` Studio calls `AuthorService.hydrateRulesVr` and `AuthorService.saveRulesVrAnswers` for tutorial owners).
 
 :ask[How does @stored-in-ims keep quiz answers out of GitHub main while allowing PR updates?]
 
@@ -120,7 +99,7 @@ Which frontmatter key activates companion `rules.vr` quiz grading for a v2 tutor
 
 ### Author a multiple-choice checkbox quiz {time=3m}
 
-Use `multiple-choice` whenever learners must identify **two or more** correct statements (`#1740`). Unlike `single-choice`, the platform renders checkboxes and verifies set equality server-side: learners must select **every** `[x]` option and **zero** `[ ]` distractors.
+Use `multiple-choice` whenever learners must identify **two or more** correct statements. Unlike `single-choice`, the platform renders checkboxes and verifies set equality server-side: learners must select **every** `[x]` option and **zero** `[ ]` distractors.
 
 1. Add a `[VALIDATE_N]` block with `###Rule` set to `multiple-choice` and mark each required option with `[x]`:
 
@@ -151,7 +130,7 @@ Test the multi-select checkbox widget below by selecting both true statements.
 
 Use `exact-match` when learners should enter a specific HTTP status code, JSON key, CLI subcommand, or configuration value from their own environment. The server trims leading/trailing whitespace and compares values **case-insensitively**.
 
-You can also place **more than one `[VALIDATE_N]` block on the same step** (`#2514`). The parser assigns `validate-N` to the first block, `validate-N-1` to the second, `validate-N-2` to the third, and requires all of them to pass before marking Step `N` complete.
+You can also place **more than one `[VALIDATE_N]` block on the same step**. The parser assigns `validate-N` to the first block, `validate-N-1` to the second, `validate-N-2` to the third, and requires all of them to pass before marking Step `N` complete.
 
 1. Author two consecutive `[VALIDATE_4]` blocks in `rules.vr` for Step 4:
 
@@ -222,14 +201,14 @@ Beyond the four deterministic rules you just practiced, `rules.vr` supports AI-g
 | Capability | Marker in `rules.vr` | Execution & Storage | Best For & Deep-Dive Guide |
 |---|---|---|---|
 | Single-answer radio quiz | `[VALIDATE_N]` + `###Rule` = `single-choice` | Server-side deterministic (`POST /content/validate-rule`) | Checking conceptual understanding with 1 correct option |
-| Multi-answer checkbox quiz | `[VALIDATE_N]` + `###Rule` = `multiple-choice` | Server-side deterministic (`POST /content/validate-rule`) | Verifying 2+ required properties or outcomes (`#1740`) |
+| Multi-answer checkbox quiz | `[VALIDATE_N]` + `###Rule` = `multiple-choice` | Server-side deterministic (`POST /content/validate-rule`) | Verifying 2+ required properties or outcomes |
 | Exact token / value check | `[VALIDATE_N]` + `###Rule` = `exact-match` | Server-side deterministic (`POST /content/validate-rule`) | Status codes, slugs, CLI output tokens, JSON values |
 | Punctuation-tolerant token check | `[VALIDATE_N]` + `###Rule` = `alpha-only` | Server-side deterministic (`POST /content/validate-rule`) | Annotations, expressions, or CLI flags with flexible quotes/spaces |
 | AI-graded open-ended explanation | `[VALIDATE_N]` + `###Rule` = `exact-match` + `###Grading` = `ai-judged` (+ optional `[GRADING_CONTEXT]`) | Server-side SAP AI Core (`POST /api/validate-answer`, `ValidateAnswerSpecs`) | Short conceptual explanations in the learner's own words — see :tutorial[use-validate-to-ai-grade-free-text-answers] |
 | AI-graded learner source code | `[CODECHECK_N]` (`###Goal`, `###Language`, `###ReferenceSolution`, optional `###Files`) | Server-side SAP AI Core (`POST /api/codecheck`, `CodeCheckSpecs`) | Reviewing CDS, JS/TS, ABAP, or SQL code — see :tutorial[use-codecheck-to-ai-grade-reader-code] |
 | Build-time AI quiz synthesis | `[AUTOAUTHOR_N]`, `[AUTOAUTHOR_ALL]`, or `[AUTOAUTHOR_VIDEO_N url=...]` | Synthesized at build time (hand-authored `[VALIDATE_N]` always wins) | Filling unquizzed steps or YouTube transcripts — see :tutorial[use-autoauthor-to-generate-quiz-questions] |
-| Capstone / step challenge widget | `[CHALLENGE_CAPSTONE]` or `[CHALLENGE_N]` | Opt-in interactive multi-part challenge widget (`#2441`, previewable in SAGE) | End-of-tutorial synthesis challenges |
-| Executable CLI / HTTP / file check | `[ASSERT_N]` (`###Type`: `cmd` \| `http` \| `file`) | Compiled into downloadable `verify.sh` in `/content/tutorials/<slug>/skill` | Agentic and local CLI verification of project state |
+| Capstone / step challenge widget | `[CHALLENGE_CAPSTONE]` or `[CHALLENGE_N]` | Opt-in interactive multi-part challenge widget (previewable in SAGE) | End-of-tutorial synthesis challenges |
+| Executable CLI / HTTP / file check | `[ASSERT_N]` (`###Type`: `cmd` \| `http` \| `file`) | Compiled into downloadable `verify.sh` in `/tutorials/<slug>/skill` | Agentic and local CLI verification of project state |
 {.sortable .filterable}
 
 > [!WARNING]
