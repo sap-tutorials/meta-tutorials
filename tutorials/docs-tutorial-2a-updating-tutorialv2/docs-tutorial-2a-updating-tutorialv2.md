@@ -1,6 +1,6 @@
 ---
-author_name: Joshua Margo
-author_profile: https://github.com/jmmargo
+author_name: Thomas Jung
+author_profile: https://github.com/jung-thomas
 primary_tag: type>tutorial
 tags: [  tutorial>beginner, type>tutorial   ]
 time: 5

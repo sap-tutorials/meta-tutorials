@@ -1,6 +1,6 @@
 ---
-author_name: Joshua Margo
-author_profile: https://github.com/jmmargo  
+author_name: Thomas Jung
+author_profile: https://github.com/jung-thomas
 keywords: tutorial
 auto_validation: true
 time: 10

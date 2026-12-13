@@ -47,7 +47,7 @@ Sage automatically configures your workspace so AI coding assistants (GitHub Cop
      - `sap-tutorial-author` — v2 structure, frontmatter, directives, callouts, and variables
      - `sap-tutorial-branching` — OS conditional blocks, synced tabs, branch groups, and `skipIf`
      - `sap-tutorial-freshness-upgrade` — CLI deprecations, CAP 10, `testedWith`, and Tranche 1 & 2 SAP product naming
-     - `sap-tutorial-quiz-and-grading` — `rules.vr` quizzes, `###Grading: ai-judged`, `[AUTOAUTHOR_*]`, `[CODECHECK_N]`, and `[ASSERT_N]` (in `-Contribution` repos)
+     - `sap-tutorial-quiz-and-grading` — `rules.vr` quizzes, `###Grading: ai-judged`, `[AUTOAUTHOR_*]`, `[CODECHECK_N]`, and `[ASSERT_N]` (co-located with `@stored-in-ims` in single-repo topics, or in `-Contribution` repos)
      - `tutorial-qa-to-prod` — pre-promotion checks and dual QA/Prod PR workflow (in `-Contribution` repos)
    - **`AGENTS.md`, `CLAUDE.md`, and `.github/copilot-instructions.md`** in each repository.
 

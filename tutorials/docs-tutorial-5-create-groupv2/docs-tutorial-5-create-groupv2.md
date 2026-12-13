@@ -1,11 +1,11 @@
 ---
 parser: v2
-auto_validation: true
-time: 10 
+auto_validation: false
+time: 10
 tags: [topic>cloud, tutorial>beginner]
 primary_tag: topic>cloud
-author_name: Riley Rainey
-author_profile: "https://github.com/rbrainey"
+author_name: Thomas Jung
+author_profile: https://github.com/jung-thomas
 ---
 
 # Groups and Missions
@@ -15,7 +15,7 @@ author_profile: "https://github.com/rbrainey"
   - How to compose and request a Tutorial Mission or Group
 
 ## Note 
-If you haven't already, you will want to consult with [Riley Rainey](mailto:riley.rainey@sap.com) or appropriate Developer Advocates. These folks can give you advice on how to effectively leverage Groups and Missions as part of your overall design.
+If you haven't already, consult with [Thomas Jung](mailto:thomas.jung@sap.com) or the appropriate Developer Advocate for your product area on how to effectively structure Groups and Missions.
 
 ---
 
@@ -57,4 +57,4 @@ Prepare an ordered list of the tutorials/groups in your group/mission. For each 
 
 >Any specified tags must already be present in IMS. For more information, see ["Tags"](https://jam4.sapjam.com/groups/A7NmsKmoG9vVaxizKhdQOk/overview_page/qaqhwSll2Gk0r7KJnzxTCT).
 
-Once you have prepared the email, send it to [Riley Rainey](mailto:riley.rainey@sap.com) for review and processing.
+Once you have prepared the request details, share them in the **Developer Tutorial Authors** Microsoft Teams channel or send them to [Thomas Jung](mailto:thomas.jung@sap.com) for review and catalog curation.

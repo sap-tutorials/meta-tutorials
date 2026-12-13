@@ -1,6 +1,9 @@
 ---
 title: Delete a Tutorial from QA (v2 parser)
 description: Delete a tutorial from QA that is not yet in production.
+author_name: Thomas Jung
+author_profile: https://github.com/jung-thomas
+auto_validation: false
 time: 5
 tags: [ tutorial>beginner, topic>cloud]
 primary_tag: topic>cloud
@@ -17,7 +20,7 @@ Tutorials in production are linked to missions and groups, to marketing campaign
 
 > **Avoid deleting tutorials, if possible. Instead, update them.**
 
-If you have to delete a tutorial, first reach out to [Daniel Wroblewski](mailto:daniel.wroblewski@sap.com). I will check dependencies and delete them for you, including groups and missions, if needed.
+If you need to retire a published tutorial, coordinate with your repository owner or [Thomas Jung](mailto:thomas.jung@sap.com) so any Group/Mission references and traffic redirects can be handled cleanly.
 
 This tutorial explains how to delete a tutorial that you have already pushed to QA but not to production.
 
