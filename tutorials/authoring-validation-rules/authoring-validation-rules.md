@@ -161,10 +161,10 @@ You can also place **more than one `[VALIDATE_N]` block on the same step** (`#25
 exact-match
 
 ###Question
-What sentinel token replaces cleartext reference answers in `rules.vr` on GitHub `main`?
+Which anonymous server-side endpoint (`METHOD /path`) evaluates deterministic quiz answers?
 
 ###Match
-@stored-in-ims
+POST /content/validate-rule
 [VALIDATE_4]
 
 [VALIDATE_4]
@@ -179,8 +179,11 @@ validate-4-1
 [VALIDATE_4]
 ```
 
+> [!NOTE]
+> Never use the literal string `@stored-in-ims` as the expected answer of a text question — `@stored-in-ims` is the reserved parser sentinel telling the sync workflow to look up an already-stored answer in SAP HANA.
+
 > [!RESULT]
-> Step 4 below renders **two independent validation cards** (`validate-4` and `validate-4-1`). Entering `@STORED-IN-IMS` with surrounding spaces still passes the first check because `exact-match` trims whitespace and ignores letter case.
+> Step 4 below renders **two independent validation cards** (`validate-4` and `validate-4-1`). Entering `post /content/validate-rule` with surrounding spaces still passes the first check because `exact-match` trims whitespace and ignores letter case.
 
 Complete both text inputs below to validate Step 4.
 

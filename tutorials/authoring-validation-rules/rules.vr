@@ -45,10 +45,10 @@ Which two actions happen automatically when you push cleartext `[x]` answers on 
 exact-match
 
 ###Question
-What sentinel token replaces cleartext reference answers in `rules.vr` on GitHub `main`?
+Which anonymous server-side endpoint (`METHOD /path`) evaluates deterministic quiz answers?
 
 ###Match
-@stored-in-ims
+POST /content/validate-rule
 [VALIDATE_4]
 
 [VALIDATE_4]
