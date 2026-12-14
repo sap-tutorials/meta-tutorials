@@ -165,7 +165,7 @@ Instead of copying and pasting terminal outputs and diffs by hand, record your s
 1. **Check Links & Branching Consistency:** Right-click in the editor and run **Sage: Check External Links & `:tutorial[slug]` References**, **Sage: Audit Option Tabs & Branching Consistency**, and **Sage: Audit & Clean Orphaned / Case-Mismatched Tutorial Images**.
 
 2. **Preview on QA & Publish to Production:**
-   - Push your feature branch (`tutorials/<slug>/<slug>.md`, images, and `@stored-in-ims` `rules.vr`) and open a Pull Request against `main`.
+   - Push your feature branch **directly to `sap-tutorials/<group>`** (not a personal fork) containing `tutorials/<slug>/<slug>.md`, images, and `@stored-in-ims` `rules.vr`, and open a Pull Request against `main`. When running multiple AI coding agents in parallel on the same repository, isolate each agent in its own **Git worktree** (`git fetch origin && git worktree add ../wt-<slug> -b feat/<slug> origin/main`) — linked worktrees push same-repo branches so QA preview and answer sync work identically.
    - `.github/workflows/tutorial-pr.yml` builds your QA preview at `/tutorials-qa/<slug>` (stripping any `%%` author notes and `:::qa-only` blocks automatically on Production) and posts the preview URL on your PR.
    - Once verified, click :ui[Squash and Merge]{type=button} on GitHub to publish `/tutorials/<slug>` to Production (see :tutorial[authoring-publish-tutorial]).
 

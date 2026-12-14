@@ -48,7 +48,7 @@ All official developer tutorials live in public topic repositories inside the [`
 4. Post a short note in the **Developer Tutorial Authors** channel in Microsoft Teams (or email `thomas.jung@sap.com`) naming the product topic repository you plan to contribute to so maintainers can add you to its author team.
 
 > [!NOTE]
-> External community contributors are always welcome! If you are outside SAP, you do not need SAP Open Source Portal access — simply click :ui[Fork]{type=button} on any public `sap-tutorials/<repo>` repository and open a pull request from your fork.
+> External community contributors without write access are always welcome — click :ui[Fork]{type=button} on any public `sap-tutorials/<repo>` repository to open a **Markdown-only** pull request. **SAP-internal authors with write access should not use forks:** clone `sap-tutorials/<repo>` directly and work on same-repo branches (or **Git worktrees** for parallel work and parallel AI agents) so QA previews and `rules.vr` answer sync work automatically.
 
 ### Request the Tutorials Author role collection {time=3m}
 
@@ -118,7 +118,7 @@ git version 2.47.1
 3. Authenticate securely to GitHub.com using **one** of these two approved methods:
    - **Recommended — HTTPS via Git Credential Manager / VS Code:** Click :icon[account]{label="Accounts"} in the lower-left corner of VS Code and click :ui[Sign in with GitHub]{type=button}. Git Credential Manager stores short-lived OAuth tokens in your OS keychain automatically.
    - **SSH — Ed25519 Key Protected by a Strong Passphrase:** If you prefer SSH, generate an Ed25519 key (`ssh-keygen -t ed25519 -C "<YOUR_EMAIL_ADDRESS>"`), **protect it with a strong non-empty passphrase**, add it to your OS `ssh-agent` (:icon[key]{label="SSH Key"}), and upload `id_ed25519.pub` under GitHub :menu[Settings > SSH and GPG keys]. Never create passphrase-less SSH private keys.
-4. Create a local projects folder **outside** OneDrive, iCloud Drive, or Dropbox-synced directories (cloud sync daemons lock `.git/index.lock` mid-operation and corrupt working trees), then clone your repository:
+4. Create a local projects folder **outside** OneDrive, iCloud Drive, or Dropbox-synced directories (cloud sync daemons lock `.git/index.lock` mid-operation and corrupt working trees), then clone `sap-tutorials/<YOUR_TOPIC_REPO>` **directly** (do not fork it if you have write access):
 
 ```console
 $ mkdir -p ~/projects && cd ~/projects
@@ -126,6 +126,9 @@ $ git clone https://github.com/sap-tutorials/<YOUR_TOPIC_REPO>.git
 $ cd <YOUR_TOPIC_REPO>
 $ code .
 ```
+
+> [!TIP]
+> Running multiple edits or parallel AI coding agents against the same repository? Use **Git worktrees** from this single direct clone (`git fetch origin && git worktree add ../wt-<slug> -b feat/<slug> origin/main`) instead of forks or extra clones. Every linked worktree pushes directly to `sap-tutorials/<YOUR_TOPIC_REPO>`, so QA previews and `rules.vr` answer sync work end-to-end.
 
 5. Inside VS Code, press :kbd[Mod+Shift+P], type `Git: Fetch`, and press :kbd[Enter] to confirm your GitHub credentials work cleanly.
 
