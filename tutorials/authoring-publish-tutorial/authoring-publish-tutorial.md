@@ -40,7 +40,7 @@ In the **Single-Repo Authoring Workflow**, your pull request **is** your QA prev
    | Guardrail | Limit / Rule | Why it matters |
    | --- | --- | --- |
    | **QA preview slug cap** | **1 to 20** changed tutorial folders under `tutorials/` per PR | Touching more than 20 slugs (or any folder with uppercase characters outside `[a-z0-9-]`) skips the QA build — split large batch updates into smaller PRs |
-   | **Fork pull requests** | External forks do not receive repository secrets | Fork PRs get **no QA preview** and **no `rules.vr` answer sync**. External contributors should open Markdown-only fork PRs (never add cleartext `[x]` answers on a fork); maintainers can push the branch into the repo to trigger a preview |
+   | **Branches & Git worktrees (no forks)** | Same-repo branches (`sap-tutorials/<topic>`) required for secrets | SAP-internal authors should **not use forks** — use same-repo branches or **Git worktrees** (ideal for parallel authoring and parallel AI agents). Fork PRs get **no QA preview** and **no `rules.vr` answer sync**, and the automated **`Fork PR Guard`** check fails any fork PR containing cleartext `[x]`, `###Match`, or `###ReferenceSolution` answers. External contributors without write access should submit Markdown-only fork PRs; maintainers can push a fork branch into the repo to preview |
    | **Git author attribution** | `git config user.email` must match a verified GitHub email | Unattributed commits trigger OSPO's extra-approval rule and require **2** reviewers instead of 1 |
    {.sortable .filterable}
 
@@ -101,7 +101,10 @@ Roughly **90 seconds** after your pull request opens (or updates), `github-actio
 > You edited a `[VALIDATE_N]` question's wording, changed its options, or renumbered/reordered steps while leaving `@stored-in-ims` in place. Re-mark `[x]` on the correct option(s) (or re-type the cleartext `###Match` answer) for the modified or moved question — or save via SAGE — and push again.
 
 > [!TROUBLESHOOT] QA preview link returns 404 or no preview is built
-> Wait ~90 seconds and click :icon[refresh]{label="Refresh"} in your browser while `rebuild-content-qa.yml` finishes. If the PR comment states no preview was dispatched, check that your PR touches **20 or fewer** tutorials and that every folder name under `tutorials/` uses lowercase `[a-z0-9-]` only.
+> Wait ~90 seconds and click :icon[refresh]{label="Refresh"} in your browser while `rebuild-content-qa.yml` finishes. If no QA comment appears at all, verify you opened the PR from a branch (or Git worktree) inside `sap-tutorials/<topic>` rather than a personal fork. If the PR comment states no preview was dispatched, check that your PR touches **20 or fewer** tutorials and that every folder name under `tutorials/` uses lowercase `[a-z0-9-]` only.
+
+> [!TROUBLESHOOT] Fork PR Guard (Block Cleartext rules.vr) fails on my pull request
+> Fork pull requests cannot access repository secrets to sync quiz answers to HANA or strip cleartext before merge, so `Fork PR Guard` blocks cleartext `[x]`, `###Match`, and `###ReferenceSolution` values. If you have write access, push a branch (or Git worktree) directly to `sap-tutorials/<topic>` and open your PR there instead of from a fork. If you are an external contributor without write access, leave `rules.vr` sanitized (`@stored-in-ims` / `[ ]`) and submit Markdown-only edits.
 
 ### Request peer review and Squash and merge to production {time=4m}
 

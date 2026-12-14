@@ -34,7 +34,7 @@ testedWith:
 
 Every `sap-tutorials` repository compacts legacy Git history into a clean baseline on `main` while preserving all historical author/contributor credits and creation dates in the platform database (`TutorialContributors` and `TutorialMeta`).
 
-1. **Ensure you are working on a fresh clone:** If you still have a very old local clone on disk, replace it once with a fresh clone from `github.com/sap-tutorials/<repo>`, then create a feature branch from `origin/main`:
+1. **Ensure you are working on a fresh direct clone (no forks):** If you still have a very old local clone or a personal fork, switch to a fresh direct clone of `github.com/sap-tutorials/<repo>`, then create a feature branch from `origin/main`:
 
    ```console
    $ git clone https://github.com/sap-tutorials/cloud-application-programming.git
@@ -42,6 +42,9 @@ Every `sap-tutorials` repository compacts legacy Git history into a clean baseli
    $ git switch main && git pull --ff-only
    $ git switch -c refresh/cap-hana-cloud-service
    ```
+
+   > [!TIP]
+   > **Parallel updates or parallel AI coding agents? Use Git worktrees.** From your primary direct clone, run `git fetch origin && git worktree add ../wt-cap-refresh -b refresh/cap-hana-cloud-service origin/main`. Always branch from `origin/main` (Git blocks `git checkout main` inside a linked worktree while `main` is checked out in the primary clone), run `git pull --rebase` inside the worktree after `sap-tutorials-bot` pushes a `rules.vr` sync commit, and remove the worktree with `git worktree remove ../wt-cap-refresh && git branch -D refresh/cap-hana-cloud-service` once your PR is squash-merged.
 
 2. Optionally check the live tutorial's signed provenance and freshness confidence (`high`, `medium`, `low`, or `unknown`) before starting your audit:
 
