@@ -128,7 +128,7 @@ $ code .
 ```
 
 > [!TIP]
-> Running multiple edits or parallel AI coding agents against the same repository? Use **Git worktrees** from this single direct clone (`git fetch origin && git worktree add ../wt-<slug> -b feat/<slug> origin/main`) instead of forks or extra clones. Every linked worktree pushes directly to `sap-tutorials/<YOUR_TOPIC_REPO>`, so QA previews and `rules.vr` answer sync work end-to-end.
+> Running multiple edits or parallel AI coding agents against the same repository? Use **Git worktrees** from this single direct clone (`git fetch origin && git worktree add --no-track ../wt-<slug>/<YOUR_TOPIC_REPO> -b feat/<slug> origin/main`, then `git push -u origin feat/<slug>`) instead of forks or extra clones. Every linked worktree pushes directly to `sap-tutorials/<YOUR_TOPIC_REPO>`, so QA previews and `rules.vr` answer sync work end-to-end.
 
 5. Inside VS Code, press :kbd[Mod+Shift+P], type `Git: Fetch`, and press :kbd[Enter] to confirm your GitHub credentials work cleanly.
 
