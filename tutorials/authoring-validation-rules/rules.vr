@@ -1,3 +1,4 @@
+# @ims-stage: 64fc4c6a7b9ce010
 [VALIDATE_1]
 ###Rule
 single-choice
@@ -22,7 +23,7 @@ Which frontmatter key activates companion `rules.vr` quiz grading for a v2 tutor
 
 ###Match
 @stored-in-ims
-[x] parser: v2
+[ ] parser: v2
 [ ] auto_validation: true
 [ ] quizzes: enabled
 [ ] validation: server
