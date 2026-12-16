@@ -22,7 +22,7 @@ Which frontmatter key activates companion `rules.vr` quiz grading for a v2 tutor
 
 ###Match
 @stored-in-ims
-[ ] parser: v2
+[x] parser: v2
 [ ] auto_validation: true
 [ ] quizzes: enabled
 [ ] validation: server
