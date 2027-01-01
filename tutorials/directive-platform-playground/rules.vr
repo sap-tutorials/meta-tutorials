@@ -1,0 +1,75 @@
+# @ims-stage: 32285b641f4619d4
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+What happens when you omit `runtime="..."` on a `:::playground` block that contains both `srv/service.cds` (CAP) and `xs-app.json` (Platform config)?
+
+###Match
+@stored-in-ims
+[ ] The build fails with a runtime conflict error
+[ ] It falls back to `runtime="abap"`
+[ ] Mixed runtimes automatically upgrade to `runtime="mesh"`
+[ ] Only the first code fence is loaded
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which combination of attributes renders an interactive `cds >` REPL over your workspace `.cds` and `.csv` files?
+
+###Match
+@stored-in-ims
+[ ] `runtime="cap" mode="repl"`
+[ ] `runtime="platform" mode="standard"`
+[ ] `runtime="cap" unit=true`
+[ ] `runtime="python" mode="notebook"`
+[VALIDATE_2]
+
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+Which two authoring formats automatically select `mode="notebook"` without requiring an explicit `mode` attribute?
+
+###Match
+@stored-in-ims
+[ ] A `.py` fence containing two or more `# %%` cell markers
+[ ] An `ipynb` or `notebook` fence containing `nbformat: 4` JSON
+[ ] A single-cell `python` script with no `# %%` markers
+[ ] A `yaml` fence containing `mta.yaml`
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+In a `mode="terminal"` playground, where do non-shell workspace files such as `mta.yaml` appear for learners?
+
+###Match
+@stored-in-ims
+[ ] They are discarded at build time
+[ ] They are printed automatically to stdout on page load
+[ ] In a collapsible `Workspace Files` drawer underneath the terminal where learners can inspect and edit them
+[ ] Only after exporting a `.zip` archive
+[VALIDATE_4]
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+What happens in the Step 5 Virtual Platform Mesh playground when you switch the Persona selector from `admin` to `anonymous` and press `F9`?
+
+###Match
+@stored-in-ims
+[ ] The CAP service returns all books without authentication
+[ ] Application Router / OAuth 2.0 stops the request with HTTP `401` in the Platform Mesh Hop Trace
+[ ] The browser downloads a `.zip` file
+[ ] The playground switches to `mode="notebook"`
+[VALIDATE_5]
