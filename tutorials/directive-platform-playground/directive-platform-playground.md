@@ -162,7 +162,7 @@ for carrier, count, avg_price in rows:
 Use `runtime="platform"` to teach **SAP Business AI Platform** operations — account topology (`btp`), **Cloud Foundry runtime on SAP platform** (`cf`), **Kyma runtime on SAP platform** (`kubectl`), Multi-Target Applications (`mta.yaml`, `mbt build`), Application Router (`xs-app.json`), **OAuth 2.0 service on SAP platform** (`xs-security.json`), Event Mesh (`aem`), `hana-cli`, `curl`, and built-in `jq` pipes.
 
 - **`mode="standard"`** gives learners editable config tabs (`mta.yaml`, `xs-app.json`, `xs-security.json`, `commands.sh`) with dedicated :ui[Run CLI (F9)]{type=button}, :ui[Test AppRouter Route]{type=button}, and :ui[Lint mta.yaml]{type=button} buttons.
-- **`mode="terminal"`** renders a stateful interactive shell with clickable starter command chips (sourced from `command="..."` and any `.sh` fence), :kbd[Tab] autocomplete, :kbd[ArrowUp] / :kbd[ArrowDown] history, :kbd[Ctrl+L] clear, seamless `cds repl` / `.exit` switching, and a collapsible **Workspace Files** drawer for any non-shell config files.
+- **`mode="terminal"`** renders a stateful interactive shell with clickable starter command chips (sourced from `command="..."` and any `.sh` fence), :kbd[Tab] autocomplete, :kbd[Up] / :kbd[Down] history, :kbd[Ctrl+L] clear, seamless `cds repl` / `.exit` switching, and a collapsible **Workspace Files** drawer for any non-shell config files.
 
 Click the starter command chips below — or type your own `btp`, `cf`, or `mbt build` command and press :kbd[Enter] — in the live CLI terminal:
 
