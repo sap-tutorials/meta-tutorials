@@ -220,6 +220,8 @@ Replace brittle bold text, raw HTML, and manual OS parentheticals with semantic 
 | Pre-filled Joule prompt | `:ask[Why does CAP prefer CQL over raw SQL?]` | :tutorial[directive-ui-instructions] |
 | Alerts, results, hints & troubleshooting | `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!RESULT]`, `> [!HINT]`, `> [!SOLUTION]`, `> [!TROUBLESHOOT] Title` | :tutorial[directive-callouts] |
 | Prompt-aware terminal & directory trees | `` ```console `` (`$ ` / `PS> `), `` ```tree ``, `// [!code ++]`, and `:::walkthrough` | :tutorial[directive-code-blocks] |
+| Interactive ABAP Cloud & CDS playgrounds | `:::playground{title="..." entity="/DMO/FLIGHT" unit=true}` with AFF fenced files | :tutorial[directive-abap-playground] |
+| Interactive SAP Business AI Platform playgrounds | `:::playground{runtime="cap\|python\|platform\|mesh" mode="standard\|notebook\|terminal\|repl"}` | :tutorial[directive-platform-playground] |
 | Figures, SVG diagrams, hotspots & sliders | `:::figure[Caption]`, `::diagram[arch.svg]{alt="..."}`, `{hotspots="1:20%,30%"}`, `::compare` | :tutorial[directive-rich-media] |
 | Smart links, snippets & prerequisite cards | `:tutorial[slug]`, `:mission[slug]`, `:note[2471802]`, `:help[...]`, `:api[...]{lib=cap-node}`, `:since[...]`, `::include[...]`, `::requires[slug]` | :tutorial[directive-content-reuse] |
 | OS variants, synced tabs & branch forks | `[OPTION BEGIN [Windows]]`, `[OPTION BEGIN [Node.js] sync=runtime]`, `[BRANCH_BEGIN ...]` | :tutorial[directive-synced-option-tabs] |

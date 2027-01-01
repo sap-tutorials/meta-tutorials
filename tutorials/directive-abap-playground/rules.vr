@@ -1,0 +1,55 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+When you omit the `runtime` attribute on a `:::playground` block containing ABAP fences, which runtime and default mode are used?
+
+###Match
+[x] ABAP Cloud Language Version 5 (`runtime="abap"`) with Scratchpad support when no `CLASS` declaration is present
+[ ] Classic ABAP R/3 (`REPORT` / `WRITE`)
+[ ] SAP CAP Node.js (`runtime="cap"`)
+[ ] Virtual Platform Mesh (`runtime="mesh"`)
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which `:::playground` attribute reveals the `Data Preview (F8)` button and targets a specific `/DMO/*` table or CDS View Entity?
+
+###Match
+[ ] `table="/DMO/FLIGHT"`
+[x] `entity="/DMO/FLIGHT"`
+[ ] `preview="/DMO/FLIGHT"`
+[ ] `dataset="/DMO/FLIGHT"`
+[VALIDATE_2]
+
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+How should you name a CDS View Entity code fence inside a multi-file `:::playground` block so it renders with an explicit ADT tab name and avoids ambiguity with CAP `.cds` files?
+
+###Match
+[ ] Place a comment `// file: zi_carrier.ddls.asddls` on line 1
+[ ] Put the filename inside the `:::playground` `title` attribute
+[x] Add the bracketed AFF filename after the language tag, such as ```` ```cds [zi_carrier_demo.ddls.asddls] ````
+[ ] Omit the language tag completely
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which two requirements apply when authoring an inline ABAP Unit TDD playground?
+
+###Match
+[x] Add `unit=true` to the `:::playground` attribute block
+[x] Declare a `FOR TESTING` local test class using `cl_abap_unit_assert` inside a customer/local namespace (`Z*` / `LTC_*`)
+[ ] Set `runtime="unit"` on the `:::playground` directive
+[ ] Use classic `WRITE` statements instead of `out->write( )`
+[VALIDATE_4]
