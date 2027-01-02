@@ -182,6 +182,8 @@ modules:
   - name: bookshop-srv
     type: nodejs
     path: gen/srv
+    build-parameters:
+      builder: npm-ci
     requires:
       - name: bookshop-auth
 resources:
